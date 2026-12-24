@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-ZC/5WWHxiTCfSfJ+b3zjrx4J11rX4r31fOP72onYN20=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-gaBAFNx965hmIpu7p05g5f2Hz+TxtDKQUVpZoKJsYnw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1727,7 +1727,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v70 · 24 Dec 2026';
+const APP_VERSION = 'v71 · 24 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -2070,7 +2070,7 @@ function toolPdf2Word() {
       let gts = [];
       if (mode.value === 'smart') {
         const its = await pageTextItems(n, true); scanned = !!its.ocr; let rest = its;
-        if (!scanned && layoutSel.value !== 'flow') { rules = await pageRuleLines(n); try { const g = ruledTables(its, rules); gts = g.tables; rest = g.rest; } catch (e) { console.warn('grid', e); gts = []; rest = its; } }
+        if (!scanned && layoutSel.value !== 'flow') { rules = await pageRuleLines(n); try { const f = formMarks(its, rules); rules = f.rules; rest = f.items; const g = ruledTables(f.items, rules); gts = g.tables; rest = g.rest; } catch (e) { console.warn('grid', e); gts = []; } }
         blocks = itemsToBlocks(rest, scanned);
         if (gts.length) { rules = rules.filter(r => !gts.some(t => r.x1 >= t.x0 - 2 && r.x0 <= t.x1 + 2 && r.y1 >= t.y0 - 2 && r.y0 <= t.y1 + 2)); blocks = blocks.concat(gts); blocks.sort((a, b) => (a.type === 'gtable' ? a.y0 : (a.y0 != null ? a.y0 : 0)) - (b.type === 'gtable' ? b.y0 : (b.y0 != null ? b.y0 : 0))); }
       }
@@ -2148,9 +2148,15 @@ function toolPdf2Word() {
               rowsG.push(new TableRow({ height: { value: rh, rule: AT }, cantSplit: true, children: all.map(ce => {
                 const w = widths.slice(ce.c, ce.c + ce.cs).reduce((a2, c2) => a2 + c2, 0), isCont = ce.r !== r, fs = ce.fs || b.fs, lh = Math.max(40, Math.round(fs * (hasBn(ce.text) ? 1.5 : 1.2) * 20));
                 const cw = b.xs[ce.c + ce.cs] - b.xs[ce.c], grp = [];                         // lines of one wrapped sentence become one paragraph; lines with another font, size or a short line stay separate
-                if (!isCont) (ce.lines || []).forEach(l => { const g = grp[grp.length - 1], sameF = g && JSON.stringify(g.font) === JSON.stringify(l.font) && Math.abs(g.fs - l.fs) < 0.3; if (g && sameF && b.xs[ce.c + ce.cs] - g.x1 < 0.25 * cw) { g.text += ' ' + l.text; g.x1 = l.x1; } else grp.push({ text: l.text, font: l.font, fs: l.fs, x1: l.x1 }); });
-                const al = ce.align === 'ctr' ? AL.CENTER : ce.align === 'r' ? AL.RIGHT : AL.LEFT, pars = grp.length ? grp.map(g => new Paragraph({ run: { size: gsz(g.fs) }, alignment: al, spacing: { before: 0, after: 0, line: Math.max(40, Math.round(g.fs * (hasBn(g.text) ? 1.5 : 1.2) * 20)), lineRule: 'atLeast' }, children: [new TextRun({ text: g.text, size: gsz(g.fs), scale: gsc(g.fs), ...fontProps(g.font || ce.font || b.font || null, false) })] })) : [new Paragraph({ run: { size: gsz(fs) }, spacing: { before: 0, after: 0, line: lh, lineRule: 'atLeast' }, children: [] })];
-                return new TableCell({ width: { size: w, type: WidthType.DXA }, columnSpan: ce.cs > 1 ? ce.cs : undefined, verticalMerge: ce.rs > 1 ? (isCont ? VM.CONTINUE : VM.RESTART) : undefined, verticalAlign: (ce.lines && ce.lines.length > 1 && (ce.lines.length > 2 || ce.lines[0].fs !== ce.lines[1].fs)) ? VA.TOP : VA.CENTER, borders: bds, margins: { top: 0, bottom: 0, left: padL, right: 10 }, children: pars });
+                if (!isCont) (ce.lines || []).forEach(l => { const g = grp[grp.length - 1], sameF = g && JSON.stringify(g.font) === JSON.stringify(l.font) && Math.abs(g.fs - l.fs) < 0.3; if (g && sameF && g.u === l.u && l.y - g.y < 1.6 * l.fs && Math.abs(l.x - g.x) < 2 * l.fs && b.xs[ce.c + ce.cs] - g.x1 < 0.25 * cw) { g.text += ' ' + l.text; g.runs = g.runs.concat({ font: l.runs[0].font, text: ' ' }, l.runs); g.x1 = l.x1; g.y = l.y; } else grp.push({ text: l.text, runs: l.runs, font: l.font, fs: l.fs, u: l.u, x: l.x, x1: l.x1, y0: l.y, y: l.y }); });
+                const al = ce.align === 'ctr' ? AL.CENTER : ce.align === 'r' ? AL.RIGHT : AL.LEFT;
+                const top = grp.length ? grp[0].y0 - grp[0].fs - b.ys[ce.r] : 0, bottom = grp.length ? b.ys[ce.r + ce.rs] - grp[grp.length - 1].y : 0, onTop = grp.length > 0 && top + 4 < bottom;
+                const cellRuns = g => g.runs.flatMap(r => r.text.split(/(☐)/).filter(Boolean).map(t => t === '☐' ? new TextRun({ text: t, size: gsz(g.fs) + 2, font: 'MS Gothic' }) : new TextRun({ text: t, size: gsz(g.fs), scale: gsc(g.fs), underline: g.u ? {} : undefined, ...fontProps(r.font || ce.font || b.font || null, false) })));
+                const pars = grp.length ? grp.map((g, gi) => {
+                  const space = gi ? g.y0 - grp[gi - 1].y - 1.3 * g.fs : onTop ? top - 0.1 * g.fs : 0, ind = g.x - b.xs[ce.c] - padL / 20;
+                  return new Paragraph({ run: { size: gsz(g.fs) }, alignment: al, indent: al === AL.LEFT && ind > 4 ? { left: Math.round(ind * 20) } : undefined, spacing: { before: space > 2 ? Math.round(space * 20) : 0, after: 0, line: Math.max(40, Math.round(g.fs * (hasBn(g.text) ? 1.5 : 1.15) * 20)), lineRule: 'atLeast' }, children: cellRuns(g) });
+                }) : [new Paragraph({ run: { size: gsz(fs) }, spacing: { before: 0, after: 0, line: lh, lineRule: 'atLeast' }, children: [] })];
+                return new TableCell({ width: { size: w, type: WidthType.DXA }, columnSpan: ce.cs > 1 ? ce.cs : undefined, verticalMerge: ce.rs > 1 ? (isCont ? VM.CONTINUE : VM.RESTART) : undefined, verticalAlign: onTop ? VA.TOP : VA.CENTER, borders: bds, margins: { top: 0, bottom: 0, left: padL, right: 10 }, children: pars });
               }) }));
             }
             const tw = widths.reduce((a2, c2) => a2 + c2, 0);
@@ -2266,6 +2272,7 @@ function toolPdf2Word() {
         }
         if (nTb && !/@@(HOST|RULES)/.test(xml2)) {
           zz.file('word/document.xml', xml3);
+          Object.keys(zz.files).forEach(k => { if (zz.files[k].dir) delete zz.files[k]; });   // Word online can refuse a file with folder entries
           blob = await zz.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
           rep.push('Text sits in fixed text boxes and the PDF\'s table lines are drawn, so Word cannot move or overlap it.');
         }
@@ -5967,6 +5974,12 @@ async function pageRuleLines(n) {                     // straight lines and thin
           if (Math.min(bw, bh) <= 2.5) { if (bw >= bh) add(bx0, (by0 + by1) / 2, bx1, (by0 + by1) / 2, Math.max(bh, 0.5)); else add((bx0 + bx1) / 2, by0, (bx0 + bx1) / 2, by1, Math.max(bw, 0.5)); }
           else if (stroke) { const w = lw * sc; add(bx0, by0, bx1, by0, w); add(bx0, by1, bx1, by1, w); add(bx0, by0, bx0, by1, w); add(bx1, by0, bx1, by1, w); }
         } else if (stroke) { for (let i = 1; i < q.length; i++) add(q[i - 1][0], q[i - 1][1], q[i][0], q[i][1], lw * sc); }
+        else if (fill && q.length > 5) {                      // a border drawn as one thin filled shape (not as lines)
+          let area = 0, per = 0, square = true;
+          q.forEach((p, i) => { const n = q[(i + 1) % q.length], dx = Math.abs(n[0] - p[0]), dy = Math.abs(n[1] - p[1]); area += p[0] * n[1] - n[0] * p[1]; per += dx + dy; if (dx > 0.3 && dy > 0.3) square = false; });
+          const thick = per ? Math.abs(area) / per : 0;
+          if (square && thick > 0 && thick <= 2) q.forEach((p, i) => { const n = q[(i + 1) % q.length]; if (Math.abs(n[0] - p[0]) + Math.abs(n[1] - p[1]) >= 8) add(Math.min(p[0], n[0]), Math.min(p[1], n[1]), Math.max(p[0], n[0]), Math.max(p[1], n[1]), Math.max(thick, 0.5)); });
+        }
       }
       path = []; cur = null;
     };
@@ -6137,9 +6150,35 @@ function isRealTable(part, med, scanned) {            // a table has several row
   for (let k = 0; k < xs.length; k++) if (k === 0 || xs[k] - xs[k - 1] > 2 * tol) cols++;                                                       // distinct columns
   return cols >= 2;
 }
+function formMarks(items, rules) {                   // drawn check boxes -> "☐", fill-in lines -> "____", underlines -> underlined text
+  const T = 1.6, H = rules.filter(r => r.y0 === r.y1), V = rules.filter(r => r.x0 === r.x1), drop = new Set(), add = [];
+  const small = v => v >= 6 && v <= 30, near = (a, b) => Math.abs(a - b) <= T;
+  const hShort = H.filter(r => small(r.x1 - r.x0)).sort((a, b) => a.y0 - b.y0);
+  for (const top of hShort) {
+    if (drop.has(top)) continue;
+    const bot = hShort.find(b => !drop.has(b) && near(b.x0, top.x0) && near(b.x1, top.x1) && small(b.y0 - top.y0));
+    if (!bot) continue;
+    const side = x => V.find(v => !drop.has(v) && near(v.x0, x) && near(v.y0, top.y0) && near(v.y1, bot.y0)), l = side(top.x0), r = side(top.x1);
+    if (!l || !r) continue;
+    [top, bot, l, r].forEach(q => drop.add(q));
+    const hh = bot.y0 - top.y0;
+    add.push({ x: top.x0, y: bot.y0 - 1, w: top.x1 - top.x0, fs: Math.max(8, Math.min(20, hh)), str: '☐', font: null });
+  }
+  for (const r of H) {
+    const len = r.x1 - r.x0;
+    if (drop.has(r) || len < 20 || len > 140) continue;
+    if (V.some(v => v.x0 >= r.x0 - T && v.x0 <= r.x1 + T && r.y0 >= v.y0 - T && r.y0 <= v.y1 + T)) continue;   // part of a grid
+    const over = items.filter(it => r.y0 - it.y >= -1.5 && r.y0 - it.y <= 4 && Math.min(r.x1, it.x + it.w) - Math.max(r.x0, it.x) > 0.6 * Math.min(it.w, len));
+    drop.add(r);
+    if (over.length) { over.forEach(it => { it.u = true; }); continue; }
+    const by = items.find(it => Math.abs(it.y - r.y0) <= 4 && Math.abs(it.x + it.w - r.x0) <= 12), fs = by ? by.fs : 11;
+    add.push({ x: r.x0, y: by ? by.y : r.y0 - 1, w: len, fs, str: '_'.repeat(Math.max(3, Math.floor(len / (fs * 0.5)))), font: by ? by.font : null });
+  }
+  return { items: items.concat(add), rules: rules.filter(r => !drop.has(r)) };
+}
 function ruledTables(items, rules) {                  // tables drawn with real grid lines: one Word table per grid (merged cells included), text put into the cell it sits in
   const TOL = 1.6, H = rules.filter(r => r.y0 === r.y1 && r.x1 - r.x0 >= 4), V = rules.filter(r => r.x0 === r.x1 && r.y1 - r.y0 >= 4);
-  if (H.length < 4 || V.length < 4) return { tables: [], rest: items };
+  if (H.length < 2 || V.length < 2) return { tables: [], rest: items };
   const L = H.concat(V), par = L.map((_, i) => i), find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (a.x0 <= b.x1 + TOL && b.x0 <= a.x1 + TOL && a.y0 <= b.y1 + TOL && b.y0 <= a.y1 + TOL) par[find(i)] = find(j); }
   const comps = new Map(); L.forEach((l, i) => { const k = find(i); (comps.get(k) || comps.set(k, []).get(k)).push(l); });
@@ -6156,14 +6195,19 @@ function ruledTables(items, rules) {                  // tables drawn with real 
   }
   for (const { lines } of merged) {
     const hs = lines.filter(l => l.y0 === l.y1), vs = lines.filter(l => l.x0 === l.x1);
-    if (hs.length < 4 || vs.length < 4) continue;
+    if (hs.length < 2 || vs.length < 2) continue;
     const xs = cluster(vs.map(l => l.x0)), ys = cluster(hs.map(l => l.y0)), C = xs.length - 1, R = ys.length - 1;
-    if (C < 2 || R < 2 || C * R < 6) continue;
+    if (C < 1 || R < 1) continue;
+    const little = C < 2 || R < 2 || C * R < 6;          // a single box or a tiny grid must be fully drawn and of a sensible size
+    if (little && (xs[C] - xs[0] < 100 || ys[R] - ys[0] < 12 || ys[R] - ys[0] > 500)) continue;
     const cover = (segs, a, b) => { const iv = segs.filter(s => s[1] >= a - TOL && s[0] <= b + TOL).sort((p, q) => p[0] - q[0]); let at = a; for (const s of iv) { if (s[0] > at + TOL + 0.8) return false; at = Math.max(at, s[1]); if (at >= b - TOL) return true; } return at >= b - TOL; };
     const vSeg = xs.map(x => vs.filter(l => Math.abs(l.x0 - x) <= TOL).map(l => [l.y0, l.y1])), hSeg = ys.map(y => hs.filter(l => Math.abs(l.y0 - y) <= TOL).map(l => [l.x0, l.x1]));
     const hasV = (i, ya, yb) => cover(vSeg[i], ya, yb), hasH = (i, xa, xb) => cover(hSeg[i], xa, xb);
     let tot = 0, ok = 0; for (let r = 0; r < R; r++) for (let c = 0; c <= C; c++) { tot++; if (hasV(c, ys[r], ys[r + 1])) ok++; } for (let r = 0; r <= R; r++) for (let c = 0; c < C; c++) { tot++; if (hasH(r, xs[c], xs[c + 1])) ok++; }
-    if (ok / tot < 0.7) continue;
+    if (ok / tot < (little ? 0.8 : 0.7)) {               // many merged cells leave many inner lines out: then a complete outer frame is enough
+      const framed = !little && hasV(0, ys[0], ys[R]) && hasV(C, ys[0], ys[R]) && hasH(0, xs[0], xs[C]) && hasH(R, xs[0], xs[C]);
+      if (!framed) continue;
+    }
     const done = Array.from({ length: R }, () => new Array(C).fill(false)), cells = [];
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       if (done[r][c]) continue;
@@ -6178,7 +6222,9 @@ function ruledTables(items, rules) {                  // tables drawn with real 
     cells.forEach(ce => {
       const its = ce.its.sort((a, b) => a.y - b.y || a.x - b.x), ln = [];
       for (const it of its) { const l = ln[ln.length - 1]; if (l && Math.abs(it.y - l.y) <= 0.55 * Math.min(it.fs, l.fs)) { l.its.push(it); l.fs = Math.max(l.fs, it.fs); } else ln.push({ y: it.y, fs: it.fs, its: [it] }); }
-      ce.lines = ln.map(l => { l.its.sort((a, b) => a.x - b.x); let s = '', pv = null; for (const it of l.its) { s += (pv && it.x - (pv.x + pv.w) > 0.15 * l.fs ? ' ' : '') + it.str; pv = it; } return { text: s, x: l.its[0].x, x1: Math.max(...l.its.map(i => i.x + i.w)), y: l.y, fs: l.fs, font: domFont(l.its) }; });
+      ce.lines = ln.map(l => { l.its.sort((a, b) => a.x - b.x); let s = '', pv = null; const rs = []; for (const it of l.its) { const was = s.length; const gap = pv ? it.x - (pv.x + pv.w) : 0; if (gap > 0.15 * l.fs) s += ' '.repeat(gap > l.fs ? Math.min(60, Math.round(gap / (0.27 * l.fs))) : 1); s += it.str; pv = it;
+          const piece = s.slice(was), key = it.str === '☐' || /^_+$/.test(it.str) ? null : JSON.stringify(it.font), last = rs[rs.length - 1];   // bold and normal words in one line keep their own style
+          if (last && (key === null || last.key === key)) last.text += piece; else rs.push({ key, font: it.font, text: piece }); } return { text: s, runs: rs, u: l.its.every(i => i.u), x: l.its[0].x, x1: Math.max(...l.its.map(i => i.x + i.w)), y: l.y, fs: l.fs, font: domFont(l.its) }; });
       ce.text = ce.lines.map(l => l.text).join(' ').replace(/\s+/g, ' ').trim();
       ce.fs = its.length ? its.map(i => i.fs).sort((a, b) => a - b)[its.length >> 1] : 0; ce.font = domFont(its);
       const x0 = xs[ce.c], x1 = xs[ce.c + ce.cs], w = x1 - x0;
