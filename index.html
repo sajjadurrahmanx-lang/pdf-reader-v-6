@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-gaBAFNx965hmIpu7p05g5f2Hz+TxtDKQUVpZoKJsYnw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-s4HkqKGB/YVLGEp7ywqVOrVQ57nQ/fe3h0j7li8P+lw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1727,7 +1727,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v71 · 24 Dec 2026';
+const APP_VERSION = 'v73 · 25 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -2090,7 +2090,8 @@ function toolPdf2Word() {
     if (pages.every(p => !p.blocks.length)) { status.textContent = NO_TEXT; return; }
     showLoading(true, 'Creating the Word file…'); await loadLib('docx');
     const D = window.docx, { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle } = D;
-    const hs = v => Math.min(144, Math.max(6, Math.round(v * 2)));                       // half-points
+    const slim = v => v >= 8 ? v - 0.5 : v;                                               // Word's fonts run a little bigger than the PDF's: half a point less keeps every line in its place
+    const hs = v => Math.min(144, Math.max(6, Math.round((layoutSel.value === 'flow' ? v : slim(v)) * 2)));   // half-points
     const hasBn = t => /[ঀ-৿]/.test(t), exactMode = layoutSel.value !== 'flow', AT = (D.HeightRule && D.HeightRule.AT_LEAST) || 'atLeast';
     const fontProps = (f, bold) => f ? { font: { ascii: f.name, hAnsi: f.name, cs: 'Nirmala UI', eastAsia: f.name }, bold: !!(f.bold || bold), italics: !!f.italic } : { bold: !!bold };
     const mkRuns = (b, mono) => (b.runs && b.runs.length ? b.runs : [{ text: b.text, fs: b.fs, font: null }]).map(r => new TextRun({ text: r.text, size: hs(r.fs || b.fs), ...fontProps(r.font, b.head && !r.font), ...(mono ? {} : {}) }));
@@ -2135,28 +2136,33 @@ function toolPdf2Word() {
           } else if (b.type === 'gtable') {                                              // a table with drawn grid lines: one real Word table, same columns, rows and merged cells as the PDF
             const VM = D.VerticalMergeType || { RESTART: 'restart', CONTINUE: 'continue' }, AL = D.AlignmentType || { LEFT: 'left', CENTER: 'center', RIGHT: 'right' }, VA = D.VerticalAlign || { CENTER: 'center', TOP: 'top' };
             const C = b.xs.length - 1, R = b.ys.length - 1, widths = []; let acc = 0;
-            const gsz = f => Math.max(2, Math.round(f * 2)), gsc = f => Math.max(50, Math.min(100, Math.round(100 * f / (gsz(f) / 2) * 0.97)));   // tiny PDF text (under 3 pt) keeps its real size: nearest half point, the rest by narrowing the letters
+            const gsz = f => Math.max(2, Math.round(slim(f) * 2)), gsc = f => Math.max(50, Math.min(100, Math.round(100 * slim(f) / (gsz(f) / 2) * 0.97)));   // tiny PDF text (under 3 pt) keeps its real size: nearest half point, the rest by narrowing the letters
             for (let c = 0; c < C; c++) { const e = Math.round((b.xs[c + 1] - b.xs[0]) * 20); widths.push(Math.max(20, e - acc)); acc += widths[c]; }
-            const gaps = b.cells.filter(ce => ce.align === 'l' && ce.lines && ce.lines.length).map(ce => Math.min(...ce.lines.map(l => l.x)) - b.xs[ce.c]).sort((p2, q2) => p2 - q2), padL = Math.max(10, Math.min(60, Math.round((gaps[gaps.length >> 1] || 1) * 20)));   // the cell padding of the PDF
+            const gaps = b.cells.filter(ce => ce.align === 'l' && ce.lines && ce.lines.length).map(ce => Math.min(...ce.lines.map(l => l.x)) - b.xs[ce.c]).sort((p2, q2) => p2 - q2), padL = Math.max(80, Math.min(100, Math.round((gaps[gaps.length >> 1] || 1) * 20)));   // the cell padding of the PDF
             const bd = { style: BorderStyle.SINGLE, size: 4, color: '404040' }, bds = { top: bd, bottom: bd, left: bd, right: bd };
             const byRow = Array.from({ length: R }, () => []); b.cells.forEach(ce => byRow[ce.r].push(ce)); byRow.forEach(a => a.sort((p, q) => p.c - q.c));
             const cont = new Map();                                                      // cells hidden below a merged cell, per row
             b.cells.forEach(ce => { for (let k = 1; k < ce.rs; k++) { const a = cont.get(ce.r + k) || []; a.push(ce); cont.set(ce.r + k, a); } });
             const rowsG = [];
             for (let r = 0; r < R; r++) {
-              const all = byRow[r].concat(cont.get(r) || []).sort((p, q) => p.c - q.c), rh = Math.max(40, Math.round((b.ys[r + 1] - b.ys[r]) * 20));
+              const all = byRow[r].concat(cont.get(r) || []).sort((p, q) => p.c - q.c), rh = Math.max(20, Math.round((b.ys[r + 1] - b.ys[r]) * 20) - 10);
               rowsG.push(new TableRow({ height: { value: rh, rule: AT }, cantSplit: true, children: all.map(ce => {
-                const w = widths.slice(ce.c, ce.c + ce.cs).reduce((a2, c2) => a2 + c2, 0), isCont = ce.r !== r, fs = ce.fs || b.fs, lh = Math.max(40, Math.round(fs * (hasBn(ce.text) ? 1.5 : 1.2) * 20));
+                const w = widths.slice(ce.c, ce.c + ce.cs).reduce((a2, c2) => a2 + c2, 0), isCont = ce.r !== r, fs = ce.fs || b.fs, lh = Math.max(40, Math.round(slim(fs) * (hasBn(ce.text) ? 1.5 : 1.2) * 20));
                 const cw = b.xs[ce.c + ce.cs] - b.xs[ce.c], grp = [];                         // lines of one wrapped sentence become one paragraph; lines with another font, size or a short line stay separate
-                if (!isCont) (ce.lines || []).forEach(l => { const g = grp[grp.length - 1], sameF = g && JSON.stringify(g.font) === JSON.stringify(l.font) && Math.abs(g.fs - l.fs) < 0.3; if (g && sameF && g.u === l.u && l.y - g.y < 1.6 * l.fs && Math.abs(l.x - g.x) < 2 * l.fs && b.xs[ce.c + ce.cs] - g.x1 < 0.25 * cw) { g.text += ' ' + l.text; g.runs = g.runs.concat({ font: l.runs[0].font, text: ' ' }, l.runs); g.x1 = l.x1; g.y = l.y; } else grp.push({ text: l.text, runs: l.runs, font: l.font, fs: l.fs, u: l.u, x: l.x, x1: l.x1, y0: l.y, y: l.y }); });
+                if (!isCont) (ce.lines || []).forEach(l => { const g = grp[grp.length - 1], sameF = g && JSON.stringify(g.font) === JSON.stringify(l.font) && Math.abs(g.fs - l.fs) < 0.3; if (g && sameF && !g.tabs.length && !l.tabs.length && !g.bs.length && !l.bs.length && g.u === l.u && l.y - g.y < 1.6 * l.fs && Math.abs(l.x - g.x) < 2 * l.fs && b.xs[ce.c + ce.cs] - g.x1 < 0.25 * cw) { g.text += ' ' + l.text; g.runs = g.runs.concat({ font: l.runs[0].font, text: ' ' }, l.runs); g.x1 = l.x1; g.y = l.y; } else grp.push({ text: l.text, runs: l.runs, tabs: l.tabs, bs: l.bs, font: l.font, fs: l.fs, u: l.u, x: l.x, x1: l.x1, y0: l.y, y: l.y }); });
                 const al = ce.align === 'ctr' ? AL.CENTER : ce.align === 'r' ? AL.RIGHT : AL.LEFT;
                 const top = grp.length ? grp[0].y0 - grp[0].fs - b.ys[ce.r] : 0, bottom = grp.length ? b.ys[ce.r + ce.rs] - grp[grp.length - 1].y : 0, onTop = grp.length > 0 && top + 4 < bottom;
-                const cellRuns = g => g.runs.flatMap(r => r.text.split(/(☐)/).filter(Boolean).map(t => t === '☐' ? new TextRun({ text: t, size: gsz(g.fs) + 2, font: 'MS Gothic' }) : new TextRun({ text: t, size: gsz(g.fs), scale: gsc(g.fs), underline: g.u ? {} : undefined, ...fontProps(r.font || ce.font || b.font || null, false) })));
+                const boxSize = (g, v) => !v ? g.fs : v < 0 ? -v : Math.max(g.fs, Math.min(v, 1.5 * g.fs, 16));           // a drawn box keeps roughly its own size
+                let boxNo = 0;
+                const cellRuns = g => (boxNo = 0, g.runs.flatMap(r => r.text.split(/(☐)/).filter(Boolean).map(t => t === '☐' ? new TextRun({ text: t, size: gsz(boxSize(g, g.bs[boxNo++])), font: 'MS Gothic' }) : new TextRun({ text: t, size: gsz(g.fs), scale: gsc(g.fs), underline: g.u ? {} : undefined, ...fontProps(r.font || ce.font || b.font || null, false) }))));
+                const tall = x => x.bs.some(v => v > 0) ? Math.max(...x.bs.map(v => boxSize(x, v))) : x.fs, lineH = x => x.bs.some(v => v > 0) ? 1.15 * tall(x) : (hasBn(x.text) ? 1.5 : 1.17) * slim(x.fs);
+                const gapsB = grp.map((g, gi) => Math.max(0, (gi ? g.y0 - grp[gi - 1].y - 1.3 * g.fs - 0.25 * (tall(grp[gi - 1]) - grp[gi - 1].fs) : onTop ? top - 0.1 * g.fs : 0) - 1.3 * (tall(g) - g.fs)));   // a line with a big box is taller: take that out of the gaps around it
+                const gapSum = gapsB.reduce((a2, c2) => a2 + c2, 0), room = b.ys[ce.r + ce.rs] - b.ys[ce.r] - 2 - grp.reduce((a2, g) => a2 + lineH(g), 0), shrink = gapSum > 0 && gapSum > room ? Math.max(0, room) / gapSum : 1;   // never let the gaps make the row taller than in the PDF
                 const pars = grp.length ? grp.map((g, gi) => {
-                  const space = gi ? g.y0 - grp[gi - 1].y - 1.3 * g.fs : onTop ? top - 0.1 * g.fs : 0, ind = g.x - b.xs[ce.c] - padL / 20;
-                  return new Paragraph({ run: { size: gsz(g.fs) }, alignment: al, indent: al === AL.LEFT && ind > 4 ? { left: Math.round(ind * 20) } : undefined, spacing: { before: space > 2 ? Math.round(space * 20) : 0, after: 0, line: Math.max(40, Math.round(g.fs * (hasBn(g.text) ? 1.5 : 1.15) * 20)), lineRule: 'atLeast' }, children: cellRuns(g) });
-                }) : [new Paragraph({ run: { size: gsz(fs) }, spacing: { before: 0, after: 0, line: lh, lineRule: 'atLeast' }, children: [] })];
-                return new TableCell({ width: { size: w, type: WidthType.DXA }, columnSpan: ce.cs > 1 ? ce.cs : undefined, verticalMerge: ce.rs > 1 ? (isCont ? VM.CONTINUE : VM.RESTART) : undefined, verticalAlign: onTop ? VA.TOP : VA.CENTER, borders: bds, margins: { top: 0, bottom: 0, left: padL, right: 10 }, children: pars });
+                  const space = gapsB[gi] * shrink, ind = g.x - b.xs[ce.c] - padL / 20, gal = g.tabs.length ? AL.LEFT : al;
+                  return new Paragraph({ run: { size: gsz(g.fs) }, alignment: gal, tabStops: g.tabs.length ? g.tabs.map(tx => ({ type: (D.TabStopType && D.TabStopType.LEFT) || 'left', position: Math.max(20, Math.round((tx - b.xs[ce.c]) * 20) - padL) })) : undefined, indent: gal === AL.LEFT && ind > 4 ? { left: Math.round(ind * 20) } : undefined, spacing: { before: space > 2 ? Math.round(space * 20) : 0, after: 0, line: Math.max(40, Math.round((g.bs.some(v => v > 0) ? tall(g) : slim(g.fs)) * (hasBn(g.text) ? 1.5 : 1.15) * 20)), lineRule: g.bs.some(v => v > 0) && !hasBn(g.text) ? 'exact' : 'atLeast' }, children: cellRuns(g) });
+                }) : [(low => new Paragraph({ run: { size: low < lh ? 2 : gsz(fs) }, spacing: { before: 0, after: 0, line: Math.min(lh, low), lineRule: low < lh ? 'exact' : 'atLeast' }, children: [] }))(Math.max(20, Math.round((b.ys[ce.r + ce.rs] - b.ys[ce.r]) * 20) - 20))];
+                return new TableCell({ width: { size: w, type: WidthType.DXA }, columnSpan: ce.cs > 1 ? ce.cs : undefined, verticalMerge: ce.rs > 1 ? (isCont ? VM.CONTINUE : VM.RESTART) : undefined, verticalAlign: onTop ? VA.TOP : VA.CENTER, borders: bds, margins: { top: 0, bottom: 0, left: padL, right: al === AL.RIGHT && grp.length ? Math.max(80, Math.min(160, Math.round((b.xs[ce.c + ce.cs] - Math.max(...ce.lines.map(l => l.x1))) * 20))) : 20 }, children: pars });
               }) }));
             }
             const tw = widths.reduce((a2, c2) => a2 + c2, 0);
@@ -2234,7 +2240,9 @@ function toolPdf2Word() {
     if (pages.some(x => x.framed)) {                    // turn the frames into page-fixed text boxes (Word never moves or overlaps those) and draw the PDF's lines
       try {
         await loadLib('jszip');
-        const zz = await JSZip.loadAsync(await blob.arrayBuffer()), xml0 = await zz.file('word/document.xml').async('string');
+        const zz = await JSZip.loadAsync(await blob.arrayBuffer()), xml0 = (await zz.file('word/document.xml').async('string')).replace(/<\/w:tabs><w:tabs>/g, '')   // one tab list per paragraph (the library writes one per stop)
+          .replace(/<w:tblpPr ([^>]*?) overlap="[^"]*">(<w:tblOverlap [^>]*\/>)<\/w:tblpPr>/g, '<w:tblpPr $1/>$2')   // the library puts the overlap setting in the wrong place; Word is strict about that
+          .replace(/<w:t xml:space="preserve">([^<]*\t[^<]*)<\/w:t>/g, (q, t) => '<w:t xml:space="preserve">' + t.split('\t').join('</w:t><w:tab/><w:t xml:space="preserve">') + '</w:t>');
         const useHdr = (xml0.match(/<w:sectPr>/g) || []).length === pages.length, hdrRules = {}; let did = 1000; const E = v => Math.round(v * 12700), runs = {}; let curIdx = -1, nTb = 0;
         const shape = (x, y, w, hh, inner, behind, fill) => '<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="' + (behind ? 1 : 100 + did) + '" behindDoc="' + (behind ? 1 : 0) + '" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>' +
           '<wp:positionH relativeFrom="page"><wp:posOffset>' + E(x) + '</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>' + E(y) + '</wp:posOffset></wp:positionV>' +
@@ -6162,7 +6170,9 @@ function formMarks(items, rules) {                   // drawn check boxes -> "�
     if (!l || !r) continue;
     [top, bot, l, r].forEach(q => drop.add(q));
     const hh = bot.y0 - top.y0;
-    add.push({ x: top.x0, y: bot.y0 - 1, w: top.x1 - top.x0, fs: Math.max(8, Math.min(20, hh)), str: '☐', font: null });
+    let by = null, bd = 60;                             // the words this box belongs to: the nearest text whose baseline lies within the height of the box
+    for (const it of items) { if (it.y < top.y0 - 2 || it.y > bot.y0 + 3) continue; const d = Math.max(0, it.x - top.x1, top.x0 - (it.x + it.w)); if (d < bd) { bd = d; by = it; } }
+    add.push({ x: top.x0, y: by ? by.y : bot.y0 - 1, w: top.x1 - top.x0, fs: by ? by.fs : Math.max(8, Math.min(12, hh)), bs: hh, str: '☐', font: null });
   }
   for (const r of H) {
     const len = r.x1 - r.x0;
@@ -6222,9 +6232,10 @@ function ruledTables(items, rules) {                  // tables drawn with real 
     cells.forEach(ce => {
       const its = ce.its.sort((a, b) => a.y - b.y || a.x - b.x), ln = [];
       for (const it of its) { const l = ln[ln.length - 1]; if (l && Math.abs(it.y - l.y) <= 0.55 * Math.min(it.fs, l.fs)) { l.its.push(it); l.fs = Math.max(l.fs, it.fs); } else ln.push({ y: it.y, fs: it.fs, its: [it] }); }
-      ce.lines = ln.map(l => { l.its.sort((a, b) => a.x - b.x); let s = '', pv = null; const rs = []; for (const it of l.its) { const was = s.length; const gap = pv ? it.x - (pv.x + pv.w) : 0; if (gap > 0.15 * l.fs) s += ' '.repeat(gap > l.fs ? Math.min(60, Math.round(gap / (0.27 * l.fs))) : 1); s += it.str; pv = it;
+      for (const l of ln) { const words = l.its.filter(i => i.str !== '☐'); if (words.length) l.fs = Math.max(...words.map(i => i.fs)); }
+      ce.lines = ln.map(l => { l.its.sort((a, b) => a.x - b.x); let s = '', pv = null; const rs = [], tabs = []; for (const it of l.its) { const was = s.length; const gap = pv ? it.x - (pv.x + pv.w) : 0; if (pv && (gap > 1.2 * l.fs || (it.bs && gap > 0.5 * l.fs))) { s += '\t'; tabs.push(it.x); } else if (gap > 0.15 * l.fs) s += ' '; s += it.str; pv = it;
           const piece = s.slice(was), key = it.str === '☐' || /^_+$/.test(it.str) ? null : JSON.stringify(it.font), last = rs[rs.length - 1];   // bold and normal words in one line keep their own style
-          if (last && (key === null || last.key === key)) last.text += piece; else rs.push({ key, font: it.font, text: piece }); } return { text: s, runs: rs, u: l.its.every(i => i.u), x: l.its[0].x, x1: Math.max(...l.its.map(i => i.x + i.w)), y: l.y, fs: l.fs, font: domFont(l.its) }; });
+          if (last && (key === null || last.key === key)) last.text += piece; else rs.push({ key, font: it.font, text: piece }); } return { text: s, runs: rs, tabs, bs: l.its.filter(i => i.str === '☐').map(i => i.bs || -i.fs), u: l.its.every(i => i.u), x: l.its[0].x, x1: Math.max(...l.its.map(i => i.x + i.w)), y: l.y, fs: l.fs, font: domFont(l.its) }; });
       ce.text = ce.lines.map(l => l.text).join(' ').replace(/\s+/g, ' ').trim();
       ce.fs = its.length ? its.map(i => i.fs).sort((a, b) => a - b)[its.length >> 1] : 0; ce.font = domFont(its);
       const x0 = xs[ce.c], x1 = xs[ce.c + ce.cs], w = x1 - x0;
