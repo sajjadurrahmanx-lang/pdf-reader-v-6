@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-qZRSPnPoXD1+0jXTRshrxIZHK/ZE+i6dUpyoQdXp2YQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-bjUOKCeGZA19UIZJ6jKaO8HeHob/xIDubLH41CLj27M=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1735,7 +1735,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v74 · 25 Dec 2026';
+const APP_VERSION = 'v75 · 25 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -2370,6 +2370,88 @@ function toolHtml2Pdf() {
     ta, pick, input, frow('Page size', size), frow('Orientation', orient), frow('Margins', margin), prep, status, btnWrap);
 }
 
+// Word files with fixed-place objects: after the browser has laid the page out, pull text back inside its lines and move check boxes off the words
+async function wdTidyPages(area) {
+  const pages = area.querySelectorAll('.wpage'); if (!pages.length) return;
+  const css = [];                                      // measure with the same rules the print window will use
+  Array.from(document.styleSheets).forEach(sh => Array.from(sh.cssRules).forEach(r => { if (r.media && /print/.test(r.media.mediaText)) Array.from(r.cssRules).forEach(c => { if (/^#docPrint/.test(c.selectorText || '')) css.push(c.cssText); }); }));
+  const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.append(st);
+  const old = area.getAttribute('style');
+  Object.assign(area.style, { display: 'block', position: 'absolute', left: '-20000px', top: '0', width: '900px', visibility: 'hidden' });
+  try {
+    if (document.fonts) await document.fonts.ready;
+    const textNodes = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = []; while (w.nextNode()) if (w.currentNode.textContent.replace(/[\s\u200B]/g, '')) out.push(w.currentNode); return out; };
+    const textRects = el => textNodes(el).flatMap(n => { const out = [], re = /\S+/g; let m; while ((m = re.exec(n.textContent))) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); Array.from(g.getClientRects()).forEach(r => { if (r.width > 0.5) out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom, s: m[0] }); }); } return out; });
+    for (const page of pages) {
+      const pr = page.getBoundingClientRect(), kids = Array.from(page.querySelectorAll(':scope > .wabs')), PT = 4 / 3;
+      const rect = el => el.getBoundingClientRect();
+      const blank = kids.filter(k => !k.textContent.replace(/\u200B/g, '').trim()).map(el => ({ el, r: rect(el) }));
+      // a check box is either one outlined shape or four short lines
+      const boxes = [], used = new Set(), near = (a, b) => Math.abs(a - b) < 2.5;
+      const sides = blank.filter(o => o.r.width <= 2.5 && o.r.height >= 8 && o.r.height <= 40).sort((a, b) => a.r.left - b.r.left);
+      const caps = blank.filter(o => o.r.height <= 2.5 && o.r.width >= 8 && o.r.width <= 46);
+      for (const a of sides) {
+        if (used.has(a)) continue;
+        for (const b of sides) {
+          const w = b.r.left - a.r.left; if (used.has(b) || w < 7 || w > 45 || !near(a.r.top, b.r.top) || !near(a.r.height, b.r.height)) continue;
+          const cap = y => caps.find(c => !used.has(c) && near(c.r.left, a.r.left) && near(c.r.top, y) && Math.abs(c.r.width - w) < 4);
+          const t = cap(a.r.top), u = cap(a.r.bottom); if (!t || !u) continue;
+          // lines that carry on past a corner belong to a table cell, not to a check box
+          if (caps.some(c => c !== t && c !== u && (near(c.r.top, a.r.top) || near(c.r.top, a.r.bottom)) && (near(c.r.right, a.r.left) || near(c.r.left, b.r.right))) || blank.some(o => o.r.height <= 2.5 && o.r.width > 46 && (near(o.r.top, a.r.top) || near(o.r.top, a.r.bottom)) && o.r.left < b.r.right + 3 && o.r.right > a.r.left - 3)) continue;
+          [a, b, t, u].forEach(o => used.add(o));
+          boxes.push({ el: a.el, rest: [b.el, t.el, u.el], r: { left: a.r.left, top: a.r.top, width: w, height: a.r.height, right: a.r.left + w, bottom: a.r.bottom } }); break;
+        }
+      }
+      blank.forEach(o => { if (o.el.style.borderStyle && o.r.width >= 8 && o.r.width <= 45 && o.r.height >= 8 && o.r.height <= 40) boxes.push({ el: o.el, rest: [], r: o.r }); });
+      const rules = blank.filter(o => !used.has(o)).map(o => o.r);
+      const upright = rules.filter(r => r.width <= 3 && r.height > 9);
+      const flat = rules.filter(r => r.height <= 3 && r.width > 150);
+      const edge = flat.length ? Math.max(...flat.map(r => r.right)) : pr.right - 18 * PT;
+      // 1. text that runs past a line or the page, or wraps into what is below, is set a little smaller
+      const texts = kids.filter(k => k.querySelector('p') && !k.querySelector('table')).concat(Array.from(page.querySelectorAll('td')));
+      for (const el of texts) {
+        const words = textRects(el); if (!words.length) continue;
+        const r = rect(el), cell = el.tagName === 'TD', x = Math.min(...words.map(w => w.l)), y0 = Math.min(...words.map(w => w.t)), y1 = Math.max(...words.map(w => w.b));
+        let right = cell ? r.right - 1.5 * PT : (r.width > 200 * PT ? Math.min(r.right, Math.max(edge, x + 40)) : r.right);   // short boxes (page numbers, labels) keep their own width
+        upright.forEach(v => { if (v.left > x + 30 && v.left < right && v.top < y1 - 3 && v.bottom > y0 + 3) right = v.left - 3 * PT; });
+        const set = cell && el.rowSpan < 2 && /pt$/.test(el.parentNode.style.height) ? parseFloat(el.parentNode.style.height) * PT : 0;
+        const tall = cell ? (set ? set + 4 * PT : Infinity) : r.height + 3 * PT;
+        const high = () => cell ? Array.from(el.children).reduce((a, c) => a + c.offsetHeight + (parseFloat(getComputedStyle(c).marginTop) || 0), 0) : el.scrollHeight;
+        const floor = cell ? Infinity : Math.min(Infinity, ...flat.filter(h => h.width > 400 && h.top > y0 + 16 * PT && h.top < y1 - 2 && h.left < x + 20 && h.right > x + 40).map(h => h.top));   // a long line the text must stay above
+        const spill = () => textRects(el).some(w => w.r > right + 1 || w.b > floor + 2) || high() > tall;
+        if (!spill()) continue;
+        if (!cell) el.style.width = Math.max(20, right - r.left) + 'px';
+        const spans = Array.from(el.querySelectorAll('p, span')).filter(n => n.style.fontSize || n.style.lineHeight);
+        const base = spans.map(n => [n, parseFloat(n.style.fontSize), /pt$/.test(n.style.lineHeight) ? parseFloat(n.style.lineHeight) : 0]);
+        for (let f = 0.98; f > 0.775 && spill(); f -= 0.02) base.forEach(([n, fs, lh]) => { if (fs) n.style.fontSize = (fs * f).toFixed(2) + 'pt'; if (lh) n.style.lineHeight = (lh * f).toFixed(2) + 'pt'; });
+        if (cell && spill()) base.forEach(([n, fs, lh]) => { if (fs) n.style.fontSize = fs + 'pt'; if (lh) n.style.lineHeight = lh + 'pt'; });   // a really tall cell stays as it is
+      }
+      // 2. check boxes drawn on top of words go beside their own word
+      if (!boxes.length) continue;
+      const words = textRects(page);
+      const rows = [];
+      boxes.sort((a, b) => a.r.top - b.r.top).forEach(b => { const c = b.r.top + b.r.height / 2, row = rows.find(w => Math.abs(w.c - c) < 8 * PT); if (row) row.list.push(b); else rows.push({ c, list: [b] }); });
+      for (const row of rows) {
+        const list = row.list.sort((a, b) => a.r.left - b.r.left);
+        const line = words.filter(w => Math.abs((w.t + w.b) / 2 - row.c) < 9 * PT).sort((a, b) => a.l - b.l);
+        const hit = b => line.some(w => w.l < b.r.right + 1 && w.r > b.r.left - 1 && w.t < b.r.bottom - 2 && w.b > b.r.top + 2);
+        if (!list.some(hit)) continue;
+        const labels = []; line.forEach(w => { const last = labels[labels.length - 1]; if (last && w.l - last.r < 7 * PT && !/^(Yes|No)$/.test(w.s)) { last.r = w.r; last.s += ' ' + w.s; } else labels.push({ ...w }); });
+        const mine = labels.filter(w => w.r > list[0].r.left - 12 * PT).slice(0, list.length);
+        if (mine.length !== list.length) continue;
+        const after = mine.every(w => /^(Yes|No)$/.test(w.s));
+        list.forEach((b, i) => {
+          const w = mine[i], size = Math.min(b.r.width, b.r.height, 10 * PT), left = after ? w.r + 3 * PT : w.l - size - 3 * PT;
+          b.rest.forEach(n => n.remove());
+          Object.assign(b.el.style, { background: 'none', border: '0.75pt solid #333', padding: '0', left: (left - pr.left) + 'px', top: ((w.t + w.b) / 2 - size / 2 - pr.top) + 'px', width: size + 'px', height: size + 'px' });
+        });
+      }
+    }
+  } finally {
+    st.remove();
+    if (old == null) area.removeAttribute('style'); else area.setAttribute('style', old);
+  }
+}
 function toolWord2Pdf() {
   toolTitle.textContent = 'Word (.docx) → PDF';
   const input = h('input', { type: 'file', accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
@@ -2391,6 +2473,7 @@ function toolWord2Pdf() {
       const notes = new Set(); let own = false;
       try {                                              // our own reader keeps tables, borders, colours, widths, pictures
         const r = await docxToDom(buf, notes); area.append(r.root); own = true;
+        await wdTidyPages(area).catch(e => console.warn(e));
         const P = r.page; setDocPageRules(['@page{size:' + P.w.toFixed(1) + 'pt ' + P.h.toFixed(1) + 'pt;margin:' + [P.mt, P.mr, P.mb, P.ml].map(x => x.toFixed(1) + 'pt').join(' ') + '}']);
       } catch (e) {
         console.error(e); area.replaceChildren(); notes.clear();
