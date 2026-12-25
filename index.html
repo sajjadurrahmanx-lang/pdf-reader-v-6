@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-s4HkqKGB/YVLGEp7ywqVOrVQ57nQ/fe3h0j7li8P+lw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-qZRSPnPoXD1+0jXTRshrxIZHK/ZE+i6dUpyoQdXp2YQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -259,6 +259,14 @@ body.dragging #viewerContainer{outline:3px dashed var(--accent);outline-offset:-
   #docPrint .wdoc td,#docPrint .wdoc th{border:0;padding:0 5.4pt;vertical-align:top;overflow-wrap:anywhere}
   #docPrint .wdoc tr{break-inside:auto}
   #docPrint .wdoc img{max-width:100%}
+  #docPrint .wdoc .wpage{position:relative;box-sizing:border-box;overflow:hidden;margin:0;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #docPrint .wdoc .wpage:last-child{break-after:auto;page-break-after:auto}
+  #docPrint .wdoc .wpage div{margin:0}
+  #docPrint .wdoc .wpage .wflow{position:relative;z-index:1;height:100%}
+  #docPrint .wdoc .wpage table p span{line-height:1}
+  #docPrint .wdoc .wpage .wabs{position:absolute;box-sizing:border-box}
+  #docPrint .wdoc .wpage .wabs p{white-space:pre-wrap;overflow-wrap:normal}
+  #docPrint .wdoc .wpage img{max-width:none}
   #docPrint table{border-collapse:collapse;width:100%;margin:8px 0}
   #docPrint td,#docPrint th{border:1px solid #888;padding:4px 6px;vertical-align:top}
   #docPrint h1{font-size:20pt}#docPrint h2{font-size:16pt}#docPrint h3{font-size:14pt}
@@ -1727,7 +1735,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v73 · 25 Dec 2026';
+const APP_VERSION = 'v74 · 25 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -8527,8 +8535,12 @@ async function docxToDom(buf, notes) {
   // ---- relationships and images
   const rels = new Map(); if (relX) Array.from(relX.documentElement.children).forEach(r => { if (r.localName === 'Relationship') rels.set(r.getAttribute('Id'), { t: r.getAttribute('Target') || '', mode: r.getAttribute('TargetMode') }); });
   const imgCache = new Map(); let imgBytes = 0;
+  // exact-position documents (text boxes and lines fixed on the page, as made by PDF → Word): every section is drawn as one real page
+  const pageMode = Array.from(docX.getElementsByTagNameNS('*', 'positionH')).some(e => e.getAttribute('relativeFrom') === 'page')
+    && Array.from(docX.getElementsByTagNameNS('*', 'pgMar')).every(m => ['top', 'left', 'right', 'bottom'].every(k => (wdN(m, k) ?? 1440) <= 400));
+  let curPage = null, curRels = rels;
   const image = async rid => {
-    const rel = rels.get(rid); if (!rel || rel.mode === 'External') return null;
+    const rel = curRels.get(rid); if (!rel || rel.mode === 'External') return null;
     let path = rel.t.startsWith('/') ? rel.t.slice(1) : 'word/' + rel.t; path = path.replace(/\/\.\//g, '/'); while (/[^/]+\/\.\.\//.test(path)) path = path.replace(/[^/]+\/\.\.\//, '');
     if (imgCache.has(path)) return imgCache.get(path);
     const f = zip.file(path); let url = null;
@@ -8627,9 +8639,45 @@ async function docxToDom(buf, notes) {
         const t = wdA(c, 'type'); if (t === 'page') { flush(); holder.pageBreak(); } else { flush(); holder.el.append(document.createElement('br')); }
       }
       else if (ln === 'sym') { const ch = parseInt(wdA(c, 'char') || '', 16); if (ch) buf += (ch >= 0xF000 ? '•' : String.fromCharCode(ch)); }
-      else if (ln === 'drawing' || ln === 'pict' || ln === 'object' || ln === 'AlternateContent') { flush(); const ns = await drawingNodes(c, ctx); ns.forEach(n => holder.el.append(n)); }
+      else if (ln === 'drawing' || ln === 'pict' || ln === 'object' || ln === 'AlternateContent') { flush(); if (curPage && await anchored(c)) continue; const ns = await drawingNodes(c, ctx); ns.forEach(n => holder.el.append(n)); }
     }
     flush();
+  }
+  async function anchored(el) {                         // an object fixed to the page: put it at exactly that place
+    const an = el.getElementsByTagNameNS('*', 'anchor')[0]; if (!an) return false;
+    const one = (p, n) => p && p.getElementsByTagNameNS('*', n)[0], H = one(an, 'positionH'), V = one(an, 'positionV'), ext = one(an, 'extent');
+    const oh = one(H, 'posOffset'), ov = one(V, 'posOffset');
+    if (!oh || !ov || !ext || H.getAttribute('relativeFrom') !== 'page' || V.getAttribute('relativeFrom') !== 'page') return false;
+    const page = curPage, box = document.createElement('div'); bump(); box.className = 'wabs';
+    const w = (+ext.getAttribute('cx') || 0) / 12700, hh = (+ext.getAttribute('cy') || 0) / 12700;
+    Object.assign(box.style, { left: (+oh.textContent || 0) / 12700 + 'pt', top: (+ov.textContent || 0) / 12700 + 'pt', width: w + 'pt', height: hh + 'pt', zIndex: an.getAttribute('behindDoc') === '1' ? '0' : '2' });
+    const tx = one(an, 'txbxContent'), spPr = one(an, 'spPr'), fill = spPr && Array.from(spPr.children).find(c => c.localName === 'solidFill'), col = fill && one(fill, 'srgbClr'), blip = one(an, 'blip');
+    if (col && wdHex(col.getAttribute('val'))) box.style.backgroundColor = '#' + col.getAttribute('val');
+    const ln = spPr && Array.from(spPr.children).find(c => c.localName === 'ln');
+    if (ln && !Array.from(ln.children).some(c => c.localName === 'noFill')) { const lc = one(ln, 'srgbClr'); box.style.border = Math.max(0.5, (+ln.getAttribute('w') || 9525) / 12700) + 'pt solid ' + (lc && wdHex(lc.getAttribute('val')) ? '#' + lc.getAttribute('val') : '#000000'); }
+    if (tx) {
+      const bp = one(an, 'bodyPr'), ins = (k, d) => { const v = bp && bp.getAttribute(k); return (v == null || v === '' ? d : +v) / 12700 + 'pt'; };
+      box.style.padding = [ins('tIns', 45720), ins('rIns', 91440), ins('bIns', 45720), ins('lIns', 91440)].join(' ');
+      curPage = null; (await blocks(tx, { tblP: null, tblR: null })).forEach(n => box.append(n)); curPage = page;
+    } else if (blip) {
+      const rid = blip.getAttributeNS(WD_R, 'embed') || blip.getAttribute('r:embed'), url = rid && await image(rid);
+      if (url) { const im = document.createElement('img'); bump(); im.src = url; im.alt = ''; im.style.width = w + 'pt'; im.style.height = hh + 'pt'; im.style.display = 'block'; box.append(im); }
+    } else if (!col && !box.style.border) return false;
+    page.append(box); return true;
+  }
+  function tabLayout(el, stops, indent) {              // tab stops: each piece between two tabs gets exactly its width
+    const segs = [[]];
+    Array.from(el.childNodes).forEach(n => {
+      const t = n.textContent || '';
+      if (n.nodeType === 1 && n.tagName === 'SPAN' && t.includes('\t')) t.split('\t').forEach((part, i) => { if (i) segs.push([]); if (part) { const c = n.cloneNode(false); c.textContent = part; segs[segs.length - 1].push(c); } });
+      else segs[segs.length - 1].push(n);
+    });
+    if (segs.length < 2) return;
+    el.replaceChildren(); el.style.whiteSpace = 'pre'; let at = indent;
+    segs.forEach((seg, i) => {
+      if (i === segs.length - 1 || i >= stops.length) { seg.forEach(n => el.append(n)); return; }
+      const box = document.createElement('span'); bump(); box.style.display = 'inline-block'; box.style.textIndent = '0'; box.style.width = Math.max(0, stops[i] - at) + 'pt'; at = stops[i]; seg.forEach(n => box.append(n)); el.append(box);
+    });
   }
   // ---- paragraphs
   async function paragraph(p, ctx) {
@@ -8641,6 +8689,8 @@ async function docxToDom(buf, notes) {
     const holder = { nodes, el: mk(), pageBreak() { nodes.push(holder.el); const d = document.createElement('div'); d.style.breakAfter = 'page'; d.style.height = '0'; nodes.push(d); holder.el = mk(); holder.el.style.breakBefore = 'auto'; } };
     if (lab) { const lr = wdMerge(markR, lab.def.r), sp = styledSpan(lab.text, lr, false); sp.style.display = 'inline-block'; sp.style.textIndent = '0'; const hg = Math.max(0, -(pp.first || 0)); sp.style.minWidth = (hg || 18) + 'pt'; sp.style.whiteSpace = 'pre'; holder.el.append(sp); }
     await inline(p, holder, ctx, pStyleId, ctx.tblR);
+    const tabs = pageMode && ppr ? wdK(wdK1(ppr, 'tabs'), 'tab').filter(t => wdA(t, 'val') !== 'clear').map(t => (wdN(t, 'pos') || 0) / 20).sort((a, b) => a - b) : [];
+    if (tabs.length) tabLayout(holder.el, tabs, (pp.left || 0) + (pp.first || 0));
     if (!holder.el.textContent.trim() && !holder.el.querySelector('img,.wtx,br')) holder.el.append(document.createTextNode('​'));
     nodes.push(holder.el); nodes.meta = { sid: pStyleId || '', ctx: !!pp.ctxSp, first: nodes[0], last: holder.el };
     const sp = wdK1(ppr, 'sectPr'); if (sp && wdA(wdK1(sp, 'type'), 'val') !== 'continuous') { const d = document.createElement('div'); d.style.breakAfter = 'page'; d.style.height = '0'; nodes.push(d); }
@@ -8675,9 +8725,9 @@ async function docxToDom(buf, notes) {
     const thead = document.createElement('thead'), tbody = document.createElement('tbody'); let headDone = false, hdrRows = 0;
     const nRows = rows.length;
     for (let ri = 0; ri < nRows; ri++) {
-      const R = rows[ri], trEl = document.createElement('tr'); bump();
+      const R = rows[ri], trEl = document.createElement('tr'); bump(); const tr = rowsX[ri];
       const isHdr = !headDone && !!wdK1(R.trPr, 'tblHeader'); if (!isHdr) headDone = true;
-      const h0 = wdN(wdK1(R.trPr, 'trHeight'), 'val'); if (h0) trEl.style.height = h0 / 20 + 'pt';
+      const h0 = wdN(wdK1(R.trPr, 'trHeight'), 'val'); if (h0) trEl.style.height = (pageMode && tr.getElementsByTagNameNS(WD_NS, 'tcBorders').length ? Math.max(1, h0 / 20 - 0.5) : h0 / 20) + 'pt';   // the browser adds the border to the row height
       if (wdK1(R.trPr, 'cantSplit')) trEl.style.breakInside = 'avoid';
       const firstRow = look.first && ri === 0, lastRow = look.last && ri === nRows - 1, bandIdx = ri - (look.first ? 1 : 0), band = !look.noH && !firstRow && !lastRow ? (bandIdx % 2 === 0 ? 'band1Horz' : 'band2Horz') : null;
       for (const C of R.cells) {
@@ -8703,6 +8753,16 @@ async function docxToDom(buf, notes) {
       if (isHdr) { thead.append(trEl); hdrRows++; } else tbody.append(trEl);
     }
     if (hdrRows) el.append(thead); el.append(tbody);
+    if (pageMode) {
+      el.style.maxWidth = 'none';
+      const hs = rowsX.map(tr => wdN(wdK1(wdK1(tr, 'trPr'), 'trHeight'), 'val'));
+      if (hs.every(Boolean)) el.dataset.wh = String(hs.reduce((a, v) => a + v / 20 + 0.5, 0));   // how tall Word makes this table
+      const fl = wdK1(tblPr, 'tblpPr');
+      if (curPage && fl && wdA(fl, 'horzAnchor') === 'page' && wdA(fl, 'vertAnchor') === 'page') {
+        const box = document.createElement('div'); box.className = 'wabs'; box.style.left = (wdN(fl, 'tblpX') || 0) / 20 + 'pt'; box.style.top = (wdN(fl, 'tblpY') || 0) / 20 + 'pt'; box.style.zIndex = '2'; el.style.marginLeft = '0'; box.append(el); curPage.append(box);
+        const none = document.createElement('div'); none.style.height = '0'; return none;
+      }
+    }
     return el;
   }
   async function blocks(parent, ctx) {
@@ -8723,6 +8783,52 @@ async function docxToDom(buf, notes) {
     if (mg) { pg.mt = Math.max(0, (wdN(mg, 'top') ?? 1440) / 20); pg.mb = Math.max(0, (wdN(mg, 'bottom') ?? 1440) / 20); pg.ml = Math.max(0, (wdN(mg, 'left') ?? 1440) / 20); pg.mr = Math.max(0, (wdN(mg, 'right') ?? 1440) / 20); }
   }
   const root = document.createElement('div'); root.className = 'wdoc';
+  if (pageMode) {
+    const groups = []; let cur = [];
+    Array.from(body.children).forEach(c => {
+      if (c.localName === 'sectPr') return;
+      cur.push(c);
+      const sp = c.localName === 'p' ? wdK1(wdK1(c, 'pPr'), 'sectPr') : null;
+      if (sp) { groups.push({ nodes: cur, sect: sp }); cur = []; }
+    });
+    if (cur.length || !groups.length) groups.push({ nodes: cur, sect: wdK1(body, 'sectPr') });
+    let hdrRid = null, first = null;
+    for (const g of groups) {
+      const sz = wdK1(g.sect, 'pgSz'), mg = wdK1(g.sect, 'pgMar'), P = { w: (wdN(sz, 'w') || 11906) / 20, h: (wdN(sz, 'h') || 16838) / 20 };
+      const side = k => Math.max(0, (wdN(mg, k) ?? 0) / 20);
+      first = first || P;
+      const page = document.createElement('div'); bump(); page.className = 'wpage'; page.style.width = P.w + 'pt'; page.style.height = (P.h - 1) + 'pt';
+      const flow = document.createElement('div'); flow.className = 'wflow'; flow.style.padding = [side('top'), side('right'), side('bottom'), side('left')].map(x => x + 'pt').join(' ');
+      // paragraphs inside a section element keep their own section break out of the flow: the page itself is the break
+      const holder = { children: g.nodes.map(n => { if (n.localName !== 'p' || !wdK1(wdK1(n, 'pPr'), 'sectPr')) return n; const c = n.cloneNode(true), sp = wdK1(wdK1(c, 'pPr'), 'sectPr'); sp.parentNode.removeChild(sp); return c; }) };
+      const ref = wdK(g.sect, 'headerReference').find(r => (wdA(r, 'type') || 'default') === 'default'); if (ref) hdrRid = ref.getAttributeNS(WD_R, 'id') || ref.getAttribute('r:id');
+      curPage = page;
+      const rel = hdrRid && rels.get(hdrRid);
+      if (rel) {
+        const name = rel.t.replace(/^\/?word\//, ''), d = await parse('word/' + name), rx = await parse('word/_rels/' + name + '.rels');
+        if (d) {
+          curRels = new Map(); if (rx) Array.from(rx.documentElement.children).forEach(r => curRels.set(r.getAttribute('Id'), { t: r.getAttribute('Target') || '', mode: r.getAttribute('TargetMode') }));
+          const k = await blocks(d.documentElement, { tblP: null, tblR: null }); curRels = rels;
+          if (k.some(n => (n.textContent || '').replace(/\u200B/g, '').trim())) { const hd = document.createElement('div'); hd.className = 'wabs'; hd.style.left = side('left') + 'pt'; hd.style.right = side('right') + 'pt'; hd.style.top = '18pt'; k.forEach(n => hd.append(n)); page.append(hd); }
+        }
+      }
+      (await blocks(holder, { tblP: null, tblR: null })).forEach(n => flow.append(n));
+      curPage = null;
+      // every table goes to the place Word gives it, so a row that the browser draws a little taller cannot push the next one down
+      const kids = Array.from(flow.children), pt = v => /pt$/.test(v) ? parseFloat(v) : NaN;
+      const known = n => n.tagName === 'TABLE' ? !!n.dataset.wh : n.tagName === 'P' ? !n.textContent.replace(/\u200B/g, '').trim() && !Number.isNaN(pt(n.style.lineHeight)) : n.tagName === 'DIV' && n.style.height === '0px' && !n.style.breakAfter;
+      const lastT = kids.map(n => n.tagName).lastIndexOf('TABLE');   // only what stands above a table moves it
+      if (lastT >= 0 && kids.slice(0, lastT + 1).every(known)) {
+        let y = side('top');
+        kids.slice(0, lastT + 1).forEach(n => {
+          if (n.tagName === 'P') y += pt(n.style.lineHeight) + (pt(n.style.marginTop) || 0) + (pt(n.style.marginBottom) || 0);
+          else if (n.tagName === 'TABLE') { n.style.position = 'absolute'; n.style.top = y + 'pt'; n.style.left = side('left') + 'pt'; y += +n.dataset.wh; }
+        });
+      }
+      page.prepend(flow); root.append(page);
+    }
+    return { root, page: { w: first.w, h: first.h, mt: 0, mb: 0, ml: 0, mr: 0 } };
+  }
   const partDom = async (typeName) => {
     if (!sect) return null; const ref = wdK(sect, typeName).find(r => (wdA(r, 'type') || 'default') === 'default'); if (!ref) return null;
     const rid = ref.getAttributeNS(WD_R, 'id') || ref.getAttribute('r:id'), rel = rels.get(rid); if (!rel) return null;
