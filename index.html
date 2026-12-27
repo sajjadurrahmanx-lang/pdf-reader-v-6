@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-70hM1cbwvE7mmGduws223VgY451jzOq+dWLIZA3d+Z4=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-6gj732nYhU5etkLFUqehbU8qGa1X/VQezJR5iTsR/u0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -715,6 +715,17 @@ body.dark{
 .spl-chips,.spl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .spl-chip{border-color:#2e7d32;font-size:16px}
 .spl-sm{font-size:12px;padding:4px 8px}
+/* v80: combine files */
+.comb-item{display:flex;gap:10px;border:1px solid var(--border);border-radius:10px;padding:8px;margin:8px 0;cursor:grab}
+.comb-th{width:56px;flex:none;display:flex;align-items:center;justify-content:center}
+.comb-th img{max-width:56px;max-height:72px;border:1px solid var(--border);background:#fff}
+.comb-mid{flex:1;min-width:0}
+.comb-name{font-weight:600;overflow-wrap:anywhere}
+.comb-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.comb-btns button{min-width:36px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.comb-btns button:disabled{opacity:.35}
+.comb-btns input{width:90px;padding:5px 6px;border:1px solid var(--border);border-radius:8px;background:transparent;color:inherit}
+.comb-btns input[hidden]{display:none}
 /* v70: a long checkbox label stays beside its box */
 label.frow:has(>input[type=checkbox]){flex-wrap:nowrap}
 label.frow>input[type=checkbox]{flex:none}
@@ -1770,7 +1781,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v79 · 28 Dec 2026';
+const APP_VERSION = 'v80 · 28 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1782,7 +1793,7 @@ function toolHome() {
     ['🏛', 'PDF/A, PDF/X, PDF/E', 'Make an ISO standard copy: PDF/A for archives, PDF/X for printing, PDF/E for engineering', toolStandard, false, 'pdfa pdfx pdfe iso standard archive print press engineering convert আর্কাইভ প্রিন্ট স্ট্যান্ডার্ড'],
     ['🔤', 'Spelling check', 'Find wrong Bangla and English spellings in typed text, a Word or text file, or the open PDF', toolSpell, false, 'spell spelling check grammar dictionary proofread বানান যাচাই পরীক্ষা ভুল শুদ্ধ'],
     ['📐', 'Resize image', 'Change the size of pictures: pixels, mm, percent or a KB limit; passport and job application photo sizes', toolResize, false, 'image photo picture resize compress kb signature passport ছবি সাইজ ছোট বড় রিসাইজ স্বাক্ষর পাসপোর্ট'],
-    ['➕', 'Merge PDFs', 'Join several PDF files into one', toolMerge, false],
+    ['➕', 'Combine files', 'Put PDFs, pictures and text files into one PDF, in the order you want', toolMerge, false, 'merge join combine arrange pdf image text জোড়া একসাথে সাজানো'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
@@ -3421,46 +3432,112 @@ async function mergePdfs(items, includeCurrent, withMarks) {
   const total = items.length + (includeCurrent ? 1 : 0);
   let n = 0;
   const marks = [];
-  const addAll = async (src, title, range) => {
+  const addAll = async (src, title, range, rot) => {
     let idx = src.getPageIndices();
     if (range && range.trim()) { const sel = parseRange(range, idx.length); if (!sel || !sel.length) throw new Error('Wrong page range for "' + title + '" (it has ' + idx.length + ' pages)'); idx = sel.map(k => k - 1); }
     marks.push({ title: String(title).replace(/\.pdf$/i, ''), pageIndex: out.getPageCount() });
-    const pgs = await out.copyPages(src, idx); pgs.forEach(p => out.addPage(p));
+    const pgs = await out.copyPages(src, idx); pgs.forEach(p => { if (rot) p.setRotation(PDFLib.degrees((p.getRotation().angle + rot) % 360)); out.addPage(p); });
   };
   if (includeCurrent) { showLoading(true, 'Merging 1 / ' + total + '…'); await addAll((await prepareDoc()).doc, S.fileName || 'Document'); n++; }
   for (const it of items) {
     showLoading(true, 'Merging ' + (++n) + ' / ' + total + '…');
-    await addAll(await PDFDocument.load(it.bytes, { updateMetadata: false }), it.name, it.range);
+    await addAll(await PDFDocument.load(it.bytes, { updateMetadata: false }), it.name, it.range, it.rot);
   }
   if (withMarks && marks.length && out.getPageCount()) { try { addOutline(out, marks); } catch (e) { console.warn('Outline failed', e); } }
   showLoading(true, 'Saving…');
   return await out.save();
 }
 
+const COMB_IMG = /\.(jpe?g|png|webp|gif|bmp)$/i;
+async function textToPdfBytes(text) {                   // plain text -> A4 pages (drawn as pictures, so Bangla comes out right)
+  const W = 1240, H = 1754, M = 110, LH = 36, font = '24px "Noto Sans Bengali", "Nirmala UI", Arial, sans-serif';
+  const c = h('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.font = font;
+  const lines = [];
+  for (const para of text.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n')) {
+    let line = '';
+    for (let word of para.split(/(\s+)/)) {
+      if (g.measureText(line + word).width <= W - 2 * M) { line += word; continue; }
+      if (line.trim()) lines.push(line);
+      line = ''; if (!word.trim()) continue;
+      while (g.measureText(word).width > W - 2 * M) { let k = word.length - 1; while (k > 1 && g.measureText(word.slice(0, k)).width > W - 2 * M) k--; lines.push(word.slice(0, k)); word = word.slice(k); }
+      line = word;
+    }
+    lines.push(line);
+  }
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  if (!lines.length) throw new Error('The text file is empty');
+  const per = Math.floor((H - 2 * M) / LH), count = Math.ceil(lines.length / per);
+  if (count > MAX_EXPORT_PAGES) throw new Error('The text file is too long (over ' + MAX_EXPORT_PAGES + ' pages)');
+  const doc = await PDFLib.PDFDocument.create();
+  for (let p = 0; p < count; p++) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#000'; g.font = font; g.textBaseline = 'top';
+    lines.slice(p * per, (p + 1) * per).forEach((l, i) => g.fillText(l, M, M + i * LH));
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+    doc.addPage([595.28, 841.89]).drawImage(await doc.embedJpg(new Uint8Array(await blob.arrayBuffer())), { x: 0, y: 0, width: 595.28, height: 841.89 });
+  }
+  c.width = c.height = 0;
+  return await doc.save();
+}
+async function combThumb(it) {                          // a small picture of the first page, to recognise the file
+  try {
+    const c = h('canvas'); let draw;
+    if (it.file) { const bmp = await createImageBitmap(it.file), k = 90 / Math.max(bmp.width, bmp.height); c.width = Math.max(1, bmp.width * k); c.height = Math.max(1, bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); if (bmp.close) bmp.close(); }
+    else {
+      draw = await openPdfjsBytes(it.bytes);
+      const page = await draw.getPage(1), one = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: 90 / Math.max(one.width, one.height) });
+      c.width = Math.max(1, vp.width); c.height = Math.max(1, vp.height);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: g, viewport: vp }).promise; closePj(draw);
+    }
+    it.thumb = c.toDataURL('image/jpeg', 0.8);
+  } catch (e) { console.warn('No preview', e); }
+}
+
 function toolMerge() {
-  toolTitle.textContent = 'Merge PDFs';
-  const input = h('input', { type: 'file', multiple: true, accept: 'application/pdf,.pdf' }); input.hidden = true;
-  const addBtn = h('button', { className: 'btn-block', textContent: '＋ Add PDF files' }); addBtn.onclick = () => input.click();
+  toolTitle.textContent = 'Combine files';
+  const input = h('input', { type: 'file', multiple: true, accept: 'application/pdf,.pdf,image/*,.txt,text/plain' }); input.hidden = true;
+  const addBtn = h('button', { className: 'btn-block', textContent: '＋ Add files (PDF, pictures, text)' }); addBtn.onclick = () => input.click();
   const list = h('div'), info = h('div', { className: 'tool-hint' });
   const cur = h('input', { type: 'checkbox' }); cur.checked = !!S.pdf; cur.disabled = !S.pdf;
   const curRow = h('label', { className: 'frow' }, cur, h('span', { textContent: S.pdf ? 'Put the open document first: ' + S.fileName : 'No document is open' }));
   const mk = chk('Add a bookmark (contents entry) for each file', true);
+  const size = h('select', {}, opt('a4', 'A4 page'), opt('fit', 'Same size as the picture'));
+  const sizeRow = frow('Picture pages', size);
+  const sort = h('button', { className: 'btn', textContent: 'Sort by name (A → Z)' });
+  sort.onclick = () => { mergeItems.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); draw(); };
+  let from = -1;
+  const move = (i, j) => { const [m] = mergeItems.splice(i, 1); mergeItems.splice(j, 0, m); draw(); };
 
   const draw = () => {
     list.replaceChildren();
     mergeItems.forEach((it, i) => {
-      const up = h('button', { textContent: '▲', title: 'Move up' }); up.disabled = i === 0;
-      up.onclick = () => { [mergeItems[i - 1], mergeItems[i]] = [mergeItems[i], mergeItems[i - 1]]; draw(); };
-      const dn = h('button', { textContent: '▼', title: 'Move down' }); dn.disabled = i === mergeItems.length - 1;
-      dn.onclick = () => { [mergeItems[i + 1], mergeItems[i]] = [mergeItems[i], mergeItems[i + 1]]; draw(); };
-      const rm = h('button', { textContent: '✕', title: 'Remove' }); rm.onclick = () => { mergeItems.splice(i, 1); draw(); };
-      const rg = h('input', { type: 'text', value: it.range || '', placeholder: 'pages: all', title: 'Only these pages, e.g. 1-3,5 (empty = all)', maxLength: 60, style: 'width:90px;flex:none' });
+      const btn = (txt, title, fn, off) => { const b = h('button', { textContent: txt, title }); b.disabled = !!off; b.onclick = fn; return b; };
+      const rg = h('input', { type: 'text', value: it.range || '', placeholder: 'pages: all', title: 'Only these pages, e.g. 1-3,5 (empty = all)', maxLength: 60 });
       rg.oninput = () => { it.range = rg.value; };
-      list.append(h('div', { className: 'img-row' }, h('span', { textContent: '📄' }),
-        h('span', { className: 'nm', textContent: (i + 1) + '. ' + it.name + ' · ' + it.pages + ' p · ' + fmtSize(it.bytes.length) }), rg, up, dn, rm));
+      rg.hidden = it.pages < 2;
+      const th = h('div', { className: 'comb-th' });
+      if (it.thumb) { const img = h('img', { src: it.thumb, alt: '' }); if (it.rot) img.style.transform = 'rotate(' + it.rot + 'deg)'; th.append(img); }
+      const row = h('div', { className: 'comb-item' }, th,
+        h('div', { className: 'comb-mid' },
+          h('div', { className: 'comb-name', textContent: (i + 1) + '. ' + it.name }),
+          h('small', { textContent: it.pages + ' page' + (it.pages === 1 ? '' : 's') + ' · ' + fmtSize(it.size) + (it.rot ? ' · turned ' + it.rot + '°' : '') }),
+          h('div', { className: 'comb-btns' }, rg,
+            btn('▲', 'Move up', () => move(i, i - 1), i === 0),
+            btn('▼', 'Move down', () => move(i, i + 1), i === mergeItems.length - 1),
+            btn('⟳', 'Turn 90°', () => { it.rot = ((it.rot || 0) + 90) % 360; draw(); }),
+            btn('✕', 'Remove', () => { mergeItems.splice(i, 1); draw(); }))));
+      row.draggable = true;
+      row.addEventListener('dragstart', e => { from = i; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); } catch {} });
+      row.addEventListener('dragover', e => { if (from >= 0) e.preventDefault(); });
+      row.addEventListener('drop', e => { e.preventDefault(); if (from >= 0 && from !== i) move(from, i); from = -1; });
+      row.addEventListener('dragend', () => { from = -1; });
+      list.append(row);
     });
+    sizeRow.hidden = !mergeItems.some(i => i.file);
+    sort.hidden = mergeItems.length < 2;
     const pagesTotal = mergeItems.reduce((s, i) => s + i.pages, 0) + (cur.checked && S.pdf ? S.numPages : 0);
-    info.textContent = mergeItems.length ? 'Up to ' + pagesTotal + ' pages (fewer if you typed page ranges). Files are joined in this order.' : 'Add two or more PDFs.';
+    info.textContent = mergeItems.length ? 'Up to ' + pagesTotal + ' pages (fewer if you typed page ranges). Files are joined in this order; drag a row or use ▲ ▼ to arrange.' : 'Add the files you want to put together.';
   };
   cur.onchange = draw;
   input.onchange = async () => {
@@ -3468,34 +3545,49 @@ function toolMerge() {
     try {
       await loadLib('pdflib');
       for (const f of input.files) {
-        if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { toast('Skipped (not a PDF): ' + safeFileName(f.name)); continue; }
-        if (f.size > MAX_MERGE_FILE) { toast('Skipped (over 200 MB): ' + safeFileName(f.name)); continue; }
-        if (mergeItems.reduce((s, i) => s + i.bytes.length, 0) + f.size > MAX_MERGE_TOTAL) { toast('Total size limit reached (400 MB)'); break; }
-        const bytes = new Uint8Array(await f.arrayBuffer());
-        if (!new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF-')) { toast('Skipped (not a valid PDF): ' + safeFileName(f.name)); continue; }
+        const name = safeFileName(f.name);
+        const isPdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+        const isImg = !isPdf && (COMB_IMG.test(f.name) || /^image\/(jpeg|png|webp|gif|bmp)$/.test(f.type));
+        const isTxt = !isPdf && !isImg && (/\.txt$/i.test(f.name) || f.type === 'text/plain');
+        if (/\.(docx?|xlsx?|pptx?)$/i.test(f.name)) { toast('Make "' + name + '" a PDF first (Tools → Word → PDF), then add that PDF.'); continue; }
+        if (!isPdf && !isImg && !isTxt) { toast('Skipped (this type cannot be added): ' + name); continue; }
+        if (f.size > (isImg ? MAX_IMG_BYTES : isTxt ? 2 * 1024 * 1024 : MAX_MERGE_FILE)) { toast('Skipped (file too large): ' + name); continue; }
+        if (mergeItems.reduce((s, i) => s + i.size, 0) + f.size > MAX_MERGE_TOTAL) { toast('Total size limit reached (400 MB)'); break; }
         try {
-          const d = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
-          mergeItems.push({ name: safeFileName(f.name), bytes, pages: d.getPageCount() });
+          let it;
+          if (isImg) { (await createImageBitmap(f)).close(); it = { name, file: f, pages: 1, size: f.size }; }
+          else {
+            const bytes = isTxt ? await textToPdfBytes(await f.text()) : new Uint8Array(await f.arrayBuffer());
+            if (!new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF-')) { toast('Skipped (not a valid PDF): ' + name); continue; }
+            const d = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
+            it = { name, bytes, pages: d.getPageCount(), size: f.size };
+          }
+          await combThumb(it);
+          mergeItems.push(it);
         } catch (e) {
-          toast(isEncryptedError(e) ? '"' + safeFileName(f.name) + '" is password-protected. Unlock it first.' : 'Could not read "' + safeFileName(f.name) + '"');
+          toast(isEncryptedError(e) ? '"' + name + '" is password-protected. Unlock it first.' : 'Could not read "' + name + '"');
         }
       }
     } catch (e) { toast(e.message || 'Could not read the files'); }
     finally { showLoading(false); input.value = ''; draw(); }
   };
-  const run = openAfter => async () => {
+  const run = then => async () => {
     const useCur = cur.checked && !!S.pdf;
-    if (mergeItems.length + (useCur ? 1 : 0) < 2) { toast('Add at least two PDFs to merge'); return; }
+    if (mergeItems.length + (useCur ? 1 : 0) < (then === 'arrange' ? 1 : 2)) { toast(then === 'arrange' ? 'Add a file first' : 'Add at least two files to combine'); return; }
     try {
-      const bytes = await mergePdfs(mergeItems, useCur, mk.input.checked);
-      if (openAfter) { closeTools(); await openData(bytes, 'merged.pdf'); }
-      else { saveBytes(bytes, 'merged.pdf'); toast('Merged PDF saved'); showLoading(false); }
-    } catch (e) { console.error(e); showLoading(false); toast(e.message || 'Could not merge the PDFs'); }
+      const items = mergeItems.slice(), ready = [];
+      for (const it of items) ready.push(it.file ? { ...it, bytes: await imagesToPdf([it.file], size.value, size.value === 'fit' ? 0 : 20) } : it);
+      const bytes = await mergePdfs(ready, useCur, mk.input.checked);
+      if (then === 'save') { saveBytes(bytes, 'combined.pdf'); showLoading(false); return; }
+      closeTools(); await openData(bytes, 'combined.pdf');
+      if (then === 'arrange') { openTools(); toolOrganize(); }
+    } catch (e) { console.error(e); showLoading(false); toast(e.message || 'Could not combine the files'); }
   };
-  const dl = h('button', { className: 'btn-primary', textContent: '⬇ Merge and download' }); dl.onclick = run(false);
-  const op = h('button', { className: 'btn-block', textContent: '📖 Merge and open in reader' }); op.onclick = run(true);
-  toolBody.replaceChildren(backBtn(), addBtn, input, curRow, list, mk.row, info, dl, op,
-    h('div', { className: 'tool-hint', textContent: 'Type page numbers (like 1-3,5) next to a file to take only those pages. Page content is kept as is. The old bookmarks of the source files are not carried over (the new per-file bookmarks are added instead), and form fields may stop being editable in the merged file.' }));
+  const dl = h('button', { className: 'btn-primary', textContent: '⬇ Combine and download' }); dl.onclick = run('save');
+  const op = h('button', { className: 'btn-block', textContent: '📖 Combine and open in reader' }); op.onclick = run('open');
+  const ar = h('button', { className: 'btn-block', textContent: '🗂 Combine, then arrange single pages' }); ar.onclick = run('arrange');
+  toolBody.replaceChildren(backBtn(), addBtn, input, curRow, list, sort, sizeRow, mk.row, info, dl, op, ar,
+    h('div', { className: 'tool-hint', textContent: 'Type page numbers (like 1-3,5) next to a PDF to take only those pages. Word and Excel files must be made into PDF first. Text from a .txt file is placed as a picture. Old bookmarks are not carried over, and form fields may stop being editable.' }));
   draw();
 }
 
@@ -4960,7 +5052,7 @@ const TOOL_ICONS = {'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Re
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
   'Images → PDF': 't_image',
-  'Merge PDFs': 't_merge',
+  'Combine files': 't_merge',
   'Organize pages': 't_organize',
   'Extract / split pages': 't_cut',
   'OCR (scanned PDF)': 't_ocr',
@@ -9710,12 +9802,12 @@ const HELP_DOC = [
     bn: ['ফর্ম পূরণ', ['PDF-এ ঘর থাকলে 📋 Form বোতাম আসে। ঘরে লিখে পূরণ করা কপি সেভ করো, flatten করো (লেখা স্থায়ী করা) বা সব মুছে দাও।', 'ফর্মের লেখা ফাইল খোলা থাকা পর্যন্তই মেমরিতে থাকে, ব্রাউজারে জমা হয় না।', 'Form builder (🧰 Tools): যেকোনো PDF-কে পূরণযোগ্য ফর্ম বানাও। Text box, Big text box, Checkbox, Radio button বা Dropdown বেছে পেজে টেনে আঁকো। একই group name-এর radio button একটি প্রশ্নের অংশ। PDF-এ আগে থেকে থাকা ঘর rename, লক বা মুছতেও পারো।']] },
   { ic: '🧰', en: ['Tools menu and search', ['Open 🧰 Tools. Type in the search box at the top to find a tool quickly (for example “invoice”, “merge”, “ocr”).', 'Greyed-out tools need an open PDF first.', 'Most tool windows can be moved: drag the title, or use the ◀ ▲ ▼ ▶ buttons to dock it to a side, 👁 to see through it, and double-click the title to put it back in the middle.']],
     bn: ['Tools মেনু ও সার্চ', ['🧰 Tools খোলো। উপরের সার্চ বক্সে লিখলে টুল দ্রুত পাবে (যেমন “invoice”, “merge”, “ocr”)।', 'ধূসর টুলের জন্য আগে একটা PDF খুলতে হয়।', 'বেশির ভাগ টুল-উইন্ডো সরানো যায়: নামের জায়গা ধরে টানো, বা ◀ ▲ ▼ ▶ দিয়ে পাশে লাগাও, 👁 দিয়ে স্বচ্ছ করো, আর নামে ডবল-ট্যাপ করলে মাঝখানে ফেরে।']] },
-  { ic: '🔀', en: ['Pages: merge, organize, split, crop', ['Merge PDFs: add files, order them, join.', 'Organize pages: reorder, rotate, delete or duplicate pages. You can also move a page from the page list.', 'Extract / split: save chosen pages as a new PDF, or split into parts (ZIP).', 'Crop pages: cut white borders automatically, by margins or by dragging a box.', 'Page numbers: 1 2 3, a b c, I II III or ১ ২ ৩. Choose a place, press “Preview and adjust” to see the number on a real page, drag it (or use the arrows) to move it, then save.', 'Watermark and Stamps: put text on pages.']],
-    bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Merge PDFs: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
+  { ic: '🔀', en: ['Pages: merge, organize, split, crop', ['Combine files: add PDFs, pictures and text files, arrange them, join into one PDF.', 'Organize pages: reorder, rotate, delete or duplicate pages. You can also move a page from the page list.', 'Extract / split: save chosen pages as a new PDF, or split into parts (ZIP).', 'Crop pages: cut white borders automatically, by margins or by dragging a box.', 'Page numbers: 1 2 3, a b c, I II III or ১ ২ ৩. Choose a place, press “Preview and adjust” to see the number on a real page, drag it (or use the arrows) to move it, then save.', 'Watermark and Stamps: put text on pages.']],
+    bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads Bengali/English text from scanned pages so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা/ইংরেজি লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads Bengali/English text from scanned pages so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা/ইংরেজি লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
