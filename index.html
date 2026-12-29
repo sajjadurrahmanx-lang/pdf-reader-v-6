@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-XbUnK6xhZUAbLtTcY2kAJy5l01XZQfvofP/xz6BtLWo=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-eyxENwYi7sXfIwenQ9agUfbdxgdMLdkNL7GZFIcE9GM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -715,6 +715,23 @@ body.dark{
 .spl-chips,.spl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .spl-chip{border-color:#2e7d32;font-size:16px}
 .spl-sm{font-size:12px;padding:4px 8px}
+/* v88: auto-scroll and text view */
+#autoBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:4px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:6px 8px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:96vw}
+#autoBar[hidden]{display:none}
+#autoBar input[type=range]{width:min(130px,28vw)}
+#autoBar .btn{min-width:40px;min-height:40px}
+.as-num{font-size:12px;min-width:36px;text-align:center}
+body:has(#autoBar:not([hidden])) #toast,body:has(#autoBar:not([hidden])) #shareChip{bottom:90px}
+.tv-title{font-size:15px;margin:10px 0 6px}
+.tv-body{max-height:55dvh;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:4px 12px;line-height:1.7;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.invLogo>span{color:#5b5e76}
+/* v89: batch, auto contents, QR */
+.bt-list{list-style:none;margin:8px 0;padding:0}
+.bt-list li{display:flex;align-items:center;gap:8px;padding:2px 0;overflow-wrap:anywhere}
+.bt-list li span{flex:1;min-width:0}
+.toc-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.toc-row input[type=text]{flex:1;min-width:0}
+.qr-pic{display:block;width:min(240px,80%);height:auto;margin:10px auto;border:1px solid var(--border)}
 /* v85: digital signature */
 .sig-card{border:1px solid var(--border);border-radius:10px;padding:2px 10px;margin:8px 0;overflow-wrap:anywhere}
 /* v84: compare + accessibility */
@@ -816,6 +833,7 @@ label.frow>input[type=checkbox]+span{flex:1;min-width:0}
   <button class="btn" id="btnStamp" title="Stamps: Approved, Draft, Confidential…">🏷</button>
   <button class="btn" id="btnMark" title="Draw, type text and sign">✍</button>
   <button class="btn" id="btnSpeak" title="Read aloud">🔊</button>
+  <button class="btn" id="btnAuto" title="Auto-scroll (A)">⏬</button>
   <button class="btn" id="btnEdit" title="Edit PDF: change text, add pictures">✏️</button>
   <button class="btn" id="btnSmart" title="Smart Organize: make a neat table from a list">✨</button>
   <button class="btn" id="btnResize" title="Resize pictures">📐</button>
@@ -1778,10 +1796,14 @@ const LIBS = {
   tesseract: ['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', 'Tesseract'],
   pdfjs:   [CDN + '/build/pdf.min.js', 'pdfjsLib'],
   typo:    ['https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js', 'Typo'],
-  forge:   ['https://cdn.jsdelivr.net/npm/node-forge@1.5.0/dist/forge.min.js', 'forge']
+  forge:   ['https://cdn.jsdelivr.net/npm/node-forge@1.5.0/dist/forge.min.js', 'forge'],
+  qrcode:  ['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'qrcode'],
+  jsqr:    ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'jsQR']
 };
 // SECURITY: each library file must match its fingerprint. When you change a library version, change its line too.
 const SRI = {
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js': 'sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k',
+  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js': 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx',
   'https://cdn.jsdelivr.net/npm/node-forge@1.5.0/dist/forge.min.js': 'sha384-eRvYutSuYzPN9VUz7T5nwUoOR/61PyS4Qe/4USXwurqXrbd9sDLE128hVCwRc4F3',
   'https://cdn.jsdelivr.net/npm/typo-js@2.0.0/typo.js': 'sha384-oei3ZvBu6biZOwRSr0GDP0T14e1YvuDcBDxOtoQYLcXeZY5t+aVBhBPTkZALk16s',
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js': 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
@@ -1828,7 +1850,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v86 · 28 Dec 2026';
+const APP_VERSION = 'v90 · 28 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1837,6 +1859,8 @@ function toolHome() {
     ['🔄', 'Check for update', 'See if a newer version of this app is available and update', toolUpdate, false, 'upgrade version new আপডেট'],
     ['🕘', 'Recent files', 'Reopen files you used before and continue where you stopped', toolRecent, false],
     ['🖼', 'Images → PDF', 'Combine images from your files into one PDF', toolImg2Pdf, false],
+    ['🖼', 'JPG → PDF', 'Make a PDF from one or many JPG photos', () => toolImg2Pdf('jpg'), false, 'jpg jpeg to pdf photo image ছবি'],
+    ['🖼', 'PNG → PDF', 'Make a PDF from one or many PNG pictures', () => toolImg2Pdf('png'), false, 'png to pdf image screenshot ছবি'],
     ['🏛', 'PDF/A, PDF/X, PDF/E', 'Make an ISO standard copy: PDF/A for archives, PDF/X for printing, PDF/E for engineering', toolStandard, false, 'pdfa pdfx pdfe iso standard archive print press engineering convert আর্কাইভ প্রিন্ট স্ট্যান্ডার্ড'],
     ['🔤', 'Spelling check', 'Find wrong Bangla and English spellings in typed text, a Word or text file, or the open PDF', toolSpell, false, 'spell spelling check grammar dictionary proofread বানান যাচাই পরীক্ষা ভুল শুদ্ধ'],
     ['📐', 'Resize image', 'Change the size of pictures: pixels, mm, percent or a KB limit; passport and job application photo sizes', toolResize, false, 'image photo picture resize compress kb signature passport ছবি সাইজ ছোট বড় রিসাইজ স্বাক্ষর পাসপোর্ট'],
@@ -1846,10 +1870,18 @@ function toolHome() {
     ['📎', 'Attachments', 'Files carried inside the open PDF: see, save or open them', toolAttachments, true, 'attachment attached file embedded সংযুক্ত ফাইল'],
     ['⚖', 'Compare PDF', 'See what changed between an old and a new PDF: words and how the pages look', toolCompare, false, 'compare difference diff changes version তুলনা পার্থক্য'],
     ['🔏', 'Digital signature', 'Sign a PDF with a certificate, check signatures, or make your own certificate', toolSignature, false, 'sign signature certificate digital p12 pfx verify validate ডিজিটাল স্বাক্ষর সিগনেচার সই সার্টিফিকেট'],
+    ['⏬', 'Auto-scroll', 'The pages move by themselves at the speed you choose (key A)', startAutoScroll, true, 'auto scroll hands free reading অটো স্ক্রল'],
+    ['📃', 'Text view', 'Read a page as plain text with large letters; made for screen readers (key T)', toolTextView, true, 'text view accessibility screen reader large font লেখা স্ক্রিন রিডার'],
+    ['⌨', 'Keyboard shortcuts', 'All the keys that work in this app (key ?)', toolShortcuts, false, 'keyboard shortcuts keys accessibility কিবোর্ড শর্টকাট'],
+    ['🗃', 'Batch processing', 'Compress, watermark or password-protect many PDFs at once, download as ZIP', toolBatch, false, 'batch multiple many files bulk একসাথে অনেক'],
+    ['📑', 'Auto table of contents', 'Find the headings of the open PDF and add them to bookmarks', toolAutoToc, true, 'toc contents headings bookmarks outline সূচিপত্র'],
+    ['🔳', 'QR code', 'Make a QR code, put it on a page, or read one from a picture or PDF page', toolQr, false, 'qr barcode scan কিউআর'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
     ['🗂', 'PDF → Images', 'Save pages of the open PDF as PNG or JPG', toolPdf2Img, true],
+    ['🗂', 'PDF → JPG', 'Save pages of the open PDF as JPG pictures', () => toolPdf2Img('jpg'), true, 'pdf to jpg jpeg photo image ছবি'],
+    ['🗂', 'PDF → PNG', 'Save pages of the open PDF as PNG pictures', () => toolPdf2Img('png'), true, 'pdf to png image ছবি'],
     ['📝', 'PDF → Text (.txt)', 'Extract the text of the open PDF', toolPdf2Txt, true],
     ['🌐', 'Translate', 'Translate a page or any text (Bengali, English, Hindi and more)', toolTranslate, true],
     ['📗', 'PDF → Excel (.xlsx)', 'Turn tables and text of the open PDF into an Excel sheet (or CSV)', toolPdf2Excel, true],
@@ -3643,10 +3675,271 @@ function soCsvText(d) {                                   // one line for each r
   return '\ufeff' + [d.header, ...d.rows].map(r => d.header.map((_, i) => csvCell(value(r[i]))).join(',')).join('\r\n') + '\r\n';
 }
 
+/* ---------- v89: batch processing, automatic table of contents, QR code ---------- */
+function uniqueName(name, used) {                          // two inputs with the same name must not overwrite each other in the ZIP
+  const dot = name.lastIndexOf('.'), stem = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+  let out = name, n = 1;
+  while (used.has(out.toLowerCase())) out = stem + ' (' + (++n) + ')' + ext;
+  used.add(out.toLowerCase());
+  return out;
+}
+function toolBatch() {
+  openTools(); toolTitle.textContent = 'Batch processing';
+  let files = [];
+  const pick = h('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: true }); pick.setAttribute('aria-label', 'Choose several PDF files');
+  const list = h('ul', { className: 'bt-list' });
+  const what = h('select', {}, opt('compress', 'Compress (make smaller)'), opt('mark', 'Add a watermark'), opt('lock', 'Protect with password'));
+  const lvl = h('select', {}, opt('high', 'Good quality (smaller by a little)'), opt('med', 'Balanced'), opt('low', 'Smallest file (lower quality)')); lvl.value = 'med';
+  const wtxt = h('input', { type: 'text', value: 'CONFIDENTIAL', maxLength: 80 });
+  const wsize = h('input', { type: 'number', value: '64', min: '10', max: '200' });
+  const wop = h('select', {}, opt('0.12', 'Very light'), opt('0.2', 'Light'), opt('0.35', 'Medium'), opt('0.6', 'Strong')); wop.value = '0.2';
+  const wcol = h('select', {}, opt('#9ca3af', 'Gray'), opt('#dc2626', 'Red'), opt('#1d4ed8', 'Blue'), opt('#000000', 'Black'));
+  const wang = h('select', {}, opt('45', 'Diagonal'), opt('0', 'Straight'));
+  const pw1 = h('input', { type: 'password', autocomplete: 'new-password', maxLength: 127, spellcheck: false });
+  const pw2 = h('input', { type: 'password', autocomplete: 'new-password', maxLength: 127, spellcheck: false });
+  const boxes = {
+    compress: h('div', {}, frow('Level', lvl)),
+    mark: h('div', {}, frow('Text', wtxt), frow('Size', wsize), frow('Strength', wop), frow('Color', wcol), frow('Direction', wang)),
+    lock: h('div', {}, frow('Password', pw1), frow('Again', pw2), h('div', { className: 'tool-hint', textContent: 'The same password locks every file. Keep it safe: nobody can recover it.' }))
+  };
+  const sync = () => Object.entries(boxes).forEach(([k, el]) => { el.hidden = k !== what.value; }); what.onchange = sync; sync();
+  const drawList = () => list.replaceChildren(...files.map((f, i) => {
+    const x = h('button', { type: 'button', className: 'btn', textContent: '✕' }); x.setAttribute('aria-label', 'Remove ' + f.name); x.onclick = () => { files.splice(i, 1); drawList(); };
+    return h('li', {}, h('span', { textContent: f.name + ' (' + fmtSize(f.size) + ')' }), x);
+  }));
+  pick.onchange = () => { files.push(...pick.files); pick.value = ''; if (files.length > 100) { files.length = 100; toast('Up to 100 files at a time'); } drawList(); };
+  const status = h('div', { className: 'tool-hint' }), res = h('div'); status.style.whiteSpace = 'pre-wrap'; status.setAttribute('role', 'status');
+  const go = h('button', { className: 'btn-primary', textContent: 'Do all files' });
+  go.onclick = guarded(async () => {
+    res.replaceChildren(); status.textContent = '';
+    const job = what.value;
+    if (!files.length) { toast('Choose the PDF files first'); return; }
+    if (job === 'mark' && !wtxt.value.trim()) { toast('Type the watermark text'); return; }
+    if (job === 'lock') {
+      if (pw1.value.length < 6) { toast('Use at least 6 characters'); return; }
+      if (pw1.value !== pw2.value) { toast('The two passwords are not the same'); return; }
+    }
+    await loadLib('pdflib'); await loadLib('jszip');
+    const zip = new JSZip(), used = new Set(), report = []; let ok = 0;
+    const suffix = { compress: '-small', mark: '-stamped', lock: '-protected' }[job];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      showLoading(true, 'File ' + (i + 1) + ' / ' + files.length + ': ' + f.name);
+      try {
+        const source = new Uint8Array(await f.arrayBuffer());
+        const doc = await PDFLib.PDFDocument.load(source.slice(), { updateMetadata: false });
+        let out, note = '', name = f.name.replace(/\.pdf$/i, '') + suffix + '.pdf';
+        if (job === 'compress') {
+          const L = { high: [0.82, 2000], med: [0.68, 1400], low: [0.5, 1000] }[lvl.value];
+          await shrinkImages(doc, L[0], L[1]);
+          out = await doc.save({ useObjectStreams: true });
+          if (out.length >= source.length) { out = source; name = f.name; note = 'already small, kept as it was'; }
+          else note = fmtSize(source.length) + ' → ' + fmtSize(out.length);
+        } else if (job === 'mark') {
+          const mark = await watermarkMaker(doc, { text: wtxt.value.trim(), size: +wsize.value, opacity: +wop.value, color: wcol.value, angle: +wang.value });
+          for (const page of doc.getPages()) await mark(page, pageBox(page));
+          out = await doc.save();
+        } else {
+          await encryptPdfDoc(doc, pw1.value, '', PERM_BITS.print | PERM_BITS.copy);
+          out = await doc.save({ useObjectStreams: false });
+        }
+        zip.file(uniqueName(safeFileName(name), used), out); ok++;
+        report.push('✅ ' + f.name + (note ? ' — ' + note : ''));
+      } catch (e) {
+        console.warn(e);
+        report.push('⚠ ' + f.name + ' — ' + (/encrypt/i.test(String(e && e.message)) ? 'it has a password, skipped (use Unlock first)' : 'could not be read, skipped'));
+      }
+    }
+    if (ok) {
+      showLoading(true, 'Making ZIP…');
+      res.append(saveRow(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), 'batch' + suffix + '.zip'));
+      if (job === 'lock') pw1.value = pw2.value = '';
+    }
+    status.textContent = ok + ' of ' + files.length + ' file(s) done.\n' + report.join('\n');
+  });
+  toolBody.replaceChildren(backBtn(), h('div', { className: 'tool-hint', textContent: 'Choose several PDFs and one job. All results come in one ZIP file. Nothing is uploaded. A re-saved copy of a digitally signed PDF loses its valid signature.' }),
+    pick, list, frow('What to do', what), ...Object.values(boxes), go, status, res);
+}
+
+/* ---- table of contents found from the headings ---- */
+async function findHeadings(onProg) {
+  const doc = S.pdf, lines = [], weight = new Map();
+  for (let n = 1; n <= doc.numPages; n++) {
+    if (onProg) onProg(n);
+    const page = await doc.getPage(n), tc = await page.getTextContent();
+    let cur = null;
+    const end = () => {
+      if (cur) {
+        const text = cur.t.replace(/\s+/g, ' ').trim();
+        if (text) { lines.push({ page: n, text, h: cur.h, y: cur.y }); const k = Math.round(cur.h * 2) / 2; weight.set(k, (weight.get(k) || 0) + text.length); }
+      }
+      cur = null;
+    };
+    for (const it of tc.items) {
+      if (typeof it.str !== 'string') continue;
+      const x = it.transform[4], y = it.transform[5], hh = Math.hypot(it.transform[2], it.transform[3]) || 10;
+      if (cur && it.str && Math.abs(cur.y - y) > cur.h * 0.6) end();
+      if (!cur) { if (!it.str.trim()) continue; cur = { y, h: hh, t: '', end: x }; }
+      if (x - cur.end > cur.h * 0.25 && !/\s$/.test(cur.t) && !/^\s/.test(it.str)) cur.t += ' ';
+      cur.t += it.str; cur.end = x + (it.width || 0); if (it.str.trim()) cur.h = Math.max(cur.h, hh);
+      if (it.hasEOL) end();
+    }
+    end();
+  }
+  const body = [...weight].sort((a, b) => b[1] - a[1])[0];
+  if (!body) return null;                                  // no text at all: a scan
+  const seenOn = new Map();                                // running headers and footers repeat on many pages
+  for (const l of lines) { const k = l.text.replace(/\d+/g, '#'); if (!seenOn.has(k)) seenOn.set(k, new Set()); seenOn.get(k).add(l.page); }
+  const limit = Math.max(3, doc.numPages * 0.3), numbered = /^((chapter|section|part|appendix|unit|lesson)\b|অধ্যায়|পরিচ্ছেদ|\d{1,2}(\.\d{1,2})*[.)]?\s+[A-Z\u0985-\u09B9])/i;
+  const out = [];
+  for (const l of lines) {
+    const big = l.h >= body[0] * 1.18, num = numbered.test(l.text) && l.h >= body[0] * 0.98 && l.text.length <= 70 && !/[.,;:]$/.test(l.text);
+    if (!big && !num) continue;
+    if (l.text.length < 3 || l.text.length > 120 || !/[A-Za-z\u0985-\u09B9]{2}/.test(l.text)) continue;
+    const key = l.text.replace(/\d+/g, '#');
+    if (doc.numPages > 3 && seenOn.get(key).size > limit && !/^(chapter|section|part|অধ্যায়)/i.test(l.text)) continue;
+    const prev = out[out.length - 1];
+    if (prev && big && prev.page === l.page && Math.abs(prev.h - l.h) < 0.6 && prev.y - l.y > 0 && prev.y - l.y < l.h * 1.6 && !numbered.test(l.text)) { prev.text = (prev.text + ' ' + l.text).slice(0, 120); prev.y = l.y; continue; }
+    out.push({ page: l.page, text: l.text, h: l.h, y: l.y });
+  }
+  return out.slice(0, 200);
+}
+function toolAutoToc() {
+  if (!pdfNeeded()) return;
+  openTools(); toolTitle.textContent = 'Auto table of contents';
+  const doc = S.pdf, res = h('div'), status = h('div', { className: 'tool-hint' }); status.setAttribute('role', 'status');
+  const go = h('button', { className: 'btn-primary', textContent: 'Find the headings' });
+  go.onclick = guarded(async () => {
+    res.replaceChildren(); showLoading(true, 'Reading…');
+    const found = await findHeadings(n => showLoading(true, 'Reading page ' + n + ' / ' + doc.numPages + '…'));
+    showLoading(false);
+    if (doc !== S.pdf) return;
+    if (!found) { status.textContent = 'This PDF has no readable text (it looks like a scan). Headings cannot be found.'; return; }
+    if (!found.length) { status.textContent = 'No headings found: all the text looks the same size. You can still bookmark pages with ☆ (key B).'; return; }
+    status.textContent = found.length + ' heading(s) found. Untick the wrong ones and correct the words if needed.';
+    const rows = found.map(f => {
+      const on = h('input', { type: 'checkbox', checked: true }), name = h('input', { type: 'text', value: f.text, maxLength: 120 }), to = h('button', { type: 'button', className: 'btn', textContent: 'p. ' + f.page });
+      on.setAttribute('aria-label', 'Use heading ' + f.text); name.setAttribute('aria-label', 'Heading on page ' + f.page); to.setAttribute('aria-label', 'p. ' + f.page + ', go to this page'); to.onclick = () => goToPage(f.page);
+      return { on, name, page: f.page, el: h('div', { className: 'toc-row' }, on, name, to) };
+    });
+    const add = h('button', { className: 'btn-primary', textContent: '★ Add to bookmarks' });
+    add.onclick = () => {
+      let added = 0;
+      for (const r of rows) {
+        const label = r.name.value.trim();
+        if (!r.on.checked || !label || S.bookmarks.some(b => b.page === r.page && b.label === label)) continue;
+        S.bookmarks.push({ page: r.page, label }); added++;
+      }
+      S.bookmarks.sort((a, b) => a.page - b.page);                 // stable: headings on one page keep their order
+      updateBookmarkUI(); renderBookmarks(); saveDocState();
+      closeTools(); toggleSidebar(true); document.querySelector('.tab[data-tab="bookmarks"]').click();
+      toast(added + ' added. To put them inside the PDF press “Save these bookmarks inside the PDF”.');
+    };
+    res.replaceChildren(...rows.map(r => r.el), add);
+  });
+  toolBody.replaceChildren(backBtn(), h('div', { className: 'tool-hint', textContent: 'Looks for larger or numbered lines and lists them as headings. It is a good guess, not perfect, so check the list before adding it.' }), go, status, res);
+}
+
+/* ---- QR code: make and read ---- */
+function qrCanvas(text, px) {
+  qrcode.stringToBytes = s => Array.from(new TextEncoder().encode(s));   // the library default would spoil Bangla
+  const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make();
+  const n = q.getModuleCount(), cell = Math.max(2, Math.floor(px / (n + 8))), c = h('canvas'); c.width = c.height = (n + 8) * cell;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + 4) * cell, (y + 4) * cell, cell, cell);
+  return c;
+}
+function qrScan(canvas) {                                  // whole picture first, then smaller overlapping parts for a small code on a big page
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  for (const parts of [1, 2, 3, 4]) {
+    const w = Math.floor(canvas.width / (parts === 1 ? 1 : (parts + 1) / 2)), hh = Math.floor(canvas.height / (parts === 1 ? 1 : (parts + 1) / 2));
+    for (let iy = 0; iy < parts; iy++) for (let ix = 0; ix < parts; ix++) {
+      const x = parts === 1 ? 0 : Math.floor(ix * (canvas.width - w) / (parts - 1)), y = parts === 1 ? 0 : Math.floor(iy * (canvas.height - hh) / (parts - 1));
+      const d = g.getImageData(x, y, w, hh), r = jsQR(d.data, w, hh, { inversionAttempts: 'attemptBoth' });
+      if (r) { const t = r.data || new TextDecoder().decode(new Uint8Array(r.binaryData)); if (t) return t; }
+    }
+  }
+  return null;
+}
+function toolQr() {
+  openTools(); toolTitle.textContent = 'QR code';
+  const mode = h('select', {}, opt('make', 'Make a QR code'), opt('read', 'Read a QR code'));
+  /* make */
+  const text = h('textarea', { rows: 3, maxLength: 1200, placeholder: 'A link, a phone number or any text (Bangla is fine)' }); text.setAttribute('aria-label', 'Text for the QR code');
+  const made = h('div');
+  const make = h('button', { className: 'btn-primary', textContent: 'Make QR code' });
+  make.onclick = guarded(async () => {
+    made.replaceChildren();
+    const value = text.value.trim();
+    if (!value) { toast('Type the text first'); return; }
+    await loadLib('qrcode');
+    let canvas;
+    try { canvas = qrCanvas(value, 900); } catch (e) { console.warn(e); toast('Too much text for one QR code. Make it shorter.'); return; }
+    const png = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    canvas.className = 'qr-pic'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'QR code for: ' + value.slice(0, 100));
+    made.append(canvas, saveRow(png, 'qr-code.png', 'image/png'));
+    if (!S.pdf) { made.append(h('div', { className: 'tool-hint', textContent: 'Open a PDF first if you want to put this code on a page.' })); return; }
+    const pageNo = h('input', { type: 'number', min: '1', max: String(S.numPages), value: String(S.current) });
+    const pos = h('select', {}, opt('br', 'Bottom right'), opt('bl', 'Bottom left'), opt('bc', 'Bottom center'), opt('tr', 'Top right'), opt('tl', 'Top left'), opt('cc', 'Center'));
+    const mm = h('input', { type: 'number', min: '10', max: '150', value: '30' });
+    const out = h('div'), put = h('button', { className: 'btn-block', textContent: 'Put it on the page' });
+    put.onclick = guarded(async () => {
+      out.replaceChildren();
+      const n = Math.floor(+pageNo.value);
+      if (!(n >= 1 && n <= S.numPages)) { toast('Page must be 1 to ' + S.numPages); return; }
+      await loadLib('pdflib'); showLoading(true, 'Working…');
+      const { doc } = await prepareDoc(), page = doc.getPages()[n - 1], b = pageBox(page), img = await doc.embedPng(new Uint8Array(await png.arrayBuffer()));
+      const size = Math.min(Math.max(10, +mm.value || 30) * 72 / 25.4, b.Vw, b.Vh), m = Math.min(24, (b.Vw - size) / 2, (b.Vh - size) / 2), p = pos.value;
+      const vx = p[1] === 'l' ? m : p[1] === 'r' ? b.Vw - m - size : (b.Vw - size) / 2, vy = p[0] === 'b' ? m : p[0] === 't' ? b.Vh - m - size : (b.Vh - size) / 2;
+      const [x, y] = visToPage(b, vx, vy);
+      page.drawImage(img, { x, y, width: size, height: size, rotate: PDFLib.degrees(b.rot) });
+      out.append(resultBox(await doc.save(), baseName() + '-qr.pdf', 'QR code added to page ' + n + '.'));
+    });
+    made.append(h('hr'), frow('Page', pageNo), frow('Position', pos), frow('Size (mm)', mm), put, out);
+  });
+  const makeBox = h('div', {}, text, make, made);
+  /* read */
+  const file = h('input', { type: 'file', accept: 'image/*' }); file.setAttribute('aria-label', 'Choose a picture with a QR code');
+  const rp = h('input', { type: 'number', min: '1', max: String(S.numPages || 1), value: String(S.current || 1) });
+  const found = h('div'); found.setAttribute('role', 'status');
+  const show = value => {
+    if (!value) { found.replaceChildren(h('div', { className: 'tool-hint', textContent: 'No QR code found. Use a sharp, straight, well lit picture. Bar codes made of lines are not read.' })); return; }
+    const box = h('textarea', { rows: 4, readOnly: true, value }); box.setAttribute('aria-label', 'Text inside the QR code');
+    const copy = h('button', { className: 'btn-block', textContent: '📋 Copy' });
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(value); toast('Copied'); } catch { box.select(); toast('Select and copy the text'); } };
+    found.replaceChildren(box, copy);
+    if (/^https?:\/\//i.test(value.trim())) { const o = h('button', { className: 'btn-block', textContent: '🔗 Open the link' }); o.onclick = () => openExternal(value.trim()); found.append(o, h('div', { className: 'tool-hint', textContent: 'Only open links from people you trust.' })); }
+  };
+  file.onchange = guarded(async () => {
+    const f = file.files[0]; if (!f) return;
+    found.replaceChildren(); await loadLib('jsqr'); showLoading(true, 'Reading…');
+    let bmp;
+    try { bmp = await createImageBitmap(f); } catch { showLoading(false); toast('This picture cannot be opened'); return; }
+    const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), c = h('canvas'); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+    const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    const value = qrScan(c); c.width = c.height = 0; showLoading(false); file.value = ''; show(value);
+  });
+  const fromPage = h('button', { className: 'btn-block', textContent: 'Read from this page of the PDF' });
+  fromPage.onclick = guarded(async () => {
+    const n = Math.floor(+rp.value);
+    if (!S.pdf || !(n >= 1 && n <= S.numPages)) { toast('Page must be 1 to ' + S.numPages); return; }
+    found.replaceChildren(); await loadLib('jsqr'); showLoading(true, 'Reading…');
+    const page = await S.pdf.getPage(n), base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: Math.min(4, 2200 / Math.max(base.width, base.height)) });
+    const c = h('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: g, viewport: vp }).promise;
+    const value = qrScan(c); c.width = c.height = 0; showLoading(false); show(value);
+  });
+  const readBox = h('div', {}, h('div', { className: 'tool-hint', textContent: 'From a picture or photo:' }), file, ...(S.pdf ? [frow('Page', rp), fromPage] : []), found);
+  const sync = () => { makeBox.hidden = mode.value !== 'make'; readBox.hidden = mode.value !== 'read'; }; mode.onchange = sync; sync();
+  toolBody.replaceChildren(backBtn(), frow('What to do', mode), makeBox, readBox);
+}
+
 /* ---------- Images -> PDF ---------- */
-function toolImg2Pdf() {
-  toolTitle.textContent = 'Images → PDF';
-  const input = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/webp,image/gif,image/bmp' });
+function toolImg2Pdf(only) {
+  const just = only === 'jpg' ? ['JPG → PDF', 'image/jpeg,.jpg,.jpeg'] : only === 'png' ? ['PNG → PDF', 'image/png,.png'] : null;
+  toolTitle.textContent = just ? just[0] : 'Images → PDF';
+  const input = h('input', { type: 'file', multiple: true, accept: just ? just[1] : 'image/jpeg,image/png,image/webp,image/gif,image/bmp' });
   input.hidden = true;
   const addBtn = h('button', { className: 'btn-block', textContent: '＋ Add images from your files' });
   addBtn.onclick = () => input.click();
@@ -3761,9 +4054,11 @@ function parseRange(str, max) {
   return [...set].sort((x, y) => x - y);
 }
 
-function toolPdf2Img() {
-  toolTitle.textContent = 'PDF → Images';
+function toolPdf2Img(only) {
+  const just = only === 'jpg' || only === 'png' ? only : '';
+  toolTitle.textContent = just ? 'PDF → ' + just.toUpperCase() : 'PDF → Images';
   const fmt = h('select', {}, opt('png', 'PNG (sharp, larger)'), opt('jpg', 'JPG (smaller)'), opt('webp', 'WebP (smallest, modern apps)'));
+  if (just) fmt.value = just;
   const res = h('select', {}, opt('72', 'Small (72 dpi)'), opt('96', 'Screen (96 dpi)'), opt('150', 'Good (150 dpi)'), opt('200', 'Sharp (200 dpi)'), opt('300', 'High (300 dpi)'), opt('450', 'Very high (450 dpi, big files)'));
   res.value = '150';
   const qual = h('select', {}, opt('0.95', 'Best'), opt('0.85', 'Good'), opt('0.7', 'Small file')); qual.value = '0.85';
@@ -6215,7 +6510,13 @@ function loadGsi() {
   });
 }
 /* ---------- line icons (toolbar and tool tiles) ---------- */
-const ICONS = {cert: '<path d="M12 3l8 3v5c0 5-3.400 8.400-8 10-4.600-1.600-8-5-8-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+const ICONS = {batch: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9M11 12h6M11 16h6"/>',
+  autotoc: '<path d="M4 6h3M10 6h10M7 12h3M13 12h7M7 18h3M13 18h7"/>',
+  qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M21 21v-3M14 21h3"/>',
+  autoscroll: '<path d="M6 4h12M6 8h12M12 11v9M8 16l4 4 4-4"/>',
+  textview: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  keys: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  cert: '<path d="M12 3l8 3v5c0 5-3.400 8.400-8 10-4.600-1.600-8-5-8-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
   compare: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5 9h3M5 13h3M16 9h3M16 15h3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
   clip: '<path d="M20 11l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.700 4.700L9.800 16.600a1.700 1.700 0 0 1-2.400-2.400L15 6.600"/>',
@@ -6290,7 +6591,7 @@ function icon(name) {
   svg.innerHTML = ICONS[name];
   return svg;
 }
-const TOOL_ICONS = {'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
+const TOOL_ICONS = {'Batch processing': 'batch', 'Auto table of contents': 'autotoc', 'QR code': 'qr', 'Auto-scroll': 'autoscroll', 'Text view': 'textview', 'Keyboard shortcuts': 'keys', 'JPG → PDF': 't_image', 'PNG → PDF': 't_image', 'PDF → JPG': 't_image', 'PDF → PNG': 't_image', 'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
   'Help / manual': 't_help',
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
@@ -6330,7 +6631,7 @@ const TOOL_ICONS = {'Digital signature': 'cert', 'Compare PDF': 'compare', 'Docu
   'Redact (black out)': 't_redact',
   'Extract images': 't_extract'};
 function setBtn(id, name, label) { $(id).replaceChildren(icon(name), h('span', { className: 'tlb', textContent: label })); }
-const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnEdit', 'edit', 'Edit PDF'], ['btnSmart', 'smart', 'Smart Organize'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
+const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnAuto', 'autoscroll', 'Auto-scroll'], ['btnEdit', 'edit', 'Edit PDF'], ['btnSmart', 'smart', 'Smart Organize'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
 const curUser = () => { const u = Store.get('user', null); return u && typeof u.name === 'string' && u.name ? u : null; };
 
 function renderAcctBtn() {
@@ -7382,6 +7683,24 @@ function visToPage(b, vx, vy) {
 }
 const BN_DIGITS = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
+async function watermarkMaker(doc, o, baseFont) {   // returns a function that writes the watermark on one page
+  const { rgb, degrees, StandardFonts } = PDFLib;
+  const t = o.text, ascii = /^[\x20-\x7E\n]*$/.test(t), ws = Math.min(200, Math.max(10, o.size || 64));
+  const font = baseFont || await doc.embedFont(StandardFonts.Helvetica);
+  let im = null;
+  if (!ascii) { const r = await textPngBytes(t, ws * 3, o.color); im = { img: await doc.embedPng(r.bytes), w: r.w / 3, h: r.h / 3 }; }
+  const col = rgb(...[1, 3, 5].map(i => parseInt(o.color.slice(i, i + 2), 16) / 255));
+  return async (page, b) => {
+    const th = (o.angle + b.rot) * Math.PI / 180, rotate = degrees(o.angle + b.rot);
+    let tw, tt, size = ws;
+    if (!im) { tw = font.widthOfTextAtSize(t, size); if (tw > Math.max(b.Vw, b.Vh) * 0.9 && o.angle === 45) { size *= (Math.max(b.Vw, b.Vh) * 0.9) / tw; tw = font.widthOfTextAtSize(t, size); } tt = size * 0.7; }
+    else { tw = im.w; tt = im.h; }
+    const x = b.x0 + b.W / 2 - Math.cos(th) * tw / 2 + Math.sin(th) * tt / 2, y = b.y0 + b.H / 2 - Math.sin(th) * tw / 2 - Math.cos(th) * tt / 2;
+    if (im) page.drawImage(im.img, { x, y, width: im.w, height: im.h, opacity: o.opacity, rotate });
+    else page.drawText(t, { x, y, size, font, color: col, opacity: o.opacity, rotate });
+  };
+}
+
 function toolStamp() {
   if (!pdfNeeded()) return;
   toolTitle.textContent = 'Watermark & page numbers';
@@ -7412,17 +7731,10 @@ function toolStamp() {
     const ascii = t => /^[\x20-\x7E\n]*$/.test(t);
     const getImg = async (t, px, c) => { const k = t + '|' + px + '|' + c; if (!imgCache[k]) { const r = await textPngBytes(t, px * 3, c); imgCache[k] = { img: await doc.embedPng(r.bytes), w: r.w / 3, h: r.h / 3 }; } return imgCache[k]; };
     const ws = Math.min(200, Math.max(10, +wsize.value || 64)), ps = Math.min(40, Math.max(6, +psize.value || 11)), start = Math.max(0, Math.floor(+pstart.value || 0));
+    const mark = wmOn.input.checked ? await watermarkMaker(doc, { text: wtxt.value.trim(), size: ws, opacity: +wop.value, color: wcol.value, angle: +wang.value }, font) : null;
     for (const n of sel) {
       const page = pages[n - 1], b = pageBox(page);
-      if (wmOn.input.checked) {
-        const th = (+wang.value + b.rot) * Math.PI / 180, t = wtxt.value.trim(), o = { opacity: +wop.value, rotate: degrees(+wang.value + b.rot) };
-        let tw, tt, im = null, size = ws;
-        if (ascii(t)) { tw = font.widthOfTextAtSize(t, size); if (tw > Math.max(b.Vw, b.Vh) * 0.9 && +wang.value === 45) { size *= (Math.max(b.Vw, b.Vh) * 0.9) / tw; tw = font.widthOfTextAtSize(t, size); } tt = size * 0.7; }
-        else { im = await getImg(t, size, wcol.value); tw = im.w; tt = im.h; }
-        const cxp = b.x0 + b.W / 2 - Math.cos(th) * tw / 2 + Math.sin(th) * tt / 2, cyp = b.y0 + b.H / 2 - Math.sin(th) * tw / 2 - Math.cos(th) * tt / 2;
-        if (im) page.drawImage(im.img, { x: cxp, y: cyp, width: im.w, height: im.h, opacity: o.opacity, rotate: o.rotate });
-        else page.drawText(t, { x: cxp, y: cyp, size, font, color: col(wcol.value), opacity: o.opacity, rotate: o.rotate });
-      }
+      if (mark) await mark(page, b);
       if (pnOn.input.checked && !(skip1.input.checked && n === 1)) {
         const num = start + n - 1, tot = start + S.numPages - 1, f = pfmt.value;
         let t = f === 'n' ? String(num) : f === 'page' ? 'Page ' + num : f === 'of' ? 'Page ' + num + ' of ' + tot : num + ' / ' + tot;
@@ -11049,8 +11361,8 @@ const HELP_DOC = [
     bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Batch processing: choose many PDFs, then compress, watermark or lock them all; results come in one ZIP.', 'Auto table of contents finds headings and adds them to Bookmarks; check the list first.', 'QR code: make one (download or put on a page) or read one from a picture or PDF page. Line bar codes are not supported.', 'Auto-scroll: the toolbar button or key A. Space pauses, [ and ] change the speed, Esc stops. A finger on the page holds it still.', 'Text view (key T) shows a page as plain text with large letters, best for screen readers. Press ? to see every keyboard shortcut; F6 jumps between toolbar, sidebar and document; M adds a note.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Batch processing: অনেক PDF একসাথে বেছে Compress, Watermark বা Password দাও; সব ফল একটা ZIP-এ আসবে।', 'Auto table of contents হেডিং খুঁজে Bookmarks-এ যোগ করে; আগে তালিকা দেখে নিও।', 'QR code: বানাও (ডাউনলোড বা পেজে বসাও) অথবা ছবি/PDF পেজ থেকে পড়ো। দাগওয়ালা বারকোড চলে না।', 'অটো-স্ক্রল: টুলবারের বোতাম বা A চাপুন। Space থামায়, [ ও ] গতি কমায়-বাড়ায়, Esc বন্ধ করে। পেজে আঙুল রাখলে থেমে থাকে।', 'Text view (T) পেজকে বড় অক্ষরের সাধারণ লেখা হিসেবে দেখায়, স্ক্রিন রিডারের জন্য সবচেয়ে ভালো। ? চাপলে সব শর্টকাট; F6 টুলবার, সাইডবার আর ডকুমেন্টের মধ্যে যায়; M নোট যোগ করে।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
@@ -12008,6 +12320,202 @@ if (/[?&]shared=1\b/.test(location.search) && 'caches' in window) {   // a PDF s
   const tm = $('toolModal'), nm = $('noteModal');
   new MutationObserver(() => { if (tm.hidden) closed(); else if (!tm.contains(document.activeElement)) $('toolClose').focus(); }).observe(tm, { attributes: true, attributeFilter: ['hidden'] });
   new MutationObserver(() => { if (nm.hidden) closed(); }).observe(nm, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
+/* ---------- v88: auto-scroll, text view, keyboard shortcuts ---------- */
+const AS_SPEEDS = [12, 20, 30, 45, 60, 80, 105, 135, 170, 220];          // screen pixels per second for levels 1 to 10
+const AS = { on: false, paused: false, held: false, level: 3, acc: 0, last: 0, raf: 0, doc: null, endAt: 0, lock: null };
+const asBar = h('div', { id: 'autoBar' }); asBar.hidden = true; asBar.setAttribute('role', 'region'); asBar.setAttribute('aria-label', 'Auto-scroll controls');
+document.body.append(asBar);
+const asButton = (text, name, fn) => { const b = h('button', { type: 'button', className: 'btn', textContent: text, title: name }); b.setAttribute('aria-label', name); b.onclick = fn; return b; };
+const asPlay = asButton('⏸', 'Pause auto-scroll', () => pauseAutoScroll());
+const asLevel = h('input', { type: 'range', min: '1', max: '10', step: '1' }); asLevel.setAttribute('aria-label', 'Auto-scroll speed, 1 slow to 10 fast');
+const asNum = h('span', { className: 'as-num' }); asNum.setAttribute('aria-hidden', 'true');
+asLevel.oninput = () => setAutoSpeed(+asLevel.value);
+asBar.append(asPlay, asButton('−', 'Slower', () => setAutoSpeed(AS.level - 1)), asLevel, asButton('＋', 'Faster', () => setAutoSpeed(AS.level + 1)), asNum, asButton('✕', 'Stop auto-scroll', () => stopAutoScroll()));
+function say(text) { const l = $('srLive'); if (l) { l.textContent = ''; setTimeout(() => { l.textContent = text; }, 50); } }
+function setAutoSpeed(n) {
+  AS.level = clamp(Math.round(n) || 3, 1, 10); asLevel.value = String(AS.level); asLevel.setAttribute('aria-valuetext', 'Speed ' + AS.level + ' of 10'); asNum.textContent = AS.level + '/10';
+  Store.set('pref:autoscroll', AS.level);
+}
+async function keepAwake(on) {                              // the screen should not sleep while the page moves by itself
+  try {
+    if (on && navigator.wakeLock && !AS.lock) { AS.lock = await navigator.wakeLock.request('screen'); AS.lock.addEventListener('release', () => { AS.lock = null; }); if (!AS.on) keepAwake(false); }
+    else if (!on && AS.lock) { const l = AS.lock; AS.lock = null; await l.release(); }
+  } catch { AS.lock = null; }
+}
+const asBlocked = () => !$('toolModal').hidden || !$('noteModal').hidden || !$('loading').hidden || !!document.querySelector('.pwmodal') || document.hidden;
+function asStep(t) {
+  if (!AS.on) return;
+  AS.raf = requestAnimationFrame(asStep);
+  if (S.pdf !== AS.doc) { stopAutoScroll(); return; }
+  const dt = Math.min(0.1, (t - AS.last) / 1000 || 0); AS.last = t;
+  if (AS.paused || AS.held || asBlocked()) { AS.endAt = 0; return; }
+  if (container.scrollTop + container.clientHeight >= container.scrollHeight - 2) {
+    const more = vPaged() && Math.max(...visibleSet(S.current)) < S.numPages;
+    if (!AS.endAt) AS.endAt = t;
+    else if (t - AS.endAt > 1800) {                        // stay on the last lines for a moment
+      AS.endAt = 0;
+      if (more) { turnPage(1); container.scrollTop = 0; say('Page ' + S.current + ' of ' + S.numPages); }
+      else { stopAutoScroll(); toast('End of the document'); }
+    }
+    return;
+  }
+  AS.endAt = 0; AS.acc += AS_SPEEDS[AS.level - 1] * dt;
+  const px = Math.floor(AS.acc);
+  if (px >= 1) { AS.acc -= px; container.scrollBy({ top: px, behavior: 'instant' }); }
+}
+function startAutoScroll() {
+  if (!S.pdf) { toast('Open a PDF first'); return; }
+  if (!$('toolModal').hidden) closeTools();
+  if (AS.on) { pauseAutoScroll(false); return; }
+  Object.assign(AS, { on: true, paused: false, held: false, acc: 0, endAt: 0, doc: S.pdf, last: performance.now() });
+  setAutoSpeed(Store.get('pref:autoscroll', 3));
+  asBar.hidden = false; $('btnAuto').classList.add('active'); $('btnAuto').setAttribute('aria-pressed', 'true');
+  asPlay.textContent = '⏸'; asPlay.setAttribute('aria-label', 'Pause auto-scroll'); asPlay.title = 'Pause auto-scroll';
+  keepAwake(true); AS.raf = requestAnimationFrame(asStep);
+  say('Auto-scroll started, speed ' + AS.level + ' of 10. Space pauses, Escape stops.');
+}
+function pauseAutoScroll(state) {
+  if (!AS.on) return;
+  AS.paused = state === undefined ? !AS.paused : state;
+  const name = AS.paused ? 'Continue auto-scroll' : 'Pause auto-scroll';
+  asPlay.textContent = AS.paused ? '▶' : '⏸'; asPlay.setAttribute('aria-label', name); asPlay.title = name;
+  say(AS.paused ? 'Auto-scroll paused' : 'Auto-scroll continues');
+}
+function stopAutoScroll() {
+  if (!AS.on) return;
+  AS.on = false; cancelAnimationFrame(AS.raf); keepAwake(false);
+  const hadFocus = asBar.contains(document.activeElement);
+  asBar.hidden = true; $('btnAuto').classList.remove('active'); $('btnAuto').setAttribute('aria-pressed', 'false');
+  if (hadFocus) container.focus({ preventScroll: true });
+  say('Auto-scroll stopped');
+}
+container.addEventListener('touchstart', () => { AS.held = true; }, { passive: true });        // a finger on the page holds it still
+['touchend', 'touchcancel'].forEach(ev => container.addEventListener(ev, e => { if (!e.touches.length) AS.held = false; }, { passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AS.on) keepAwake(true); });
+
+/* the page as plain paragraphs: what screen readers and people who need large letters can actually read */
+async function textViewParagraphs(n) {
+  const page = await pgOf(n), tc = await page.getTextContent();
+  if (!tc.items.some(i => i.str && i.str.trim()) && S.ocr[n]) return ocrText(S.ocr[n], 'lines').split(/\n+/).map(t => t.trim()).filter(Boolean);
+  const lines = [];
+  let cur = null;
+  for (const it of tc.items) {                              // the order written in the file keeps columns together
+    if (typeof it.str !== 'string') continue;
+    const y = it.transform[5], x = it.transform[4], hh = Math.hypot(it.transform[2], it.transform[3]) || (cur ? cur.h : 10);
+    if (cur && it.str && Math.abs(cur.y - y) > cur.h * 0.6) { lines.push(cur); cur = null; }
+    if (!cur) { if (!it.str.trim()) continue; cur = { y, h: hh, t: '', end: x }; }
+    if (x - cur.end > cur.h * 0.25 && !/\s$/.test(cur.t) && !/^\s/.test(it.str)) cur.t += ' ';
+    cur.t += it.str; cur.end = x + (it.width || 0);
+    if (it.hasEOL) { lines.push(cur); cur = null; }
+  }
+  if (cur) lines.push(cur);
+  const out = [];
+  let prev = null;
+  for (const l of lines) {
+    const t = l.t.replace(/\s+/g, ' ').trim(); if (!t) continue;
+    const gap = prev ? prev.y - l.y : 0;
+    if (!prev || gap > prev.h * 1.7 || gap < 0 || Math.abs(l.h - prev.h) > prev.h * 0.2 || /^([•●▪◦\-–]|\(?\d{1,3}[.)])\s/.test(t)) out.push(t);
+    else out[out.length - 1] += (/[A-Za-z]-$/.test(out[out.length - 1]) ? '' : ' ') + t;
+    prev = l;
+  }
+  return out;
+}
+function toolTextView() {
+  if (!S.pdf) { toast('Open a PDF first'); return; }
+  openTools(); toolTitle.textContent = 'Text view';
+  const doc = S.pdf;
+  let n = S.current, turn = 0, size = clamp(+Store.get('pref:textsize', 18) || 18, 14, 40);
+  const title = h('h2', { className: 'tv-title', tabIndex: -1 }), body = h('div', { className: 'tv-body', tabIndex: 0 });
+  body.setAttribute('role', 'region'); body.setAttribute('aria-label', 'Text of the page');
+  const prev = asButton('◀ Previous page', 'Previous page', () => show(n - 1, true)), next = asButton('Next page ▶', 'Next page', () => show(n + 1, true));
+  const zoom = d => { size = clamp(size + d, 14, 40); body.style.fontSize = size + 'px'; Store.set('pref:textsize', size); say('Text size ' + size); };
+  const show = async (to, focus) => {
+    n = clamp(to, 1, doc.numPages);
+    const mine = ++turn;
+    title.textContent = 'Page ' + n + ' of ' + doc.numPages; prev.disabled = n <= 1; next.disabled = n >= doc.numPages;
+    body.replaceChildren(h('p', { textContent: 'Reading…' }));
+    let paras = [];
+    try { paras = await textViewParagraphs(n); } catch (e) { console.warn(e); }
+    if (mine !== turn || doc !== S.pdf) return;
+    body.replaceChildren(...(paras.length ? paras.map(t => h('p', { dir: 'auto', textContent: t })) : [h('p', { textContent: 'This page has no readable text. If it is a scan, use Tools → OCR first, then open Text view again.' })]));
+    body.scrollTop = 0; goToPage(n);
+    if (focus) title.focus(); else body.focus();
+  };
+  body.style.fontSize = size + 'px';
+  toolBody.replaceChildren(backBtn(), h('div', { className: 'chipRow' }, prev, next, asButton('A−', 'A− smaller letters', () => zoom(-2)), asButton('A＋', 'A＋ larger letters', () => zoom(2))), title, body);
+  show(n, false);
+}
+
+const SHORTCUTS = [['Ctrl + O', 'Open a PDF'], ['← →  or  P, N', 'Previous / next page'], ['Home / End', 'First / last page'], ['A', 'Auto-scroll: start, pause'], ['Space', 'Pause / continue auto-scroll'], ['[  ]', 'Auto-scroll slower / faster'], ['T', 'Text view (page as plain text)'],
+  ['M', 'Add a note to this page'], ['B', 'Bookmark this page'], ['S', 'Show / hide the sidebar'], ['D', 'Dark mode'], ['R', 'Rotate'], ['F', 'Fullscreen'], ['Ctrl + F', 'Search'], ['Enter / Shift + Enter', 'Next / previous search result'], ['Ctrl + plus / minus / 0', 'Zoom in / out / fit width'],
+  ['Ctrl + P', 'Print'], ['F6', 'Jump between toolbar, sidebar and document'], ['Tab / Shift + Tab', 'Next / previous control'], ['Enter or Space', 'Press the focused button'], ['Esc', 'Close a window, bar or mode'], ['?', 'This list']];
+function toolShortcuts() {
+  openTools(); toolTitle.textContent = 'Keyboard shortcuts';
+  toolBody.replaceChildren(backBtn(), h('table', { className: 'di-tb' }, h('tr', null, h('th', { scope: 'col', textContent: 'Keys' }), h('th', { scope: 'col', textContent: 'What it does' })),
+    ...SHORTCUTS.map(([k, v]) => h('tr', null, h('th', { scope: 'row', textContent: k }), h('td', { textContent: v })))));
+}
+
+(function keys() {
+  $('btnAuto').onclick = () => AS.on ? stopAutoScroll() : startAutoScroll();
+  $('btnAuto').setAttribute('aria-pressed', 'false');
+  window.addEventListener('keydown', e => {                 // capture: these come before the general shortcuts
+    const t = e.target, typing = /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable;
+    const busy = !$('welcome').hidden || !$('toolModal').hidden || !$('noteModal').hidden || !!document.querySelector('.pwmodal,#invOv,#dcOv');
+    const eat = () => { e.preventDefault(); e.stopPropagation(); };
+    if (t.classList && t.classList.contains('tab') && /^Arrow(Left|Right)$/.test(e.key)) {    // arrows move between sidebar tabs
+      const tabs = [...document.querySelectorAll('.tab')], to = tabs[(tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      eat(); to.click(); to.focus(); return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'F6' && !busy) {
+      const spots = [$('toolbar').querySelector('button:not([disabled])'), $('sidebar').hidden ? null : document.querySelector('.tab.active'), container, AS.on ? asPlay : null].filter(Boolean);
+      const at = $('toolbar').contains(document.activeElement) ? 0 : $('sidebar').contains(document.activeElement) ? spots.indexOf(document.querySelector('.tab.active')) : spots.indexOf(document.activeElement);
+      eat(); spots[(at + (e.shiftKey ? spots.length - 1 : 1)) % spots.length].focus(); return;
+    }
+    if (busy || typing) return;
+    if (e.key === 'Escape' && AS.on) { eat(); stopAutoScroll(); return; }
+    if (e.key === '?') { eat(); toolShortcuts(); return; }
+    if (!S.pdf) return;
+    const k = e.key.toLowerCase();
+    if (e.key === ' ' && AS.on && !t.closest('button,a,[role=button],summary')) { eat(); pauseAutoScroll(); }
+    else if (k === 'a') { eat(); AS.on ? pauseAutoScroll() : startAutoScroll(); }
+    else if (AS.on && (e.key === '[' || e.key === ']')) { eat(); setAutoSpeed(AS.level + (e.key === ']' ? 1 : -1)); say('Speed ' + AS.level + ' of 10'); }
+    else if (k === 't') { eat(); toolTextView(); }
+    else if (k === 'm') {
+      eat();
+      const p = S.pages[S.current - 1]; if (!p) return;
+      const vp = viewportFor(p), pt = vp.convertToPdfPoint(Math.min(36, vp.width / 2), Math.min(36, vp.height / 2)), page = p.num;
+      openEditor({ title: 'New note on page ' + page, text: '', canDelete: false, onSave: text => {
+        if (!text) return;
+        S.annots.push({ id: newId(), page, type: 'note', rects: [[pt[0], pt[1], pt[0], pt[1]]], color: COLORS.yellow, text, quote: '', created: Date.now() });
+        saveAnnots(); refreshPage(page); renderNotes(); say('Note added to page ' + page);
+      } });
+    }
+  }, true);
+
+  // names and landmarks for the parts that appear later
+  const region = (id, name, role) => { const el = $(id); if (el) { el.setAttribute('role', role || 'region'); el.setAttribute('aria-label', name); } };
+  region('searchbar', 'Search in the document', 'search'); region('markBar', 'Draw and annotate tools'); region('ttsBar', 'Read aloud controls'); region('cropBar', 'Crop controls'); region('editBar', 'Text editing controls'); region('fbBar', 'Form builder controls'); region('readChip', 'Reading mode controls');
+  $('searchCount').setAttribute('role', 'status'); $('loading').setAttribute('role', 'status');
+  const skip = h('a', { className: 'skip', href: '#viewerContainer', textContent: 'Read this page as plain text' });
+  skip.onclick = e => { e.preventDefault(); toolTextView(); };
+  const first = document.querySelector('.skip'); if (first) first.after(skip);
+  let count = 0;
+  const tidy = () => {
+    document.querySelectorAll('.pwmodal [role=dialog]:not([aria-label]):not([aria-labelledby])').forEach(d => {
+      const t = d.querySelector('.dlg-title,h1,h2,h3,b') || d.firstElementChild;
+      d.setAttribute('aria-label', String((t && t.textContent) || 'Window').trim().slice(0, 80) || 'Window');
+    });
+    document.querySelectorAll('#ttsBar button,#readChip button').forEach(b => {
+      const seen = b.textContent.trim(), now = b.getAttribute('aria-label') || b.title;
+      if (now && /[A-Za-z\u0980-\u09FF]{2}/.test(seen) && !now.toLowerCase().includes(seen.toLowerCase())) b.setAttribute('aria-label', seen + ' — ' + now);
+      else if (!now && seen) b.setAttribute('aria-label', seen);
+    });
+    document.querySelectorAll('#dcOv section h3:not([aria-level])').forEach(x => x.setAttribute('aria-level', '2'));
+  };
+  new MutationObserver(() => { clearTimeout(count); count = setTimeout(tidy, 60); }).observe(document.body, { childList: true, subtree: true });
 })();
 
 if ('launchQueue' in window) {                  // installed desktop app: double-click a PDF to open it here
