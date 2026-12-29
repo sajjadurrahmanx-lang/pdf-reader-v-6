@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-eyxENwYi7sXfIwenQ9agUfbdxgdMLdkNL7GZFIcE9GM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-D/oFZFiAkA2yhI3BU0axpBpXvEYgK9qdCv8Nlr4cdxw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -732,6 +732,12 @@ body:has(#autoBar:not([hidden])) #toast,body:has(#autoBar:not([hidden])) #shareC
 .toc-row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .toc-row input[type=text]{flex:1;min-width:0}
 .qr-pic{display:block;width:min(240px,80%);height:auto;margin:10px auto;border:1px solid var(--border)}
+/* v92: measure */
+.ms-wrap{max-height:55dvh;overflow:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.ms-stage{position:relative;width:100%}
+.ms-stage canvas{display:block;width:100%;height:auto}
+.ms-stage .ms-over{position:absolute;left:0;top:0;height:100%;cursor:crosshair;touch-action:pan-x pan-y}
+.ms-info{font-weight:700;margin:8px 0;min-height:1.4em}
 /* v85: digital signature */
 .sig-card{border:1px solid var(--border);border-radius:10px;padding:2px 10px;margin:8px 0;overflow-wrap:anywhere}
 /* v84: compare + accessibility */
@@ -1850,7 +1856,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v90 · 28 Dec 2026';
+const APP_VERSION = 'v93 · 30 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -1876,6 +1882,8 @@ function toolHome() {
     ['🗃', 'Batch processing', 'Compress, watermark or password-protect many PDFs at once, download as ZIP', toolBatch, false, 'batch multiple many files bulk একসাথে অনেক'],
     ['📑', 'Auto table of contents', 'Find the headings of the open PDF and add them to bookmarks', toolAutoToc, true, 'toc contents headings bookmarks outline সূচিপত্র'],
     ['🔳', 'QR code', 'Make a QR code, put it on a page, or read one from a picture or PDF page', toolQr, false, 'qr barcode scan কিউআর'],
+    ['📏', 'Measure distance / area', 'Measure lengths and areas on a page: paper size, or a map scale you set', toolMeasure, true, 'measure ruler distance length area scale মাপ দূরত্ব ক্ষেত্রফল'],
+    ['🔢', 'Bates numbering', 'Running control number on every page: prefix, zeros, suffix', toolBates, true, 'bates legal stamp control number বেটস নম্বর'],
     ['🔀', 'Organize pages', 'Reorder, rotate, delete or duplicate pages of the open PDF', toolOrganize, true],
     ['✂', 'Extract / split pages', 'Save some pages as a new PDF, or split into parts (ZIP)', toolExtract, true],
     ['🔎', 'OCR (scanned PDF)', 'Read Bengali/English text from scanned pages; makes them searchable', toolOcr, true],
@@ -2883,7 +2891,7 @@ async function soDocx(data) {
     ...data.rows.map((r, n) => new D.TableRow({ cantSplit: true, children: data.header.map((_, i) => cell(r[i], i, false, n % 2 === 1)) }))] });
   const para = (t, size, bold) => new D.Paragraph({ alignment: 'center', spacing: { after: 160 }, children: [new D.TextRun({ text: t, size, bold })] });
   const doc = new D.Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838, orientation: 'landscape' }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: [para(data.title.toUpperCase(), 34, true), para(data.sub, 18, false), table] }] });
-  return await D.Packer.toBlob(doc);
+  return await cleanDocx(await D.Packer.toBlob(doc));
 }
 
 function toolSmart() {
@@ -3363,6 +3371,15 @@ async function checkOne(u8, sig) {
   return r;
 }
 
+/* a certification (DocMDP) says what may still be changed after signing: 1 nothing, 2 forms and signatures, 3 also comments */
+function certifyLevel(u8) {
+  const s = latin1(u8), m = s.match(/\/TransformMethod\s*\/DocMDP[\s\S]{0,200}?>>/);
+  if (!m) return 0;
+  const p = m[0].match(/\/P\s+([123])(?!\d|\s+\d+\s+R)/);
+  return p ? +p[1] : 2;
+}
+const CERTIFY_TEXT = { 1: 'no changes are allowed', 2: 'only filling in forms and signing existing signature boxes are allowed', 3: 'only comments, filling in forms and signing existing signature boxes are allowed' };
+
 /* signing: the new parts are added after the end of the file, so earlier signatures stay as they were */
 async function signPdfBytes(original, key, certs, o) {
   const P = PDFLib, { PDFName, PDFDict, PDFArray, PDFRef, PDFNumber, PDFHexString } = P;
@@ -3381,6 +3398,8 @@ async function signPdfBytes(original, key, certs, o) {
     if (findSignatures(base).length) throw new Error('This signed PDF has a damaged index, so another signature cannot be added safely.');
     base = await (await load(base)).save({ useObjectStreams: false }); xref = startOf(base);
   }
+  if (certifyLevel(base)) throw new Error('This file is certified, so a new signature box cannot be added without breaking the certification.');
+  if (o.certify && findSignatures(base).length) throw new Error('Only the first signature can certify a file. This one is already signed.');
   const doc = await load(base), ctx = doc.context;
   const tailText = latin1(base.subarray(xref.at)), size = +((tailText.match(/\/Size\s+(\d+)/) || [])[1] || 0);
   ctx.largestObjectNumber = Math.max(ctx.largestObjectNumber, size - 1);
@@ -3431,6 +3450,13 @@ async function signPdfBytes(original, key, certs, o) {
   annots = annots ? ctx.lookup(annots, PDFArray) : ctx.obj([]);
   annots.push(widgetRef);
   if (annotsRef) touch(annotsRef, annots); else { node.set(PDFName.of('Annots'), annots); touch(pageRef, node); }
+  if (o.certify) {
+    const key = PDFName.of('Perms');
+    let perms = catalog.get(key); const permsRef = perms instanceof PDFRef ? perms : null;
+    perms = perms ? ctx.lookup(perms, PDFDict) : ctx.obj({});
+    perms.set(PDFName.of('DocMDP'), sigRef);
+    if (permsRef) touch(permsRef, perms); else { catalog.set(key, perms); touch(root, catalog); }
+  }
   const widget = ctx.obj({ Type: 'Annot', Subtype: 'Widget', FT: 'Sig', Rect: rect, F: 132, V: sigRef, P: pageRef });
   widget.set(PDFName.of('T'), P.PDFString.of('Signature' + n));
   if (ap) widget.set(PDFName.of('AP'), ctx.obj({ N: ap }));
@@ -3443,7 +3469,8 @@ async function signPdfBytes(original, key, certs, o) {
   const stamp = 'D:' + d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + two(d.getUTCHours()) + two(d.getUTCMinutes()) + two(d.getUTCSeconds()) + 'Z';
   const blank = '********** ********** **********';
   const sigText = '<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /ByteRange [0 ' + blank + '] /Contents <' + '0'.repeat(SIG_ROOM * 2) + '> /M (' + stamp + ') /Name ' + hex(o.name) +
-    (o.reason ? ' /Reason ' + hex(o.reason) : '') + (o.location ? ' /Location ' + hex(o.location) : '') + ' >>';
+    (o.reason ? ' /Reason ' + hex(o.reason) : '') + (o.location ? ' /Location ' + hex(o.location) : '') +
+    (o.certify ? ' /Reference [<< /Type /SigRef /TransformMethod /DocMDP /TransformParams << /Type /TransformParams /P ' + o.certify + ' /V /1.2 >> >>]' : '') + ' >>';
   const parts = [base, enc('\n')]; let at = base.length + 1;
   const offsets = [];
   const put = (ref, body) => {
@@ -3540,6 +3567,11 @@ async function toolSignature() {
     const page = field('Page', 'number', { min: 1, max: S.numPages, value: S.current });
     const corner = h('select', {}, opt('bottom-right', 'Bottom right'), opt('bottom-left', 'Bottom left'), opt('top-right', 'Top right'), opt('top-left', 'Top left'));
     const cornerRow = frow('Position', corner);
+    const certify = h('select', {}, opt('0', 'No: ordinary signature'), opt('1', 'Certify: no changes allowed'), opt('2', 'Certify: form filling allowed'), opt('3', 'Certify: comments and form filling allowed'));
+    const certifyRow = frow('Certify', certify);
+    const signedAlready = findSignatures(new Uint8Array(S.rawData.slice(0))).length > 0;
+    certify.disabled = signedAlready;
+    const certifyHint = hint(signedAlready ? 'This file is already signed, so it cannot be certified.' : 'Certifying tells PDF readers to warn when a later change is not allowed. It cannot stop someone from editing a copy. After certifying, this app cannot add another signature to the file.');
     vis.input.onchange = () => { page.row.hidden = cornerRow.hidden = !vis.input.checked; };
     const go = h('button', { className: 'btn-primary', textContent: '🔏 Sign and save' });
     go.onclick = async () => {
@@ -3552,7 +3584,7 @@ async function toolSignature() {
         await loadLib('pdflib'); await loadLib('forge');
         const id = readP12(new Uint8Array(await f.arrayBuffer()), pass.i.value), now = new Date();
         if ((now > id.expires || now < id.starts) && !confirm('This certificate is not valid today (' + id.expires.toLocaleDateString() + '). Sign anyway?')) return;
-        const out = await signPdfBytes(new Uint8Array(S.rawData.slice(0)), id.key, id.certs, { page: clamp(Math.round(+page.i.value) || 1, 1, S.numPages), corner: corner.value, visible: vis.input.checked, name: id.name, reason: reason.i.value.trim().slice(0, 80), location: place.i.value.trim().slice(0, 80), date: now });
+        const out = await signPdfBytes(new Uint8Array(S.rawData.slice(0)), id.key, id.certs, { page: clamp(Math.round(+page.i.value) || 1, 1, S.numPages), corner: corner.value, visible: vis.input.checked, certify: +certify.value, name: id.name, reason: reason.i.value.trim().slice(0, 80), location: place.i.value.trim().slice(0, 80), date: now });
         const check = await checkOne(out, findSignatures(out).pop());
         if (check.state !== 'intact') throw new Error('The new signature did not pass its own check, so nothing was saved');
         pass.i.value = '';
@@ -3561,7 +3593,7 @@ async function toolSignature() {
       finally { go.disabled = false; showLoading(false); }
     };
     pane.append(hint('Signs the open PDF file as it was opened. Highlights, drawings and form entries you have not saved into the file are not included: save them first, open that copy, then sign.'),
-      frow('Certificate (.p12 / .pfx)', file), pass.row, reason.row, place.row, vis.row, page.row, cornerRow, go);
+      frow('Certificate (.p12 / .pfx)', file), pass.row, reason.row, place.row, vis.row, page.row, cornerRow, certifyRow, certifyHint, go);
   };
 
   const checkPane = () => {
@@ -3570,9 +3602,10 @@ async function toolSignature() {
       out.replaceChildren(hint('Checking…'));
       const sigs = findSignatures(bytes);
       if (!sigs.length) { out.replaceChildren(h('p', { className: 'so-kind', textContent: 'No digital signature found in ' + label })); return; }
-      const cards = [];
+      const cards = []; let added = true;               // was anything added after the last signature?
       for (let i = 0; i < sigs.length; i++) {
         const r = await checkOne(bytes, sigs[i]), c = r.cert;
+        if (r.covers) added = false;
         const title = r.state === 'intact' ? (r.covers ? '✅ Not changed since this signature' : '⚠️ The signed part is unchanged, but something was added after signing' + (i < sigs.length - 1 ? ' (a later signature is one of those additions)' : '')) : r.state === 'changed' ? '❌ The signed content does not match: changed or damaged' : '⚠️ Could not check: ' + r.note;
         const lines = c ? ['Signer (as written in the certificate): ' + c.name + (c.org ? ', ' + c.org : '') + (c.email ? ' <' + c.email + '>' : ''),
           'Certificate issued by: ' + c.issuer + (c.selfSigned ? ' (self-signed: made by the signer, nobody else vouches for it)' : ''),
@@ -3580,6 +3613,9 @@ async function toolSignature() {
           'Certificate valid: ' + c.from.toLocaleDateString() + ' to ' + c.to.toLocaleDateString() + (r.when && (r.when < c.from || r.when > c.to) ? ' ⚠ NOT valid at the signing time' : '')] : [];
         cards.push(h('div', { className: 'sig-card' }, h('p', { className: 'so-kind', textContent: 'Signature ' + (i + 1) + ': ' + title }), h('p', { className: 'tool-hint cmp-sum', textContent: lines.join('\n') })));
       }
+      const level = certifyLevel(bytes);
+      if (level) cards.unshift(h('p', { className: 'so-kind', textContent: '🔒 Certified document: ' + CERTIFY_TEXT[level] + '.' }));
+      if (level && added) cards.unshift(h('p', { className: 'so-kind', textContent: level === 1 ? '⚠️ WARNING: this file was changed after it was certified, and no changes were allowed.' : '⚠️ Warning: something was added after this file was certified. Check that it is an allowed kind of change.' }));
       out.replaceChildren(...cards, hint('This checks only whether the content changed. It does NOT check that the signer is really who the certificate says, or whether the certificate was cancelled. For an official decision use Adobe Acrobat or the issuing authority.'));
     };
     const file = h('input', { type: 'file', accept: 'application/pdf,.pdf' });
@@ -3935,6 +3971,134 @@ function toolQr() {
   toolBody.replaceChildren(backBtn(), frow('What to do', mode), makeBox, readBox);
 }
 
+/* ---------- v92: measure distance / area, Bates numbering ---------- */
+const M_PER = { mm: 0.001, cm: 0.01, m: 1, in: 0.0254, ft: 0.3048 };        // metres in one unit
+function toolMeasure() {
+  if (!pdfNeeded()) return;
+  openTools(); toolTitle.textContent = 'Measure distance / area';
+  const doc = S.pdf;
+  const pg = h('input', { type: 'number', value: String(S.current || 1), min: '1', max: String(doc.numPages) });
+  const mode = h('select', {}, opt('dist', 'Distance (line)'), opt('area', 'Area (shape)'));
+  const unit = h('select', {}, opt('mm', 'Millimetres'), opt('cm', 'Centimetres'), opt('m', 'Metres'), opt('in', 'Inches'), opt('ft', 'Feet'));
+  const scaleSel = h('select', {}, opt('paper', 'True paper size'), opt('cal', 'Set from a known length (map, plan, scan)'));
+  const calLen = h('input', { type: 'number', min: '0', step: 'any', placeholder: 'real length' });
+  const setCal = h('button', { type: 'button', className: 'btn-block', textContent: 'Set the scale' });
+  const calBox = h('div', {}, frow('Real length of the line', calLen), setCal);
+  const base = h('canvas'), over = h('canvas', { className: 'ms-over' });
+  over.setAttribute('role', 'img'); over.setAttribute('aria-label', 'Page to measure: tap points on it');
+  const stage = h('div', { className: 'ms-stage' }, base, over), wrap = h('div', { className: 'ms-wrap' }, stage);
+  const info = h('div', { className: 'ms-info' }); info.setAttribute('role', 'status');
+  let pts = [], calPts = [], metresPerPt = null, size = { w: 1, h: 1 }, zoom = 1, turn = 0, task = null;   // points are kept in PDF points, so zoom never changes a result
+  const calibrating = () => scaleSel.value === 'cal' && !metresPerPt;
+  const perPt = () => scaleSel.value === 'cal' ? metresPerPt : 0.0254 / 72;
+  const num = v => (Math.round(v * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 });
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const redraw = () => {
+    const k = over.width / size.w, g = over.getContext('2d'), list = calibrating() ? calPts : pts, shut = !calibrating() && mode.value === 'area' && list.length > 2;
+    g.clearRect(0, 0, over.width, over.height);
+    g.strokeStyle = g.fillStyle = calibrating() ? '#dc2626' : '#2563eb'; g.lineWidth = Math.max(2, over.width / 400);
+    g.beginPath(); list.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p[0] * k, p[1] * k)); if (shut) g.closePath(); g.stroke();
+    if (shut) { g.globalAlpha = 0.15; g.fill(); g.globalAlpha = 1; }
+    list.forEach(p => { g.beginPath(); g.arc(p[0] * k, p[1] * k, g.lineWidth * 2, 0, 7); g.fill(); });
+    const u = unit.value, mp = perPt();
+    if (calibrating()) { info.textContent = calPts.length < 2 ? 'Tap the two ends of a line whose real length you know (' + calPts.length + ' of 2).' : 'Type the real length of that line in ' + u + ', then press “Set the scale”.'; return; }
+    let len = 0; for (let i = 1; i < pts.length; i++) len += dist(pts[i - 1], pts[i]);
+    if (mode.value === 'dist') { info.textContent = pts.length < 2 ? 'Tap two or more points along the line.' : 'Distance: ' + num(len * mp / M_PER[u]) + ' ' + u; return; }
+    if (pts.length < 3) { info.textContent = 'Tap three or more points around the shape.'; return; }
+    let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }
+    info.textContent = 'Area: ' + num(Math.abs(a) / 2 * (mp / M_PER[u]) ** 2) + ' sq ' + u + '  ·  Around: ' + num((len + dist(pts[pts.length - 1], pts[0])) * mp / M_PER[u]) + ' ' + u;
+  };
+  const draw = async () => {
+    const mine = ++turn, n = clamp(Math.floor(+pg.value) || 1, 1, doc.numPages); pg.value = String(n);
+    if (task) task.cancel();
+    const page = await doc.getPage(n), v1 = page.getViewport({ scale: 1 });
+    if (mine !== turn || doc !== S.pdf) return;
+    const vp = page.getViewport({ scale: Math.min(3, 1600 / Math.max(v1.width, v1.height)) });
+    size = { w: v1.width, h: v1.height };
+    base.width = over.width = Math.ceil(vp.width); base.height = over.height = Math.ceil(vp.height);
+    redraw();
+    task = page.render({ canvasContext: base.getContext('2d'), viewport: vp });
+    try { await task.promise; } catch (e) { if (!e || e.name !== 'RenderingCancelledException') console.warn(e); }
+  };
+  over.onclick = e => {
+    const r = over.getBoundingClientRect(), p = [(e.clientX - r.left) / r.width * size.w, (e.clientY - r.top) / r.height * size.h];
+    if (calibrating()) { if (calPts.length >= 2) calPts = []; calPts.push(p); } else pts.push(p);
+    redraw();
+  };
+  setCal.onclick = () => {
+    if (calPts.length < 2 || dist(calPts[0], calPts[1]) < 1) { toast('Tap the two ends of a known line first'); return; }
+    const L = +calLen.value; if (!(L > 0)) { toast('Type the real length of that line'); return; }
+    metresPerPt = L * M_PER[unit.value] / dist(calPts[0], calPts[1]); pts = []; calPts = []; toast('Scale set'); redraw();
+  };
+  const reset = () => { pts = []; calPts = []; metresPerPt = null; };
+  scaleSel.onchange = () => { reset(); calBox.hidden = scaleSel.value !== 'cal'; redraw(); };
+  calBox.hidden = true;
+  pg.onchange = () => { reset(); draw(); };
+  mode.onchange = () => { pts = []; redraw(); };
+  unit.onchange = redraw;
+  const zoomBy = f => { zoom = clamp(zoom * f, 1, 6); stage.style.width = (zoom * 100) + '%'; };
+  const mk = (text, fn) => { const b = h('button', { type: 'button', className: 'btn', textContent: text }); b.onclick = fn; return b; };
+  toolBody.replaceChildren(backBtn(),
+    h('div', { className: 'tool-hint', textContent: '“True paper size” gives the size on the printed sheet. For a map, floor plan or scanned page, set the scale from a line whose real length you know.' }),
+    frow('Page', pg), frow('Mode', mode), frow('Unit', unit), frow('Scale', scaleSel), calBox,
+    h('div', { className: 'chipRow' }, mk('Zoom in', () => zoomBy(1.5)), mk('Zoom out', () => zoomBy(1 / 1.5)), mk('↶ Undo point', () => { (calibrating() ? calPts : pts).pop(); redraw(); }), mk('Clear points', () => { pts = []; calPts = []; redraw(); })),
+    info, wrap);
+  draw();
+}
+
+const batesText = (n, digits, prefix, suffix) => prefix + String(n).padStart(digits, '0') + suffix;
+function toolBates() {
+  if (!pdfNeeded()) return;
+  openTools(); toolTitle.textContent = 'Bates numbering';
+  const prefix = h('input', { type: 'text', maxLength: 30, placeholder: 'e.g. ABC-' });
+  const start = h('input', { type: 'number', value: '1', min: '0', max: '999999999' });
+  const digits = h('input', { type: 'number', value: '6', min: '1', max: '12' });
+  const suffix = h('input', { type: 'text', maxLength: 30, placeholder: 'optional, e.g. -CONF' });
+  const pos = h('select', {}, opt('br', 'Bottom right'), opt('bl', 'Bottom left'), opt('tr', 'Top right'), opt('tl', 'Top left'));
+  const size = h('input', { type: 'number', value: '10', min: '6', max: '30' });
+  const color = h('select', {}, opt('#000000', 'Black'), opt('#6b7280', 'Gray'), opt('#dc2626', 'Red'), opt('#1d4ed8', 'Blue'));
+  const range = h('input', { type: 'text', placeholder: 'All pages, or e.g. 1-3,5' });
+  const sample = h('div', { className: 'tool-hint' });
+  const vals = () => ({ first: clamp(Math.floor(+start.value) || 0, 0, 999999999), pad: clamp(Math.floor(+digits.value) || 6, 1, 12) });
+  const refresh = () => { const v = vals(); sample.textContent = 'First number: ' + batesText(v.first, v.pad, prefix.value, suffix.value); };
+  [prefix, start, digits, suffix].forEach(e => e.addEventListener('input', refresh)); refresh();
+  const res = h('div');
+  const go = h('button', { className: 'btn-primary', textContent: 'Add Bates numbers' });
+  go.onclick = guarded(async () => {
+    res.replaceChildren();
+    const sel = parseRange(range.value, S.numPages); if (!sel || !sel.length) { toast('Invalid page range (document has ' + S.numPages + ' pages)'); return; }
+    const { first, pad } = vals(), before = prefix.value, after = suffix.value;
+    await loadLib('pdflib'); showLoading(true, 'Numbering…');
+    const { doc } = await prepareDoc(), pages = doc.getPages(), { rgb, degrees, StandardFonts } = PDFLib;
+    const font = await doc.embedFont(StandardFonts.Helvetica), hex = color.value, col = rgb(...[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255));
+    const ascii = /^[\x20-\x7E]*$/.test(before + after);                 // other scripts are drawn as a small picture
+    for (let i = 0; i < sel.length; i++) {
+      const page = pages[sel[i] - 1], b = pageBox(page), t = batesText(first + i, pad, before, after);
+      const big = Math.max(1, Math.min(b.Vw, b.Vh) / 595), fs = clamp(+size.value || 10, 6, 30) * big, m = 16 * big;
+      let w, hh, img = null;
+      if (ascii) { w = font.widthOfTextAtSize(t, fs); hh = fs * 0.72; }
+      else { const r = await textPngBytes(t, fs * 3, hex); img = await doc.embedPng(r.bytes); w = r.w / 3; hh = r.h / 3; }
+      const [x, y] = visToPage(b, pos.value[1] === 'l' ? m : b.Vw - m - w, pos.value[0] === 'b' ? m : b.Vh - m - hh);
+      if (img) page.drawImage(img, { x, y, width: w, height: hh, rotate: degrees(b.rot) });
+      else page.drawText(t, { x, y, size: fs, font, color: col, rotate: degrees(b.rot) });
+    }
+    res.append(resultBox(await doc.save(), baseName() + '-bates.pdf', sel.length + ' page(s) numbered: ' + batesText(first, pad, before, after) + ' to ' + batesText(first + sel.length - 1, pad, before, after) + '.'));
+  });
+  toolBody.replaceChildren(backBtn(),
+    h('div', { className: 'tool-hint', textContent: 'Puts a running control number on each page: prefix + number with leading zeros + suffix. Used for legal files and document tracking.' }),
+    frow('Prefix', prefix), frow('Starting number', start), frow('Digits', digits), frow('Suffix', suffix), sample,
+    frow('Position', pos), frow('Size', size), frow('Color', color), frow('Pages', range), go, res);
+}
+
+/* a payment card number carries a check digit (Luhn), which tells it apart from other long numbers */
+function looksLikeCard(s) {
+  const d = [...s.replace(/[০-৯]/g, c => '০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/\D/g, '')].map(Number);
+  if (d.length < 13 || d.length > 19 || d.every(x => x === d[0])) return false;
+  return d.reverse().reduce((sum, x, i) => sum + (i % 2 ? (x * 2 > 9 ? x * 2 - 9 : x * 2) : x), 0) % 10 === 0;
+}
+const CARD_RE = /(?<![\d০-৯])(?:[\d০-৯]{4}([ \-])[\d০-৯]{4}\1[\d০-৯]{4}\1[\d০-৯]{1,4}(?:\1[\d০-৯]{1,3})?|[\d০-৯]{4}[ \-][\d০-৯]{6}[ \-][\d০-৯]{5}|[\d০-৯]{13,19})(?![\d০-৯])/g;
+CARD_RE.valid = looksLikeCard;
+
 /* ---------- Images -> PDF ---------- */
 function toolImg2Pdf(only) {
   const just = only === 'jpg' ? ['JPG → PDF', 'image/jpeg,.jpg,.jpeg'] : only === 'png' ? ['PNG → PDF', 'image/png,.png'] : null;
@@ -4122,6 +4286,21 @@ async function pdfToImages(fmt, dpi, pages, o = {}) {
   if (zip) { showLoading(true, 'Creating ZIP…'); saveBlob(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), base + '-images.zip'); }
 }
 
+/* ---------- Word files must not contain characters that XML forbids, or Word cannot open them ----------
+   Some PDFs (often Bangla ones) give NUL or other control characters as text. */
+async function cleanDocx(blob) {
+  await loadLib('jszip');
+  const zip = await JSZip.loadAsync(await blob.arrayBuffer());
+  let changed = false;
+  for (const name of Object.keys(zip.files)) {
+    if (!/\.(xml|rels)$/.test(name)) continue;
+    const xml = await zip.files[name].async('string'), good = xml.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+    if (good !== xml) { zip.file(name, good); changed = true; }
+  }
+  return changed ? zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: blob.type }) : blob;
+}
+async function packDocx(Packer, doc) { return cleanDocx(await Packer.toBlob(doc)); }
+
 /* ---------- text extraction (shared by PDF -> Text and PDF -> Word) ---------- */
 async function pageParagraphs(page) {
   const tc = await page.getTextContent();
@@ -4215,9 +4394,8 @@ function toolPdf2Word() {
         if (!scanned && layoutSel.value !== 'flow') { rules = await pageRuleLines(n); try { const f = formMarks(its, rules); rules = f.rules; rest = f.items; const g = ruledTables(f.items, rules); gts = g.tables; rest = g.rest; } catch (e) { console.warn('grid', e); gts = []; } }
         blocks = itemsToBlocks(rest, scanned);
         if (gts.length) { rules = rules.filter(r => !gts.some(t => r.x1 >= t.x0 - 2 && r.x0 <= t.x1 + 2 && r.y1 >= t.y0 - 2 && r.y0 <= t.y1 + 2)); blocks = blocks.concat(gts); blocks.sort((a, b) => (a.type === 'gtable' ? a.y0 : (a.y0 != null ? a.y0 : 0)) - (b.type === 'gtable' ? b.y0 : (b.y0 != null ? b.y0 : 0))); }
-      }
+      } else blocks = (await pageParagraphs(await pgOf(n))).flatMap(t => t.split('\n').map(x => ({ type: 'p', text: x, fs: 11 })));
       let pics = []; if (!scanned && layoutSel.value !== 'flow' && mode.value === 'smart') pics = await pageImages(n, vp.width, vp.height);
-      else blocks = (await pageParagraphs(await pgOf(n))).flatMap(t => t.split('\n').map(x => ({ type: 'p', text: x, fs: 11 })));
       if (!blocks.length) { empty++; pages.push({ w: vp.width, h: vp.height, blocks: [] }); continue; }
       const t = blocks.filter(b => b.type === 'table' || b.type === 'gtable').length; tables += t;
       let pw = vp.width, ph = vp.height;
@@ -4240,7 +4418,8 @@ function toolPdf2Word() {
     const sections = pages.map(pgx => {
       const W = Math.round(pgx.w * 20), Hh = Math.round(pgx.h * 20), kids = [];
       const lhOf = b => (b.fs || 11) * (hasBn(b.text || (b.rows ? b.rows.flat().join('') : '')) ? 1.5 : 1.2);
-      if (layoutSel.value !== 'flow' && !pgx.scanned && pgx.blocks.length) {
+      const placed = pgx.blocks.every(b => b.type !== 'p' || b.lines);
+      if (layoutSel.value !== 'flow' && !pgx.scanned && pgx.blocks.length && placed) {
         /* EXACT PAGE: every paragraph is a frame fixed on the page and every table is a floating table fixed on the page,
            so nothing depends on how Word flows the text: the page count and the places stay the same as in the PDF. */
         const FA = D.FrameAnchorType || { PAGE: 'page' }, TA = D.TableAnchorType || { PAGE: 'page' }, OV = D.OverlapType || { OVERLAP: 'overlap' }, HR = D.HeightRule || { EXACT: 'exact' }, TL = D.TableLayoutType || { FIXED: 'fixed' };
@@ -4336,7 +4515,7 @@ function toolPdf2Word() {
         kids.push(spacer());
         pgx.framed = true; return { properties: { page: { size: { width: W, height: Hh }, margin: { top: 200, bottom: 200, left: 200, right: 200 } } }, children: kids };
       }
-      const exact = exactMode && !pgx.scanned && pgx.blocks.length;
+      const exact = exactMode && !pgx.scanned && pgx.blocks.length && placed;
       let ML = Math.min(1134, Math.round(W * 0.08)), MR = ML, MT = ML, MB = ML;
       const LH = b => Math.round((b.fs || 11) * (hasBn(b.text || (b.rows ? b.rows.flat().join('') : '')) ? 1.5 : 1.2) * 20);   // exact line height in twips
       if (exact) {                                    // margins = where the text really starts and ends, so wrapping and page count stay as in the PDF
@@ -4373,11 +4552,11 @@ function toolPdf2Word() {
     const framedN = pages.filter(x => x.framed).length;
     if (framedN) rep.push(framedN + ' page(s) use exact positions (paragraphs and tables are fixed on the page) so the page count stays the same as in the PDF. Lines, boxes and pictures of the PDF are not copied.');
     let blob;
-    try { blob = await Packer.toBlob(new Document({ creator: 'PDF Reader', title: baseName(), styles: { default: { document: { run: { font: 'Arial', size: 22 }, paragraph: { spacing: { line: 240, before: 0, after: 0 } } } } }, sections })); }
+    try { blob = await packDocx(Packer, new Document({ creator: 'PDF Reader', title: baseName(), styles: { default: { document: { run: { font: 'Arial', size: 22 }, paragraph: { spacing: { line: 240, before: 0, after: 0 } } } } }, sections })); }
     catch (e) {                                        // layout could not be built: fall back to plain paragraphs so the person still gets a Word file
       const flat = pages.map(pgx => ({ properties: { page: { size: { width: Math.round(pgx.w * 20), height: Math.round(pgx.h * 20) } } },
         children: pgx.blocks.flatMap(b => b.type === 'p' ? [new Paragraph({ children: [new TextRun(b.text)] })] : b.rows.map(r => new Paragraph({ children: [new TextRun(r.join('    '))] }))).concat([new Paragraph({ children: [] })]) }));
-      blob = await Packer.toBlob(new Document({ creator: 'PDF Reader', title: baseName(), sections: flat })); rep.push('(layout fallback used: ' + String(e && e.message).slice(0, 60) + ')');
+      blob = await packDocx(Packer, new Document({ creator: 'PDF Reader', title: baseName(), sections: flat })); rep.push('(layout fallback used: ' + String(e && e.message).slice(0, 60) + ')');
     }
     if (pages.some(x => x.framed)) {                    // turn the frames into page-fixed text boxes (Word never moves or overlaps those) and draw the PDF's lines
       try {
@@ -6510,7 +6689,9 @@ function loadGsi() {
   });
 }
 /* ---------- line icons (toolbar and tool tiles) ---------- */
-const ICONS = {batch: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9M11 12h6M11 16h6"/>',
+const ICONS = {measure: '<path d="M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>',
+  bates: '<path d="M5 3h14v18H5zM8 17h.01M11 17h5M9 7l-1 6M14 7l-1 6M7 9h9M7 11.5h9"/>',
+  batch: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9M11 12h6M11 16h6"/>',
   autotoc: '<path d="M4 6h3M10 6h10M7 12h3M13 12h7M7 18h3M13 18h7"/>',
   qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M21 21v-3M14 21h3"/>',
   autoscroll: '<path d="M6 4h12M6 8h12M12 11v9M8 16l4 4 4-4"/>',
@@ -6591,7 +6772,7 @@ function icon(name) {
   svg.innerHTML = ICONS[name];
   return svg;
 }
-const TOOL_ICONS = {'Batch processing': 'batch', 'Auto table of contents': 'autotoc', 'QR code': 'qr', 'Auto-scroll': 'autoscroll', 'Text view': 'textview', 'Keyboard shortcuts': 'keys', 'JPG → PDF': 't_image', 'PNG → PDF': 't_image', 'PDF → JPG': 't_image', 'PDF → PNG': 't_image', 'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
+const TOOL_ICONS = {'Measure distance / area': 'measure', 'Bates numbering': 'bates', 'Batch processing': 'batch', 'Auto table of contents': 'autotoc', 'QR code': 'qr', 'Auto-scroll': 'autoscroll', 'Text view': 'textview', 'Keyboard shortcuts': 'keys', 'JPG → PDF': 't_image', 'PNG → PDF': 't_image', 'PDF → JPG': 't_image', 'PDF → PNG': 't_image', 'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
   'Help / manual': 't_help',
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
@@ -7825,6 +8006,17 @@ const REDACT_PRESETS = {
   email: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
   number: /[+]?[\d০-৯](?:[\d০-৯ \-]{5,}[\d০-৯])/g
 };
+/* IP addresses: IPv4, and IPv6 written in full (8 groups) or shortened with :: */
+const IP_RE = /(?<![\w.:])(?:(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?!\.?\d)|[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![\w:]))/g;
+IP_RE.valid = s => {
+  if (!s.includes(':')) return true;
+  const groups = s.split(':'), short = s.split('::').length - 1;
+  return /[0-9A-Fa-f]{2}|\d/.test(s) && (short === 1 ? groups.length <= 8 || (groups.length === 9 && /^::|::$/.test(s)) : short === 0 && groups.length === 8 && groups.every(Boolean));
+};
+function userPattern(line, n) {                          // the person's own regular expression, one per line
+  for (const flags of ['gimu', 'gim']) { try { return new RegExp(line, flags); } catch { /* try the looser form */ } }
+  throw new Error('Line ' + n + ' is not a valid regular expression: ' + line);
+}
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 async function findTextRects(page, regexes) {       // returns PDF-unit rectangles [x1,y1,x2,y2] for every match on the page
   const vp = page.getViewport({ scale: 1 }), tc = await page.getTextContent(), segs = [], mx = h('canvas').getContext('2d'); let text = '';
@@ -7837,6 +8029,7 @@ async function findTextRects(page, regexes) {       // returns PDF-unit rectangl
     const re = new RegExp(re0.source, re0.flags.includes('g') ? re0.flags : re0.flags + 'g'); let m;
     while ((m = re.exec(text)) && out.length < 300) {
       if (!m[0].length) { re.lastIndex++; continue; }
+      if (re0.valid && !re0.valid(m[0])) continue;
       for (const sg of segs) {
         const a = Math.max(m.index, sg.s) - sg.s, b = Math.min(m.index + m[0].length, sg.e) - sg.s; if (b <= a) continue;
         const it = sg.it, len = it.str.length, tx = pdfjsLib.Util.transform(vp.transform, it.transform);
@@ -7858,7 +8051,7 @@ function toolRedact() {
   if (!pdfNeeded()) return;
   toolTitle.textContent = 'Redact (black out)';
   const terms = h('textarea', { rows: 4, placeholder: 'One word or phrase per line, e.g.\nRahim Uddin\n01712345678', maxLength: 4000 });
-  const pe = chk('All e-mail addresses', false), pn = chk('Phone / ID / card numbers (7+ digits)', false);
+  const pe = chk('All e-mail addresses', false), pn = chk('Phone / ID / card numbers (7+ digits)', false), pc = chk('Credit / debit card numbers', false), pip = chk('IP addresses', false), rx = chk('Advanced: each line above is a regular expression', false);
   const range = h('input', { type: 'text', placeholder: 'All pages, or e.g. 1-3,5' });
   const dpiSel = h('select', {}, h('option', { value: '150', textContent: '150 dpi (small file)' }), h('option', { value: '200', textContent: '200 dpi (good)', selected: true }), h('option', { value: '300', textContent: '300 dpi (sharp, bigger file)' }));
   const status = h('div', { className: 'tool-hint' }), res = h('div');
@@ -7866,8 +8059,10 @@ function toolRedact() {
   const find = h('button', { className: 'btn-primary', textContent: '🔎 Find and mark for blackout' });
   find.onclick = guarded(async () => {
     const regs = [];
-    terms.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 50).forEach(t => regs.push(new RegExp(t.split(/\s+/).map(escRe).join('\\s*'), 'gi')));
-    if (pe.input.checked) regs.push(REDACT_PRESETS.email); if (pn.input.checked) regs.push(REDACT_PRESETS.number);
+    const lines = terms.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 50);
+    try { lines.forEach((t, i) => regs.push(rx.input.checked ? userPattern(t, i + 1) : new RegExp(t.split(/\s+/).map(escRe).join('\\s*'), 'gi'))); }
+    catch (e) { toast(e.message); return; }
+    if (pe.input.checked) regs.push(REDACT_PRESETS.email); if (pn.input.checked) regs.push(REDACT_PRESETS.number); if (pc.input.checked) regs.push(CARD_RE); if (pip.input.checked) regs.push(IP_RE);
     if (!regs.length) { toast('Type a word or tick a choice first'); return; }
     const sel = parseRange(range.value, S.numPages); if (!sel || !sel.length) { toast('Invalid page range'); return; }
     let added = 0; const hit = [], snap = JSON.stringify(S.marks);
@@ -7915,7 +8110,7 @@ function toolRedact() {
   status.textContent = cnt() ? cnt() + ' black box(es) are waiting to be applied.' : '';
   toolBody.replaceChildren(backBtn(),
     h('div', { className: 'tool-hint', textContent: 'Step 1: mark what to hide (by search or by drawing). Step 2: check it. Step 3: Apply. Until you press Apply the text is still inside the file, so a plain black box is NOT safe by itself.' }),
-    h('label', { textContent: 'Words to hide' }), terms, pe.row, pn.row, frow('Pages', range), find, manual, status,
+    h('label', { textContent: 'Words to hide' }), terms, rx.row, h('div', { className: 'tool-hint', textContent: 'Example: INV-\\d{4} marks INV-2041. Leave this unticked for ordinary words.' }), pe.row, pn.row, pc.row, pip.row, h('div', { className: 'tool-hint', textContent: 'The card choice marks only numbers that pass the card check digit. Check the pages before you press Apply.' }), frow('Pages', range), find, manual, status,
     h('hr'), frow('Quality of redacted pages', dpiSel), apply, clr, res);
 }
 
@@ -11361,8 +11556,8 @@ const HELP_DOC = [
     bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Batch processing: choose many PDFs, then compress, watermark or lock them all; results come in one ZIP.', 'Auto table of contents finds headings and adds them to Bookmarks; check the list first.', 'QR code: make one (download or put on a page) or read one from a picture or PDF page. Line bar codes are not supported.', 'Auto-scroll: the toolbar button or key A. Space pauses, [ and ] change the speed, Esc stops. A finger on the page holds it still.', 'Text view (key T) shows a page as plain text with large letters, best for screen readers. Press ? to see every keyboard shortcut; F6 jumps between toolbar, sidebar and document; M adds a note.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Batch processing: অনেক PDF একসাথে বেছে Compress, Watermark বা Password দাও; সব ফল একটা ZIP-এ আসবে।', 'Auto table of contents হেডিং খুঁজে Bookmarks-এ যোগ করে; আগে তালিকা দেখে নিও।', 'QR code: বানাও (ডাউনলোড বা পেজে বসাও) অথবা ছবি/PDF পেজ থেকে পড়ো। দাগওয়ালা বারকোড চলে না।', 'অটো-স্ক্রল: টুলবারের বোতাম বা A চাপুন। Space থামায়, [ ও ] গতি কমায়-বাড়ায়, Esc বন্ধ করে। পেজে আঙুল রাখলে থেমে থাকে।', 'Text view (T) পেজকে বড় অক্ষরের সাধারণ লেখা হিসেবে দেখায়, স্ক্রিন রিডারের জন্য সবচেয়ে ভালো। ? চাপলে সব শর্টকাট; F6 টুলবার, সাইডবার আর ডকুমেন্টের মধ্যে যায়; M নোট যোগ করে।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Measure distance / area: tap points on the page; for maps and plans first set the scale from a known length.', 'Bates numbering adds a running control number to every page. Redact can also find card numbers, IP addresses and your own patterns (regular expressions). A digital signature can certify a file.', 'Batch processing: choose many PDFs, then compress, watermark or lock them all; results come in one ZIP.', 'Auto table of contents finds headings and adds them to Bookmarks; check the list first.', 'QR code: make one (download or put on a page) or read one from a picture or PDF page. Line bar codes are not supported.', 'Auto-scroll: the toolbar button or key A. Space pauses, [ and ] change the speed, Esc stops. A finger on the page holds it still.', 'Text view (key T) shows a page as plain text with large letters, best for screen readers. Press ? to see every keyboard shortcut; F6 jumps between toolbar, sidebar and document; M adds a note.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Measure distance / area: পেজে বিন্দুতে চাপ দিয়ে মাপো; ম্যাপ বা নকশায় আগে জানা দৈর্ঘ্য দিয়ে স্কেল ঠিক করো।', 'Bates numbering প্রতিটি পেজে ধারাবাহিক নম্বর বসায়। Redact এখন কার্ড নম্বর, IP address আর নিজের pattern (regular expression) খোঁজে। Digital signature দিয়ে ফাইল certify করা যায়।', 'Batch processing: অনেক PDF একসাথে বেছে Compress, Watermark বা Password দাও; সব ফল একটা ZIP-এ আসবে।', 'Auto table of contents হেডিং খুঁজে Bookmarks-এ যোগ করে; আগে তালিকা দেখে নিও।', 'QR code: বানাও (ডাউনলোড বা পেজে বসাও) অথবা ছবি/PDF পেজ থেকে পড়ো। দাগওয়ালা বারকোড চলে না।', 'অটো-স্ক্রল: টুলবারের বোতাম বা A চাপুন। Space থামায়, [ ও ] গতি কমায়-বাড়ায়, Esc বন্ধ করে। পেজে আঙুল রাখলে থেমে থাকে।', 'Text view (T) পেজকে বড় অক্ষরের সাধারণ লেখা হিসেবে দেখায়, স্ক্রিন রিডারের জন্য সবচেয়ে ভালো। ? চাপলে সব শর্টকাট; F6 টুলবার, সাইডবার আর ডকুমেন্টের মধ্যে যায়; M নোট যোগ করে।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
