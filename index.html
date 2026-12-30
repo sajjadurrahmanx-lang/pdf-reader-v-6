@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-D/oFZFiAkA2yhI3BU0axpBpXvEYgK9qdCv8Nlr4cdxw=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-O/02zoiOWpOwP4uwxxtyL4kMrilX5SepFZ3MkAyhlnY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -165,7 +165,7 @@ body.dark .ann.hl{mix-blend-mode:normal;opacity:.35}
 .frow{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
 .frow label{color:var(--muted);min-width:90px}
 .frow select{max-width:100%;min-width:0;text-overflow:ellipsis}
-.frow select,.frow input[type=text]{height:34px;border:1px solid var(--border);border-radius:8px;
+.frow select,.frow input[type=text],.frow input[type=password]{height:34px;border:1px solid var(--border);border-radius:8px;
   background:var(--bg);padding:0 8px}
 .img-row{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
 .img-row img{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:none}
@@ -1781,7 +1781,7 @@ async function exportWithAnnotations() {
 
 /* ---- privacy: wipe everything this app stored ---- */
 function clearAllData() {
-  if (!confirm('Delete ALL data saved in this browser? This cannot be undone.\n\nIt removes: last page, zoom, bookmarks, highlights, notes, drawings, saved signatures, recent files, saved invoices and delivery challans, customer list, your business details, theme and Google sign-in / client ID.\n\nসেভ করা invoice, challan, customer list আর signature-ও মুছে যাবে। আর ফেরত আনা যাবে না।')) return;
+  if (!confirm('Delete ALL data saved in this browser? This cannot be undone.\n\nIt removes: last page, zoom, bookmarks, highlights, notes, drawings, saved signatures, the saved signing certificate, recent files, saved invoices and delivery challans, customer list, your business details, theme and Google sign-in / client ID.\n\nসেভ করা invoice, challan, customer list আর signature-ও মুছে যাবে। আর ফেরত আনা যাবে না।')) return;
   try { Object.keys(localStorage).filter(k => k.startsWith('pdfr:')).forEach(k => localStorage.removeItem(k)); } catch {}
   S.bookmarks = []; S.annots = []; S.marks = []; MK.undo = []; MK.sel = null; MK.sigs = []; MK.pendingSig = null; S.formVals = {}; refreshForms(); hideMarkPop(); clearRecent();
   renderBookmarks(); renderNotes(); refreshAllPages(); refreshAllMarks(); updateBookmarkUI();
@@ -1856,7 +1856,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v93 · 30 Dec 2026';
+const APP_VERSION = 'v94 · 30 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -3552,6 +3552,57 @@ async function makeSelfSigned(name, org, email, password, years) {
   return fromLatin1(der);
 }
 
+/* ---------- saved signing certificate (v94): the .p12 file stays password-encrypted; with a PIN, the password is kept locked by the PIN ---------- */
+const CERT_KEY = 'signcert', PIN_TRIES = 5, PIN_ROUNDS = 600000;
+const b64of = u8 => btoa(latin1(u8)), u8of = t => fromLatin1(atob(t));
+const savedCert = () => { const c = Store.get(CERT_KEY, null); return c && typeof c.p12 === 'string' ? c : null; };
+async function pinKey(pin, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: PIN_ROUNDS, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function keepCert(p12, password, pin, id) {
+  const rec = { name: id.name, expires: id.expires.getTime(), p12: b64of(p12), lock: null, fails: 0 };
+  if (pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await pinKey(pin, salt), new TextEncoder().encode(password));
+    rec.lock = { salt: b64of(salt), iv: b64of(iv), ct: b64of(new Uint8Array(ct)) };
+  }
+  Store.set(CERT_KEY, rec);
+  if ((savedCert() || {}).p12 !== rec.p12) throw new Error('This browser did not allow saving the certificate');
+}
+async function passwordFromPin(pin) {
+  const c = savedCert(); if (!c || !c.lock) throw new Error('No PIN is set for the saved certificate');
+  let plain;
+  try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8of(c.lock.iv) }, await pinKey(pin, u8of(c.lock.salt)), u8of(c.lock.ct)); }
+  catch {
+    c.fails = (c.fails || 0) + 1;
+    const left = PIN_TRIES - c.fails;
+    if (left <= 0) { c.lock = null; c.fails = 0; }
+    Store.set(CERT_KEY, c);
+    const e = new Error(left > 0 ? 'Wrong PIN. Tries left: ' + left : 'Too many wrong PINs, so the PIN was removed. Use the certificate password.');
+    e.pinGone = left <= 0; throw e;
+  }
+  if (c.fails) { c.fails = 0; Store.set(CERT_KEY, c); }
+  return new TextDecoder().decode(plain);
+}
+/* the "remember it" tick with its optional PIN, used when signing and when making a certificate */
+function keepBlock() {
+  const keep = chk('Remember this certificate on this device', false);
+  const mk = label => { const i = h('input', { type: 'password', autocomplete: 'off', maxLength: 32 }); return { i, row: frow(label, i) }; };
+  const p1 = mk('PIN (optional)'), p2 = mk('PIN again');
+  const note = h('p', { className: 'tool-hint', textContent: 'Without a PIN you type the certificate password each time. With a PIN you type the PIN instead: anyone who knows it can sign as you on this device, and a short PIN can be guessed by someone who copies this browser’s data. Do not use this on a shared device.' });
+  const rows = [p1.row, p2.row, note];
+  const sync = () => rows.forEach(r => { r.hidden = !keep.input.checked; });
+  keep.input.onchange = sync; sync();
+  return {
+    nodes: [keep.row, ...rows],
+    wanted: () => keep.input.checked,
+    problem: () => !keep.input.checked || (!p1.i.value && !p2.i.value) ? '' : p1.i.value.length < 4 ? 'The PIN needs at least 4 characters' : p1.i.value !== p2.i.value ? 'The two PINs are different' : '',
+    pin: () => p1.i.value,
+    clear: () => { p1.i.value = p2.i.value = ''; keep.input.checked = false; sync(); }
+  };
+}
+
 async function toolSignature() {
   toolTitle.textContent = 'Digital signature';
   const pane = h('div');
@@ -3562,6 +3613,11 @@ async function toolSignature() {
   const signPane = () => {
     if (!S.pdf) { pane.append(hint('Open the PDF you want to sign first.')); return; }
     const file = h('input', { type: 'file', accept: '.p12,.pfx,application/x-pkcs12' });
+    const fileRow = frow('Certificate (.p12 / .pfx)', file), keep = keepBlock(), pinIn = field('PIN', 'password', { autocomplete: 'off', maxLength: 32 });
+    const other = chk('Use a different certificate file', false), savedBox = h('div', { className: 'sig-card' }), savedText = h('p', { className: 'tool-hint' });
+    const forget = h('button', { className: 'btn', textContent: '🗑 Remove from this device' });
+    const useSaved = () => !!savedCert() && !other.input.checked;
+    savedBox.append(savedText, forget);
     const pass = field('Certificate password', 'password'), reason = field('Reason (optional)'), place = field('Place (optional)');
     const vis = chk('Show a signature box on the page', true);
     const page = field('Page', 'number', { min: 1, max: S.numPages, value: S.current });
@@ -3573,27 +3629,50 @@ async function toolSignature() {
     certify.disabled = signedAlready;
     const certifyHint = hint(signedAlready ? 'This file is already signed, so it cannot be certified.' : 'Certifying tells PDF readers to warn when a later change is not allowed. It cannot stop someone from editing a copy. After certifying, this app cannot add another signature to the file.');
     vis.input.onchange = () => { page.row.hidden = cornerRow.hidden = !vis.input.checked; };
+    const sync = () => {
+      const c = savedCert(), mine = useSaved();
+      savedBox.hidden = other.row.hidden = !c;
+      if (c) savedText.textContent = '🪪 Saved on this device: ' + c.name + ' (valid until ' + new Date(c.expires).toLocaleDateString() + ')' + (c.lock ? ' · PIN set' : '');
+      fileRow.hidden = mine; pinIn.row.hidden = !(mine && c.lock); pass.row.hidden = mine && !!c.lock;
+      keep.nodes[0].hidden = mine; if (mine) keep.clear();
+    };
+    other.input.onchange = () => { pass.i.value = pinIn.i.value = ''; sync(); };
+    forget.onclick = () => {
+      if (!confirm('Remove the saved certificate from this device? Keep your .p12 file: without it you cannot sign with this identity again.')) return;
+      Store.set(CERT_KEY, null); other.input.checked = false; pass.i.value = pinIn.i.value = ''; sync(); toast('Removed from this device');
+    };
     const go = h('button', { className: 'btn-primary', textContent: '🔏 Sign and save' });
     go.onclick = async () => {
-      const f = file.files[0];
-      if (!f) { toast('Choose your certificate file'); return; }
-      if (f.size > 1024 * 1024) { toast('That certificate file is too large'); return; }
+      const saved = useSaved() ? savedCert() : null, f = file.files[0];
+      if (!saved && !f) { toast('Choose your certificate file'); return; }
+      if (!saved && f.size > 1024 * 1024) { toast('That certificate file is too large'); return; }
+      if (saved && saved.lock && !pinIn.i.value) { toast('Type your PIN'); return; }
+      if (!saved && keep.problem()) { toast(keep.problem()); return; }
       if (S.rawData.byteLength > 30 * 1024 * 1024) { toast('PDF is too large to sign here (max 30 MB)'); return; }
       go.disabled = true; showLoading(true, 'Signing…');
       try {
         await loadLib('pdflib'); await loadLib('forge');
-        const id = readP12(new Uint8Array(await f.arrayBuffer()), pass.i.value), now = new Date();
+        const p12 = saved ? u8of(saved.p12) : new Uint8Array(await f.arrayBuffer());
+        const password = saved && saved.lock ? await passwordFromPin(pinIn.i.value) : pass.i.value;
+        const id = readP12(p12, password), now = new Date();
         if ((now > id.expires || now < id.starts) && !confirm('This certificate is not valid today (' + id.expires.toLocaleDateString() + '). Sign anyway?')) return;
         const out = await signPdfBytes(new Uint8Array(S.rawData.slice(0)), id.key, id.certs, { page: clamp(Math.round(+page.i.value) || 1, 1, S.numPages), corner: corner.value, visible: vis.input.checked, certify: +certify.value, name: id.name, reason: reason.i.value.trim().slice(0, 80), location: place.i.value.trim().slice(0, 80), date: now });
         const check = await checkOne(out, findSignatures(out).pop());
         if (check.state !== 'intact') throw new Error('The new signature did not pass its own check, so nothing was saved');
-        pass.i.value = '';
+        let note = '';
+        if (!saved && keep.wanted()) {
+          try { await keepCert(p12, password, keep.pin(), id); other.input.checked = false; keep.clear(); }
+          catch (e) { console.warn(e); note = e.message; }
+        }
+        pass.i.value = pinIn.i.value = ''; sync();
         saveBytes(out, baseName() + '-signed.pdf');
-      } catch (e) { console.error(e); toast(e.message || 'Could not sign this PDF'); }
+        if (note) toast(note);
+      } catch (e) { console.error(e); pinIn.i.value = ''; if (e.pinGone) sync(); toast(e.message || 'Could not sign this PDF'); }
       finally { go.disabled = false; showLoading(false); }
     };
     pane.append(hint('Signs the open PDF file as it was opened. Highlights, drawings and form entries you have not saved into the file are not included: save them first, open that copy, then sign.'),
-      frow('Certificate (.p12 / .pfx)', file), pass.row, reason.row, place.row, vis.row, page.row, cornerRow, certifyRow, certifyHint, go);
+      savedBox, other.row, fileRow, pinIn.row, pass.row, ...keep.nodes, reason.row, place.row, vis.row, page.row, cornerRow, certifyRow, certifyHint, go);
+    sync();
   };
 
   const checkPane = () => {
@@ -3626,6 +3705,7 @@ async function toolSignature() {
 
   const makePane = () => {
     const name = field('Your full name'), org = field('Organization (optional)'), mail = field('Email (optional)', 'email'), p1 = field('New password (8+ characters)', 'password'), p2 = field('Password again', 'password');
+    const keep = keepBlock();
     const go = h('button', { className: 'btn-primary', textContent: '🪪 Make my certificate' });
     go.onclick = async () => {
       const n = name.i.value.trim().slice(0, 64), m = mail.i.value.trim();
@@ -3633,17 +3713,24 @@ async function toolSignature() {
       if (m && !/^[\x21-\x7e]+@[\x21-\x7e]+$/.test(m)) { toast('Check the email address'); return; }
       if (p1.i.value.length < 8) { toast('Password needs at least 8 characters'); return; }
       if (p1.i.value !== p2.i.value) { toast('The two passwords are different'); return; }
+      if (keep.problem()) { toast(keep.problem()); return; }
       go.disabled = true; showLoading(true, 'Making your key…');
       try {
         await loadLib('forge');
         const bytes = await makeSelfSigned(n, org.i.value.trim().slice(0, 64), m.slice(0, 120), p1.i.value, 3);
+        let note = '';
+        if (keep.wanted()) {
+          try { await keepCert(bytes, p1.i.value, keep.pin(), readP12(bytes, p1.i.value)); keep.clear(); }
+          catch (e) { console.warn(e); note = e.message; }
+        }
         p1.i.value = p2.i.value = '';
         saveBlob(new Blob([bytes], { type: 'application/x-pkcs12' }), safeFileName(n.replace(/\s+/g, '-') + '-signature.p12'));
+        if (note) toast(note);
       } catch (e) { console.error(e); toast(e.message || 'Could not make the certificate'); }
       finally { go.disabled = false; showLoading(false); }
     };
     pane.append(hint('Makes a self-signed certificate on this device, valid 3 years. It shows that a file was not changed, but others cannot confirm who you are. For official or legal signing, get a certificate from a licensed certifying authority and use that file instead. Keep the file and its password private: nobody can recover the password.'),
-      name.row, org.row, mail.row, p1.row, p2.row, go);
+      name.row, org.row, mail.row, p1.row, p2.row, ...keep.nodes, go);
   };
 
   const tabsRow = h('div', { className: 'chipRow' }, tab('🔏 Sign', signPane), tab('🔍 Check', checkPane), tab('🪪 Make certificate', makePane));
@@ -11556,8 +11643,8 @@ const HELP_DOC = [
     bn: ['পেজ: জোড়া, সাজানো, ভাগ, ছাঁটা', ['Combine files: ফাইল যোগ করো, ক্রম ঠিক করো, জোড়া লাগাও।', 'Organize pages: পেজ সাজানো, ঘোরানো, মোছা বা কপি করা। পেজ-তালিকা থেকে একটা পেজ অন্য জায়গায়ও সরানো যায়।', 'Extract / split: বাছাই করা পেজ নতুন PDF হিসেবে রাখো, বা ভাগ করে ZIP নাও।', 'Crop pages: সাদা কিনারা নিজে নিজে, মার্জিন দিয়ে বা বক্স টেনে কাটো।', 'Page numbers: 1 2 3, a b c, I II III বা ১ ২ ৩। জায়গা বেছে “Preview and adjust” চাপলে আসল পেজে নম্বর দেখা যায়; টেনে (বা তীর বোতামে) সরিয়ে তারপর সেভ করো।', 'Watermark ও Stamps: পেজের উপর লেখা বসাও।']] },
   { ic: '✏️', en: ['Edit PDF and Create PDF', ['Edit PDF: change existing text, add text or pictures. Edited pages become pictures, so old words cannot be found or copied.', 'Create PDF: a blank, lined or grid page, or type your own text (Bengali works).', 'Redact: black out names or numbers for good. Redacted pages become pictures and the hidden text is really gone.']],
     bn: ['PDF সম্পাদনা ও নতুন PDF', ['Edit PDF: আগের লেখা বদলাও, লেখা বা ছবি বসাও। বদলানো পেজ ছবি হয়ে যায়, তাই পুরোনো শব্দ আর খুঁজে বা কপি করা যায় না।', 'Create PDF: সাদা, লাইনটানা বা গ্রিদের পেজ, অথবা নিজের লেখা (বাংলা চলে)।', 'Redact: নাম বা নম্বর চিরতরে কালো করে দাও। এই পেজ ছবি হয়ে যায়, ঢাকা লেখা সত্যিই থাকে না।']] },
-  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Measure distance / area: tap points on the page; for maps and plans first set the scale from a known length.', 'Bates numbering adds a running control number to every page. Redact can also find card numbers, IP addresses and your own patterns (regular expressions). A digital signature can certify a file.', 'Batch processing: choose many PDFs, then compress, watermark or lock them all; results come in one ZIP.', 'Auto table of contents finds headings and adds them to Bookmarks; check the list first.', 'QR code: make one (download or put on a page) or read one from a picture or PDF page. Line bar codes are not supported.', 'Auto-scroll: the toolbar button or key A. Space pauses, [ and ] change the speed, Esc stops. A finger on the page holds it still.', 'Text view (key T) shows a page as plain text with large letters, best for screen readers. Press ? to see every keyboard shortcut; F6 jumps between toolbar, sidebar and document; M adds a note.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
-    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Measure distance / area: পেজে বিন্দুতে চাপ দিয়ে মাপো; ম্যাপ বা নকশায় আগে জানা দৈর্ঘ্য দিয়ে স্কেল ঠিক করো।', 'Bates numbering প্রতিটি পেজে ধারাবাহিক নম্বর বসায়। Redact এখন কার্ড নম্বর, IP address আর নিজের pattern (regular expression) খোঁজে। Digital signature দিয়ে ফাইল certify করা যায়।', 'Batch processing: অনেক PDF একসাথে বেছে Compress, Watermark বা Password দাও; সব ফল একটা ZIP-এ আসবে।', 'Auto table of contents হেডিং খুঁজে Bookmarks-এ যোগ করে; আগে তালিকা দেখে নিও।', 'QR code: বানাও (ডাউনলোড বা পেজে বসাও) অথবা ছবি/PDF পেজ থেকে পড়ো। দাগওয়ালা বারকোড চলে না।', 'অটো-স্ক্রল: টুলবারের বোতাম বা A চাপুন। Space থামায়, [ ও ] গতি কমায়-বাড়ায়, Esc বন্ধ করে। পেজে আঙুল রাখলে থেমে থাকে।', 'Text view (T) পেজকে বড় অক্ষরের সাধারণ লেখা হিসেবে দেখায়, স্ক্রিন রিডারের জন্য সবচেয়ে ভালো। ? চাপলে সব শর্টকাট; F6 টুলবার, সাইডবার আর ডকুমেন্টের মধ্যে যায়; M নোট যোগ করে।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
+  { ic: '🔄', en: ['Converting files', ['PDF → Word: keeps the fonts (Times, Arial, Calibri, bold, italic…), tables as real Word tables, and one Word page for each PDF page. Pages that are only pictures (scans, photos, a PDF made from an image) are read automatically with OCR. Check the words in Word afterwards.', 'Images → PDF: add pictures from your files (no camera is used). “Create PDF and convert to Word” goes straight to the Word step.', 'Measure distance / area: tap points on the page; for maps and plans first set the scale from a known length.', 'Bates numbering adds a running control number to every page. Redact can also find card numbers, IP addresses and your own patterns (regular expressions). A digital signature can certify a file. Your signing certificate can be remembered on this device, with an optional PIN.', 'Batch processing: choose many PDFs, then compress, watermark or lock them all; results come in one ZIP.', 'Auto table of contents finds headings and adds them to Bookmarks; check the list first.', 'QR code: make one (download or put on a page) or read one from a picture or PDF page. Line bar codes are not supported.', 'Auto-scroll: the toolbar button or key A. Space pauses, [ and ] change the speed, Esc stops. A finger on the page holds it still.', 'Text view (key T) shows a page as plain text with large letters, best for screen readers. Press ? to see every keyboard shortcut; F6 jumps between toolbar, sidebar and document; M adds a note.', 'Tools → Digital signature: Sign the open PDF with your .p12 / .pfx certificate, Check whether a signed PDF was changed, or make a self-signed certificate. Editing a signed PDF with other tools breaks its signature.', 'Tools → Compare PDF: choose an old and a new PDF to see removed and added words and the spots that look different (in pink).', 'Keyboard and screen readers: Tab moves between controls, Enter or Space presses them, Esc closes a window. Keys: arrows turn pages, S sidebar, B bookmark, D dark mode, Ctrl+F search.', 'Links inside a PDF page can be tapped: web, e-mail, phone, and jumps to another page. Web links ask before opening.', 'Tools → Document properties shows title, author, dates, page size and permissions. Tools → Attachments lists files carried inside the PDF to save or open.', 'Smart Organize: reads a PDF, Excel or Word file and lays it out as a neat table with the columns it finds (serial no., date, name, phone, email, amount, or the columns of an existing table). Add or remove rows and columns, then save as PDF, Excel, Word or CSV.', 'Combine files: add PDFs, pictures and .txt files, arrange them (drag, ▲ ▼, turn, page ranges), then combine into one PDF. “Combine, then arrange single pages” lets you move or delete single pages. Make Word / Excel files into PDF first.', 'PDF/A, PDF/X, PDF/E: makes an ISO standard copy of the open PDF or a chosen file (PDF/A-2b for archives, PDF/X-1a for a printing press, PDF/E-1 for engineering). Pages are stored as pictures with searchable text; links, form fields and signatures are not kept.', 'Spelling check: type or paste Bangla / English text (or choose a .txt / Word file, or the open PDF) and press Check spelling. Tap a suggestion to correct a word; “+ My dictionary” stops a right word (a name, a medical term) from being marked. Then copy or save the text. The PDF itself is not changed.', 'Resize image: choose pictures, pick a ready size (job application photo and signature, passport, WhatsApp) or type width, height, percent or a KB limit, then press Resize and Download. Check the size your application form asks for.', 'PDF → Excel, PDF → Text, PDF → Images, Extract images.', 'Word → PDF, Excel / CSV → PDF, Text → PDF: the file is converted, then press the print button and choose “Save as PDF”. Turn OFF “Headers and footers”. Word tables, borders, colours and pictures are kept.', 'OCR: reads text from scanned pages in Bengali, English and many other languages (choose up to three) so you can search and copy. The first time it needs internet for the free language data.', 'Scan clean-up & straighten: turns a photo of a receipt or page into a flat, cropped, white page with clear text (like a scanner app), or just fixes tilt and wavy lines.']],
+    bn: ['ফাইল রূপান্তর', ['PDF → Word: ফন্ট (Times, Arial, Calibri, বোল্ড, ইটালিক…) থাকে, টেবিল আসল Word-টেবিল হয়, আর প্রতি PDF পেজ = এক Word পেজ। যে পেজ শুধু ছবি (স্ক্যান, ফোনের ছবি, ছবি থেকে বানানো PDF) সেটার লেখা নিজে নিজে OCR দিয়ে পড়া হয়। পরে Word-এ শব্দগুলো মিলিয়ে নিও।', 'Images → PDF: নিজের ফাইল থেকে ছবি যোগ করো (ক্যামেরা ব্যবহার হয় না)। “Create PDF and convert to Word” সরাসরি Word ধাপে নিয়ে যায়।', 'Measure distance / area: পেজে বিন্দুতে চাপ দিয়ে মাপো; ম্যাপ বা নকশায় আগে জানা দৈর্ঘ্য দিয়ে স্কেল ঠিক করো।', 'Bates numbering প্রতিটি পেজে ধারাবাহিক নম্বর বসায়। Redact এখন কার্ড নম্বর, IP address আর নিজের pattern (regular expression) খোঁজে। Digital signature দিয়ে ফাইল certify করা যায়। সই করার certificate এই ডিভাইসে রাখা যায়, চাইলে PIN সহ।', 'Batch processing: অনেক PDF একসাথে বেছে Compress, Watermark বা Password দাও; সব ফল একটা ZIP-এ আসবে।', 'Auto table of contents হেডিং খুঁজে Bookmarks-এ যোগ করে; আগে তালিকা দেখে নিও।', 'QR code: বানাও (ডাউনলোড বা পেজে বসাও) অথবা ছবি/PDF পেজ থেকে পড়ো। দাগওয়ালা বারকোড চলে না।', 'অটো-স্ক্রল: টুলবারের বোতাম বা A চাপুন। Space থামায়, [ ও ] গতি কমায়-বাড়ায়, Esc বন্ধ করে। পেজে আঙুল রাখলে থেমে থাকে।', 'Text view (T) পেজকে বড় অক্ষরের সাধারণ লেখা হিসেবে দেখায়, স্ক্রিন রিডারের জন্য সবচেয়ে ভালো। ? চাপলে সব শর্টকাট; F6 টুলবার, সাইডবার আর ডকুমেন্টের মধ্যে যায়; M নোট যোগ করে।', 'Tools → Digital signature: নিজের .p12 / .pfx সার্টিফিকেট দিয়ে খোলা PDF-এ সই, সই করা PDF বদলেছে কিনা যাচাই, বা নিজের সার্টিফিকেট তৈরি। সই করার পর অন্য টুল দিয়ে এডিট করলে সই ভেঙে যায়।', 'Tools → Compare PDF: পুরনো আর নতুন PDF দিলে কোন শব্দ বাদ গেছে, কোনটা যোগ হয়েছে আর পেজের কোথায় দেখতে আলাদা (গোলাপি রঙে) দেখায়।', 'কিবোর্ড ও স্ক্রিন রিডার: Tab দিয়ে এক বোতাম থেকে আরেকটায়, Enter বা Space দিয়ে চাপা, Esc দিয়ে জানালা বন্ধ। তীর চিহ্নে পেজ উল্টানো, S সাইডবার, B বুকমার্ক, D ডার্ক মোড, Ctrl+F খোঁজা।', 'PDF পেজের ভেতরের লিংকে ট্যাপ করা যায়: ওয়েব, ইমেইল, ফোন, আর অন্য পেজে যাওয়া। ওয়েব লিংক খোলার আগে জিজ্ঞেস করে।', 'Tools → Document properties-এ শিরোনাম, লেখক, তারিখ, পেজ সাইজ ও অনুমতি দেখা যায়। Tools → Attachments-এ PDF-এর ভেতরের ফাইল সেভ বা খোলা যায়।', 'Smart Organize: PDF, Excel বা Word ফাইল পড়ে যা আছে (ক্রমিক, তারিখ, নাম, ফোন, ইমেইল, টাকা, বা আগের টেবিলের কলাম) সেই অনুযায়ী টেবিল বানায়। সারি-কলাম যোগ-বাদ দিয়ে মিলিয়ে PDF, Excel, Word বা CSV হিসেবে সেভ করো।', 'Combine files: PDF, ছবি ও .txt ফাইল যোগ করে ইচ্ছামতো সাজাও (টেনে, ▲ ▼, ঘোরানো, পেজ নম্বর), তারপর এক PDF বানাও। “Combine, then arrange single pages” দিয়ে আলাদা আলাদা পেজ সরানো বা মোছা যায়। Word / Excel আগে PDF করে নিও।', 'PDF/A, PDF/X, PDF/E: খোলা PDF বা বেছে নেওয়া ফাইলের ISO standard কপি বানায় (আর্কাইভের জন্য PDF/A-2b, প্রেসে ছাপার জন্য PDF/X-1a, ইঞ্জিনিয়ারিং-এর জন্য PDF/E-1)। পেজ ছবি হিসেবে থাকে, তার ওপর খোঁজার মতো লেখা থাকে; link, form field ও signature থাকে না।', 'Spelling check (বানান যাচাই): বাংলা বা ইংরেজি লেখা টাইপ/পেস্ট করো (অথবা .txt / Word ফাইল, কিংবা খোলা PDF বেছে নাও), তারপর Check spelling চাপো। সঠিক বানানে ট্যাপ করলে শব্দটা ঠিক হয়ে যায়; নাম বা মেডিকেল শব্দ ঠিক থাকলে “+ My dictionary” চাপো। শেষে লেখা কপি বা সেভ করো। PDF ফাইল নিজে বদলায় না।', 'Resize image: ছবি বেছে নাও, তৈরি সাইজ (চাকরির আবেদনের ছবি ও স্বাক্ষর, পাসপোর্ট, WhatsApp) নাও অথবা width, height, percent বা KB সীমা লেখো, তারপর Resize ও Download চাপো। আবেদন ফর্মে কোন সাইজ চেয়েছে মিলিয়ে নিও।', 'PDF → Excel, PDF → Text, PDF → Images, Extract images।', 'Word → PDF, Excel / CSV → PDF, Text → PDF: ফাইল রূপান্তরের পর print বোতাম চেপে “Save as PDF” বেছে নাও। “Headers and footers” বন্ধ রাখো। Word-এর টেবিল, border, রং ও ছবি থাকে।', 'OCR: স্ক্যান পেজ থেকে বাংলা, ইংরেজি ও আরও অনেক ভাষার (একসাথে তিনটি পর্যন্ত) লেখা পড়ে, যাতে খোঁজা ও কপি করা যায়। প্রথমবার ফ্রি ভাষা-ডেটার জন্য ইন্টারনেট লাগে।', 'Scan clean-up & straighten: রসিদ বা পাতার ছবি থেকে কাগজ কেটে সোজা, সাদা ও পরিষ্কার পেজ বানায় (স্ক্যানার অ্যাপের মতো); অথবা শুধু বাঁকা লাইন সোজা করে।']] },
   { ic: '🧾', en: ['Invoice maker', ['Three ways to fill it: 🪜 Step by step (simple questions), 🖼 Visual (type on the invoice itself) and 📋 Form (all fields). Open them from the Tools tiles or switch with the tabs.', 'Buttons: Load, Save (in this browser or as a file), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (paper, margins, language, currency, colours).', 'Your own details, logo and the customers you used are remembered. Invoice numbers go up by themselves.']],
     bn: ['Invoice maker', ['তিনভাবে ভরা যায়: 🪜 Step by step (সহজ প্রশ্ন), 🖼 Visual (ইনভয়েসের উপরেই লেখা), 📋 Form (সব ঘর)। Tools-এর আলাদা টাইল থেকে বা ট্যাব দিয়ে বদলানো যায়।', 'বোতাম: Load, Save (এই ব্রাউজারে বা ফাইল হিসেবে), 🖍 Highlight, 🖨 Print, 📄 Create PDF, ⚙ Settings (কাগজ, margin, ভাষা, মুদ্রা, রং)।', 'তোমার নিজের তথ্য, লোগো আর আগের গ্রাহকদের নাম মনে থাকে। ইনভয়েস নম্বর নিজে নিজে বাড়ে।']] },
   { ic: '🚚', en: ['Delivery Challan', ['Choose Format 1 (goods list: Sl. No., Description, QTY), Format 2 (packing list: Marks, Kinds, Description, Weight, with an automatic total) or Format 3 (standard grid).', 'Fill the customer, ref. no., date, reference lines (add rows with ＋), items (empty rows are not printed) and the signer.', '⚙ Settings: paper, margins (top space is 1.7 inch for a printed letterhead), font, text size, heading size, bold, row spacing. “Heading style” changes the box at the top right.', 'Save keeps it in this browser or as a file. Create PDF can be opened in the reader to check, sign or share.']],
