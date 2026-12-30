@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-k6Yl0WoxC+xU4+7tWxg5GiiMLVg0B3iiCSIKG5sv3wI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-SaNargIR/GqwzyBuuIDKwITonjOed8wD3MeevLEFkiY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1856,7 +1856,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v95 · 30 Dec 2026';
+const APP_VERSION = 'v96 · 30 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -2103,7 +2103,7 @@ function toolResize() {
         const r = done[0], u = URL.createObjectURL(r.blob), pv = h('img', { src: u, alt: 'Resized picture' });
         pv.style.cssText = 'display:block;max-width:100%;max-height:320px;margin:10px auto;border:1px solid var(--border)';
         pv.onload = () => URL.revokeObjectURL(u);
-        out.append(h('div', { className: 'tool-hint', textContent: 'Result: ' + info(r) }), pv, saveRow(r.blob, r.name));
+        out.append(h('div', { className: 'tool-hint', textContent: 'Result: ' + info(r) }), pv, saveRow(r.blob, r.name), openPicturesBtn([r.blob], r.name.replace(/\.\w+$/, '') + '.pdf'));
       } else {
         const used = new Set(), packed = [];
         done.forEach(r => {
@@ -2113,7 +2113,7 @@ function toolResize() {
         });
         await loadLib('jszip');              // the single downloads above work even if the ZIP library cannot load
         const zip = new JSZip(); packed.forEach(([n, b]) => zip.file(n, b));
-        out.append(saveRow(await zip.generateAsync({ type: 'blob' }), 'resized-images.zip', 'application/zip'));
+        out.append(saveRow(await zip.generateAsync({ type: 'blob' }), 'resized-images.zip', 'application/zip'), openPicturesBtn(packed.map(x => x[1]), 'resized-images.pdf'));
       }
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (e) { toast(e.message || 'Could not resize'); out.append(h('div', { className: 'tool-hint', textContent: '⚠ ' + (e.message || 'Could not resize') })); }
@@ -2555,7 +2555,7 @@ function toolStandard() {
       const r = await stdBuild(own ? S.pdf : other, type.value, +dpi.value, name, own);
       if (!out.isConnected) return;
       out.append(h('p', { className: 'tool-hint', textContent: '✅ ' + T.name + ' (' + T.iso + ') copy is ready: ' + r.pages + ' page' + (r.pages === 1 ? '' : 's') + '. ' + (r.textPages ? 'Text can be searched and copied on ' + r.textPages + ' of them.' : 'No text was found, so the pages are pictures only.') }),
-        saveRow(r.bytes, name + '-' + T.suffix + '.pdf'));
+        resultBox(r.bytes, name + '-' + T.suffix + '.pdf'));
     } catch (e) { console.error(e); toast(isEncryptedError(e) || e.name === 'PasswordException' ? 'This PDF is password-protected. Unlock it first.' : e.message || 'Could not create the file'); }
     finally { closePj(other); showLoading(false); go.disabled = false; }
   };
@@ -4888,6 +4888,30 @@ async function wdTidyPages(area) {
     if (old == null) area.removeAttribute('style'); else area.setAttribute('style', old);
   }
 }
+async function picturesToPdf(blobs) {                     // resized pictures as PDF pages, for "open in the reader"
+  await loadLib('pdflib');
+  const doc = await PDFLib.PDFDocument.create();
+  for (const blob of blobs) {
+    let data = new Uint8Array(await blob.arrayBuffer()), im;
+    if (blob.type === 'image/jpeg') im = await doc.embedJpg(data);
+    else {
+      if (blob.type !== 'image/png') {
+        const bmp = await createImageBitmap(blob), c = h('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); if (bmp.close) bmp.close();
+        data = new Uint8Array(await (await new Promise(ok => c.toBlob(ok, 'image/png'))).arrayBuffer());
+      }
+      im = await doc.embedPng(data);
+    }
+    const k = Math.min(0.75, 14000 / Math.max(im.width, im.height)), pg = doc.addPage([im.width * k, im.height * k]);
+    pg.drawImage(im, { x: 0, y: 0, width: pg.getWidth(), height: pg.getHeight() });
+  }
+  return doc.save();
+}
+function openPicturesBtn(blobs, name) {
+  const b = h('button', { className: 'btn-block', type: 'button', textContent: '📖 Open it in the reader (as PDF)' });
+  b.onclick = guarded(async () => { showLoading(true, 'Making PDF…'); const bytes = await picturesToPdf(blobs); closeTools(); await openData(bytes, name); });
+  return b;
+}
+
 function toolWord2Pdf() {
   toolTitle.textContent = 'Word (.docx) → PDF';
   const input = h('input', { type: 'file', accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
@@ -4897,13 +4921,14 @@ function toolWord2Pdf() {
   const status = h('div', { className: 'tool-hint' });
   const printBtn = h('button', { className: 'btn-primary', textContent: '🖨 Open print window, then choose "Save as PDF"' });
   printBtn.hidden = true;
+  const here = h('div', {});
   let pdfName = 'document';
   input.onchange = async () => {
     const f = input.files[0]; input.value = '';
     if (!f) return;
     if (!/\.docx$/i.test(f.name)) { toast('Only .docx files are supported (not the old .doc)'); return; }
     if (f.size > MAX_DOCX_BYTES) { toast('File is too large (max 50 MB)'); return; }
-    showLoading(true, 'Converting…');
+    showLoading(true, 'Converting…'); printBtn.hidden = true; here.replaceChildren();
     try {
       const buf = await f.arrayBuffer(), area = $('docPrint'); area.replaceChildren(); setDocPageRules([]);
       const notes = new Set(); let own = false;
@@ -4922,7 +4947,7 @@ function toolWord2Pdf() {
       pdfName = safeFileName(f.name.replace(/\.docx$/i, ''));
       status.style.whiteSpace = 'pre-wrap';
       status.textContent = '✅ "' + f.name + '" is ready' + (own ? ' (tables, borders, colours, pictures and page size are kept)' : '') + '. Press the button, then choose "Save as PDF" as the destination in the print window. Turn OFF "Headers and footers" in the print window.' + (notes.size ? '\n\nNote:\n• ' + [...notes].join('\n• ') : '');
-      printBtn.hidden = false;
+      printBtn.hidden = false; here.replaceChildren(makeHereBox(pdfName));
     } catch (e) { console.error(e); toast(e.message || 'Could not read this Word file'); }
     finally { showLoading(false); }
   };
@@ -4932,7 +4957,7 @@ function toolWord2Pdf() {
     addEventListener('afterprint', done);
     window.print();
   };
-  toolBody.replaceChildren(backBtn(), pick, input, status, printBtn,
+  toolBody.replaceChildren(backBtn(), pick, input, status, printBtn, here,
     h('div', { className: 'tool-hint', textContent: 'Text, headings, lists, tables and embedded images are kept. Complex layouts (text boxes, columns, exact fonts) may look different. The PDF is created by your browser, so Bengali and other Unicode text prints correctly.' }));
 }
 
@@ -6115,7 +6140,7 @@ function toolOcr() {
     const txt = h('button', { className: 'btn-block', textContent: '📝 Save text (.txt)' }); txt.onclick = saveOcrText;
     const pdf = h('button', { className: 'btn-block', textContent: '🔎 Prepare searchable PDF' });
     pdf.onclick = async () => {
-      try { await prepareSearchableDoc(t => showLoading(true, t)); printBox.replaceChildren(printBtn()); }
+      try { await prepareSearchableDoc(t => showLoading(true, t)); printBox.replaceChildren(printBtn(), makeHereBox(() => baseName() + '-searchable')); }
       catch (e) { console.error(e); toast(e.message || 'Could not prepare the PDF'); }
       finally { showLoading(false); }
     };
@@ -6478,6 +6503,191 @@ function setDocPageRules(rules) {
   if (!st) { st = h('style', { id: 'docPageStyle' }); document.head.append(st); }
   st.textContent = rules.join('\n');
 }
+/* ---------- v96: make the PDF of a prepared print page inside the app, so it can be downloaded, saved or opened in the reader ----------
+   The browser itself draws each page (SVG foreignObject), the page becomes a picture, and invisible searchable words go over it. */
+const PDF_PAPER = { a4: [595.28, 841.89], a5: [419.53, 595.28], letter: [612, 792], legal: [612, 1008] };
+function pdfPageRules() {
+  const out = new Map(), len = v => parseFloat(v) * (/mm$/.test(v) ? 72 / 25.4 : /px$/.test(v) ? 0.75 : 1);
+  ['docPageStyle', 'ocrPageStyle'].forEach(id => {
+    const text = (document.getElementById(id) || {}).textContent || '';
+    for (const m of text.matchAll(/@page\s*([\w-]*)\s*\{([^}]*)\}/g)) {
+      const size = (/size\s*:\s*([^;]+)/.exec(m[2]) || [])[1] || 'A4', margin = ((/margin\s*:\s*([^;]+)/.exec(m[2]) || [])[1] || '12mm').trim().split(/\s+/).map(len);
+      const words = size.trim().toLowerCase().split(/\s+/), named = words.find(x => PDF_PAPER[x]);
+      let [w, hh] = named ? PDF_PAPER[named] : [len(words[0]), len(words[1] || words[0])];
+      if (words.includes('landscape')) [w, hh] = [Math.max(w, hh), Math.min(w, hh)];
+      const [t, r = t, b = t, l = r] = margin;
+      out.set(m[1] || '', { w, h: hh, t, r, b, l });
+    }
+  });
+  return out;
+}
+function pdfHostCss() {                                   // the print window's rules, for .pdfhost instead of #docPrint
+  const out = [], take = r => { if (r.selectorText && r.selectorText.includes('#docPrint') && !r.selectorText.startsWith('body')) out.push(r.cssText.replace(/#docPrint/g, '.pdfhost')); };
+  Array.from(document.styleSheets).forEach(sh => Array.from(sh.cssRules).forEach(r => {
+    if (!r.media) take(r); else if (/print/.test(r.media.mediaText)) Array.from(r.cssRules).forEach(take);
+  }));
+  return 'html,body{margin:0;padding:0}*{box-sizing:content-box}.pdfhost .wpage,.pdfhost .wabs,.pdfhost .pbox{box-sizing:border-box}' + out.join('\n') + '.pdfhost{display:block!important;margin:0;padding:0;background:#fff}';
+}
+function pdfWords(root) {                                  // every word of the laid-out page with its place
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), out = [], range = document.createRange(), re = /\S+/g;
+  while (walk.nextNode()) {
+    const node = walk.currentNode; let m; re.lastIndex = 0;
+    while ((m = re.exec(node.textContent))) {
+      range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+      const q = range.getClientRects()[0];
+      if (q && q.width > 0 && q.height > 0) out.push({ s: m[0], x: q.left, y: q.top, w: q.width, h: q.height });
+    }
+  }
+  return out;
+}
+function pdfBreaks(host, pageH) {                          // where a long flowing page can be cut without cutting a line, row or picture
+  const top = host.getBoundingClientRect().top, total = Math.ceil(host.scrollHeight);
+  const atoms = pdfWords(host).map(w => [w.y - top, w.y + w.h - top]);
+  host.querySelectorAll('img,tr,hr').forEach(e => { const q = e.getBoundingClientRect(); if (q.height < pageH * 0.9) atoms.push([q.top - top, q.bottom - top]); });
+  const forced = [];
+  host.querySelectorAll('*').forEach(e => {
+    const q = e.getBoundingClientRect();
+    if (e.style.breakAfter === 'page') forced.push(q.bottom - top);
+    if (e.style.breakBefore === 'page') forced.push(q.top - top);
+  });
+  const pages = []; let y = 0;
+  while (y < total - 1 && pages.length <= 400) {
+    let head = null;                                       // a table heading that repeats on the next page
+    for (const t of host.querySelectorAll('table')) {
+      const th = t.tHead; if (!th) continue;
+      const q = t.getBoundingClientRect(), k = th.getBoundingClientRect();
+      if (q.top - top < y - 1 && q.bottom - top > y + 1 && k.bottom - top <= y + 1 && k.height < pageH * 0.3) head = { y: k.top - top, h: k.height, x: 0 };
+    }
+    const room = pageH - (head ? head.h : 0); let end = Math.min(total, y + room);
+    const cut = forced.filter(f => f > y + 2 && f < end).sort((a, b) => a - b)[0];
+    if (cut !== undefined) end = cut;
+    else if (end < total) {
+      let e = end;
+      for (let again = true; again;) { again = false; for (const [a, b] of atoms) if (a < e && b > e && a > y + room * 0.25) { e = a; again = true; } }
+      end = e;
+    }
+    pages.push({ y, h: Math.max(1, end - y), head }); y = end;
+  }
+  return pages;
+}
+async function pdfDraw(css, html, width, height, offset, scale) {   // draw a slice of laid-out HTML on a canvas
+  const W = Math.max(1, Math.round(width)), H = Math.max(1, Math.round(height));
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W * scale + '" height="' + H * scale + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' +
+    '<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:' + W + 'px;height:' + H + 'px;overflow:hidden"><style>' + css.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</style>' +
+    '<div style="position:absolute;left:0;top:' + (-offset) + 'px;width:' + W + 'px">' + html + '</div></div></foreignObject></svg>';
+  const im = new Image();
+  await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('This browser could not draw the page. Use the print button instead.')); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  const c = h('canvas'); c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
+async function domToPdf(area, title) {
+  await loadLib('pdflib');
+  const { PDFDocument, PDFName } = PDFLib, rules = pdfPageRules();
+  const css = pdfHostCss(), style = h('style', { textContent: css.replace('html,body{margin:0;padding:0}*{box-sizing:content-box}', '') });
+  const host = h('div', { className: 'pdfhost' });
+  host.style.cssText = 'position:absolute;left:-30000px;top:0;visibility:hidden';
+  document.head.append(style); document.body.append(host);
+  try {
+    Array.from(area.childNodes).forEach(n => host.append(n.cloneNode(true)));
+    for (const im of host.querySelectorAll('img')) {
+      if (!/^blob:/.test(im.src)) continue;
+      const blob = await (await fetch(im.src)).blob();
+      im.src = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(blob); });
+    }
+    await Promise.all(Array.from(host.querySelectorAll('img'), im => im.decode().catch(() => {})));
+    if (document.fonts) await document.fonts.ready;
+    const doc = await PDFDocument.create(), font = stdFont(doc), cx = doc.context;
+    const A4 = { w: PDF_PAPER.a4[0], h: PDF_PAPER.a4[1], t: 34, r: 34, b: 34, l: 34 };
+    const fixed = Array.from(host.querySelectorAll('.wpage,.pptslide,.ocrpg'));
+    const ser = new XMLSerializer();
+    const addPage = async (rule, canvas, words) => {
+      const pg = doc.addPage([rule.w, rule.h]);
+      const blob = await new Promise(ok => canvas.toBlob(ok, 'image/jpeg', 0.9));
+      if (!blob) throw new Error('Could not make the page picture');
+      pg.drawImage(await doc.embedJpg(new Uint8Array(await blob.arrayBuffer())), { x: rule.l, y: rule.h - rule.t - canvas.cssH * 0.75, width: canvas.cssW * 0.75, height: canvas.cssH * 0.75 });
+      canvas.width = canvas.height = 0;
+      let ops = '';
+      for (const w of words) {
+        const size = w.h * 0.75 * 0.85, text = w.s + ' ';
+        const hex = Array.from({ length: text.length }, (_, i) => text.charCodeAt(i).toString(16).padStart(4, '0')).join('');
+        ops += 'BT /GLS ' + size.toFixed(2) + ' Tf 3 Tr ' + (w.w * 0.75 / (size * 0.5 * w.s.length) * 100).toFixed(1) + ' Tz 1 0 0 1 ' + (rule.l + w.x * 0.75).toFixed(2) + ' ' + (rule.h - rule.t - (w.y + w.h * 0.8) * 0.75).toFixed(2) + ' Tm <' + hex + '> Tj ET\n';
+      }
+      if (ops) { pg.node.setFontDictionary(PDFName.of('GLS'), font); pg.node.addContentStream(cx.register(cx.flateStream('q\n' + ops + 'Q\n'))); }
+    };
+    const paint = async (rule, html, W, H, offset) => {
+      const c = await pdfDraw(css, html, W, H, offset, Math.min(2, 3200 / Math.max(W, H)));
+      c.cssW = W; c.cssH = H; return c;
+    };
+    const tick = async n => { showLoading(true, 'Making the PDF · page ' + n + '…'); await new Promise(ok => setTimeout(ok)); };
+
+    if (fixed.length) {                                    // Word exact pages, slides, scanned pages: one element is one page
+      if (fixed.length > 300) throw new Error('Too many pages to make here. Use the print button instead.');
+      for (let i = 0; i < fixed.length; i++) {
+        await tick((i + 1) + ' / ' + fixed.length);
+        const el = fixed[i], rule = rules.get(el.style.getPropertyValue('page')) || rules.get('') || A4;
+        const W = (rule.w - rule.l - rule.r) / 0.75, H = (rule.h - rule.t - rule.b) / 0.75;
+        host.style.width = W + 'px';
+        const only = fixed.filter(x => x !== el); only.forEach(x => { x.style.display = 'none'; });
+        const q0 = host.getBoundingClientRect(), q = el.getBoundingClientRect();
+        const words = pdfWords(el).map(w => ({ ...w, x: w.x - q0.left, y: w.y - q.top }));
+        const c = await paint(rule, ser.serializeToString(host).replace(/position: ?absolute; ?left: ?-30000px; ?top: ?0px; ?visibility: ?hidden;?/, ''), W, H, q.top - q0.top);
+        only.forEach(x => { x.style.display = ''; });
+        await addPage(rule, c, words);
+      }
+    } else {                                               // flowing text: each part (sheet, document) is cut into pages
+      const parts = Array.from(host.children), named = parts.some(e => e.style.getPropertyValue('page'));
+      const groups = named ? parts.map(e => [e]) : [parts];
+      let count = 0;
+      for (const group of groups) {
+        parts.forEach(e => { e.style.display = group.includes(e) ? '' : 'none'; });
+        if (named) group[0].style.breakBefore = '';
+        const rule = rules.get(group[0] && group[0].style.getPropertyValue('page')) || rules.get('') || A4;
+        let W = (rule.w - rule.l - rule.r) / 0.75; const H = (rule.h - rule.t - rule.b) / 0.75;
+        host.style.width = W + 'px';
+        W = Math.max(W, host.scrollWidth);                 // something wider than the paper: shrink the whole page
+        host.style.width = W + 'px';
+        const k = (rule.w - rule.l - rule.r) / 0.75 / W, q0 = host.getBoundingClientRect();
+        const slices = pdfBreaks(host, H / k), words = pdfWords(host).map(w => ({ ...w, x: w.x - q0.left, y: w.y - q0.top }));
+        const html = ser.serializeToString(host).replace(/position: ?absolute; ?left: ?-30000px; ?top: ?0px; ?visibility: ?hidden;?/, '');
+        for (const s of slices) {
+          if (++count > 300) throw new Error('Too many pages to make here. Use the print button instead.');
+          await tick(count);
+          const headH = s.head ? s.head.h : 0, c = await paint(rule, html, W, s.h, s.y);
+          let full = c;
+          if (headH) {
+            const hc = await paint(rule, html, W, headH, s.head.y), scale = c.width / W;
+            full = h('canvas'); full.width = c.width; full.height = Math.round((headH + s.h) * scale);
+            const g = full.getContext('2d'); g.drawImage(hc, 0, 0, full.width, Math.round(headH * scale)); g.drawImage(c, 0, Math.round(headH * scale));
+          }
+          full.cssW = W * k; full.cssH = (s.h + headH) * k;
+          const on = words.filter(w => w.y + w.h / 2 >= s.y && w.y + w.h / 2 < s.y + s.h).map(w => ({ s: w.s, x: w.x * k, y: (w.y - s.y + headH) * k, w: w.w * k, h: w.h * k }));
+          await addPage(rule, full, on);
+        }
+      }
+    }
+    if (!doc.getPageCount()) throw new Error('There is nothing to put in the PDF');
+    doc.setTitle(title); doc.setProducer('JS PDF Reader');
+    return await doc.save();
+  } finally { host.remove(); style.remove(); }
+}
+/* the button under every "print window" button: build the file here, then Download / Save / Open in the reader */
+function makeHereBox(title) {
+  const out = h('div', {}), go = h('button', { className: 'btn-block', type: 'button', textContent: '📄 Make the PDF here (then download, save or open in this reader)' });
+  go.onclick = async () => {
+    go.disabled = true; out.replaceChildren(); showLoading(true, 'Making the PDF…');
+    try {
+      const name = safeFileName(typeof title === 'function' ? title() : title) || 'document';
+      const bytes = await domToPdf($('docPrint'), name);
+      if (!go.isConnected) return;
+      out.append(resultBox(bytes, name + '.pdf', 'In this file each page is a picture with searchable text. For the sharpest print and a smaller file, use the print button above.'));
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { console.error(e); toast(e.name === 'SecurityError' ? 'This browser does not allow that. Use the print button instead.' : e.message || 'Could not make the PDF'); }
+    finally { showLoading(false); go.disabled = false; }
+  };
+  return h('div', {}, go, out);
+}
+
 function makePrintButton(title, label) {
   const b = h('button', { className: 'btn-primary', textContent: label || '🖨 Open print window, then choose "Save as PDF"' });
   b.onclick = () => {
@@ -6485,7 +6695,7 @@ function makePrintButton(title, label) {
     const done = () => { document.title = old; removeEventListener('afterprint', done); };
     addEventListener('afterprint', done); window.print();
   };
-  return b;
+  return h('div', {}, b, makeHereBox(title));
 }
 
 /* ---- Excel / CSV -> PDF ---- */
