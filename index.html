@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-O/02zoiOWpOwP4uwxxtyL4kMrilX5SepFZ3MkAyhlnY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-k6Yl0WoxC+xU4+7tWxg5GiiMLVg0B3iiCSIKG5sv3wI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1856,7 +1856,7 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v94 · 30 Dec 2026';
+const APP_VERSION = 'v95 · 30 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
@@ -4770,6 +4770,41 @@ function toolHtml2Pdf() {
     ta, pick, input, frow('Page size', size), frow('Orientation', orient), frow('Margins', margin), prep, status, btnWrap);
 }
 
+// A table in the text flow can grow taller than it was in the PDF and run into text that is fixed on the page
+// (a footer, a note, the next heading). Then the page's tables are made a little shorter so they end above that text.
+function wdFitTables(page, fixed, textRects) {
+  const tables = Array.from(page.querySelectorAll('.wflow table')).filter(t => !t.closest('.wabs'));
+  if (!tables.length) return;
+  const pictures = el => Array.from(el.querySelectorAll('img'), i => { const q = i.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom }; });
+  const loose = fixed.filter(k => !k.querySelector('table')).flatMap(k => textRects(k).concat(pictures(k)));
+  const meet = (a, b, x, y) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > x && Math.min(a.b, b.b) - Math.max(a.t, b.t) > y;
+  const clash = () => {                                  // highest fixed word that sits on a table's own words or bottom line
+    const cellWords = tables.flatMap(textRects); let top = Infinity, table = null;
+    for (const t of tables) {
+      const q = t.getBoundingClientRect(), box = { l: q.left, r: q.right, t: q.top, b: q.bottom };
+      for (const w of loose) {
+        if (!meet(w, box, 2, 1) || w.t < q.top + q.height * 0.6) continue;
+        if ((w.t < q.bottom - 1 && w.b > q.bottom + 1) || cellWords.some(c => meet(w, c, 2, 3))) { if (w.t < top) { top = w.t; table = t; } }
+      }
+    }
+    return table && { top, table };
+  };
+  const first = clash(); if (!first) return;
+  const upto = tables.slice(0, tables.indexOf(first.table) + 1);
+  const limit = first.top - 2, over = first.table.getBoundingClientRect().bottom - limit;
+  const height = first.table.getBoundingClientRect().bottom - upto[0].getBoundingClientRect().top;
+  if (over <= 0 || over > height * 0.22) return;         // too big a change would squash the table: leave it as it is
+  const rows = upto.flatMap(t => Array.from(t.rows)).map(tr => ({ tr, h: tr.getBoundingClientRect().height, set: tr.style.height }));
+  const text = upto.flatMap(t => Array.from(t.querySelectorAll('p, p span'))).map(n => ({ n, fs: n.style.fontSize, lh: n.style.lineHeight, mt: n.style.marginTop, mb: n.style.marginBottom }));
+  const fits = () => first.table.getBoundingClientRect().bottom <= limit;
+  const scale = (v, f) => v && /pt$/.test(v) ? (parseFloat(v) * f).toFixed(2) + 'pt' : v;
+  for (let f = 0.98; f > 0.75 && !fits(); f -= 0.02) {
+    rows.forEach(r => { r.tr.style.height = (r.h * f).toFixed(1) + 'px'; });
+    text.forEach(x => { x.n.style.marginTop = scale(x.mt, f); x.n.style.marginBottom = scale(x.mb, f); if (f < 0.93) { x.n.style.fontSize = scale(x.fs, f + 0.07); x.n.style.lineHeight = scale(x.lh, f + 0.07); } });
+  }
+  if (!fits()) { rows.forEach(r => { r.tr.style.height = r.set; }); text.forEach(x => Object.assign(x.n.style, { fontSize: x.fs, lineHeight: x.lh, marginTop: x.mt, marginBottom: x.mb })); }
+}
+
 // Word files with fixed-place objects: after the browser has laid the page out, pull text back inside its lines and move check boxes off the words
 async function wdTidyPages(area) {
   const pages = area.querySelectorAll('.wpage'); if (!pages.length) return;
@@ -4807,6 +4842,7 @@ async function wdTidyPages(area) {
       const upright = rules.filter(r => r.width <= 3 && r.height > 9);
       const flat = rules.filter(r => r.height <= 3 && r.width > 150);
       const edge = flat.length ? Math.max(...flat.map(r => r.right)) : pr.right - 18 * PT;
+      wdFitTables(page, kids, textRects);
       // 1. text that runs past a line or the page, or wraps into what is below, is set a little smaller
       const texts = kids.filter(k => k.querySelector('p') && !k.querySelector('table')).concat(Array.from(page.querySelectorAll('td')));
       for (const el of texts) {
