@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SECURITY: only this file's own script (by hash) and the jsDelivr CDN may run code. No inline
      handlers, no eval, no frames, no plugins, no form posts. Nothing is ever uploaded. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://accounts.google.com/gsi/client 'sha256-zOZI4aeDFlVfyznoSTLXLyGQuX/DTktSRKFB0NZRllA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client 'sha256-5QWmjpN3bH0f06//BuKX74y2tsrUYP0VksZRiFP+3KI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/typo-js@2.0.0/ https://cdn.jsdelivr.net/npm/node-forge@1.5.0/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/ https://cdn.jsdelivr.net/npm/jszip@3.10.1/ https://cdn.jsdelivr.net/npm/docx@7.5.0/ https://cdn.jsdelivr.net/npm/docx@9.8.1/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; manifest-src 'self'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src data: blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com/gsi/ https://www.googleapis.com https://api.mymemory.translated.net blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://accounts.google.com/gsi/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8aa99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -855,6 +855,7 @@ body:not(.ready)::after{content:"";position:fixed;left:calc(50% - 48px);top:calc
   <button class="btn" id="btnShare" title="Share this PDF (Gmail, WhatsApp…)">📤</button>
   <button class="btn" id="btnForm" title="Fill form: save, flatten or clear" hidden>📋<span class="hide-sm">Form</span></button>
   <button class="btn" id="btnTools" title="Tools &amp; converters">🧰<span class="hide-sm">Tools</span></button>
+  <button class="btn" id="btnRepair" title="PDF Recovery &amp; Repair: damaged or unopenable PDFs">🩹</button>
   <button class="btn" id="btnHelp" title="Help and user manual">❓<span class="hide-sm">Help</span></button>
   <button class="btn" id="btnUpdate" title="Check for update">🔄<span class="hide-sm">Update</span></button>
   <button class="btn" id="btnInstall" title="Install as an app" hidden>📲<span class="hide-sm">Install</span></button>
@@ -1257,7 +1258,7 @@ async function openFile(file) {
   try {
     const buf = new Uint8Array(await file.arrayBuffer());
     const head = new TextDecoder('latin1').decode(buf.subarray(0, 1024));
-    if (!head.includes('%PDF-')) { showLoading(false); toast('This file is not a valid PDF'); return; }
+    if (!head.includes('%PDF-')) { showLoading(false); toast('This file is not a valid PDF'); if (window.offerRepair) offerRepair(buf, safeFileName(file.name)); return; }
     openData(buf, safeFileName(file.name));
   } catch (e) { showLoading(false); toast('Could not read the file'); }
 }
@@ -1338,6 +1339,7 @@ async function openData(data, name) {
     if (!(err && err.name === 'PasswordException')) {
       console.error(err);
       toast(err && err.name === 'InvalidPDFException' ? 'Invalid or corrupted PDF' : 'Could not open this PDF');
+      if (window.offerRepair) offerRepair(data, name);
     }
   } finally { showLoading(false); }
 }
@@ -1862,12 +1864,13 @@ function backBtn() {
   return b;
 }
 
-const APP_VERSION = 'v97 · 30 Dec 2026';
+const APP_VERSION = 'v98 · 31 Dec 2026';
 function toolHome() {
   releaseImgs();
   toolTitle.textContent = 'Tools & converters';
   const defs = [
     ['❓', 'Help / manual', 'How to use every tool: Bengali and English, searchable', toolHelp, false, 'manual guide instructions হেল্প সাহায্য ম্যানুয়াল'],
+    ['🩹', 'PDF Recovery & Repair', 'Damaged or unopenable PDF: find the problems, make a repaired copy and see a report', () => window.toolRepair ? toolRepair() : toast('repair.js is missing: upload it with the app'), false, 'repair recover recovery damaged corrupt broken fix নষ্ট ঠিক মেরামত উদ্ধার'],
     ['🔄', 'Check for update', 'See if a newer version of this app is available and update', toolUpdate, false, 'upgrade version new আপডেট'],
     ['🕘', 'Recent files', 'Reopen files you used before and continue where you stopped', toolRecent, false],
     ['🖼', 'Images → PDF', 'Combine images from your files into one PDF', toolImg2Pdf, false],
@@ -7028,7 +7031,7 @@ function loadGsi() {
   });
 }
 /* ---------- line icons (toolbar and tool tiles) ---------- */
-const ICONS = {measure: '<path d="M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>',
+const ICONS = {repair: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>', measure: '<path d="M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>',
   bates: '<path d="M5 3h14v18H5zM8 17h.01M11 17h5M9 7l-1 6M14 7l-1 6M7 9h9M7 11.5h9"/>',
   batch: '<rect x="8" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h9M11 12h6M11 16h6"/>',
   autotoc: '<path d="M4 6h3M10 6h10M7 12h3M13 12h7M7 18h3M13 18h7"/>',
@@ -7113,6 +7116,7 @@ function icon(name) {
 }
 const TOOL_ICONS = {'Measure distance / area': 'measure', 'Bates numbering': 'bates', 'Batch processing': 'batch', 'Auto table of contents': 'autotoc', 'QR code': 'qr', 'Auto-scroll': 'autoscroll', 'Text view': 'textview', 'Keyboard shortcuts': 'keys', 'JPG → PDF': 't_image', 'PNG → PDF': 't_image', 'PDF → JPG': 't_image', 'PDF → PNG': 't_image', 'Digital signature': 'cert', 'Compare PDF': 'compare', 'Document properties': 'info', 'Attachments': 'clip', 'Smart Organize': 'smart', 'PDF/A, PDF/X, PDF/E': 'std', 'Spelling check': 'spell', 'Resize image': 'resize',
   'Help / manual': 't_help',
+  'PDF Recovery & Repair': 'repair',
   'Check for update': 't_refresh',
   'Recent files': 't_pages',
   'Images → PDF': 't_image',
@@ -7151,7 +7155,7 @@ const TOOL_ICONS = {'Measure distance / area': 'measure', 'Bates numbering': 'ba
   'Redact (black out)': 't_redact',
   'Extract images': 't_extract'};
 function setBtn(id, name, label) { $(id).replaceChildren(icon(name), h('span', { className: 'tlb', textContent: label })); }
-const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnAuto', 'autoscroll', 'Auto-scroll'], ['btnEdit', 'edit', 'Edit PDF'], ['btnSmart', 'smart', 'Smart Organize'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
+const TOOLBAR = [['btnSidebar', 'menu', 'Menu'], ['btnOpen', 'open', 'Open PDF'], ['btnPrev', 'prev', 'Previous page'], ['btnNext', 'next', 'Next page'], ['btnView', 'book', 'View mode'], ['btnZoomOut', 'minus', 'Zoom out'], ['btnZoomIn', 'plus', 'Zoom in'], ['btnRotate', 'rotate', 'Rotate'], ['btnSearch', 'search', 'Search'], ['btnBookmark', 'bookmark', 'Bookmark'], ['btnNoteTool', 'note', 'Note'], ['btnStamp', 'stamp', 'Stamps'], ['btnMark', 'pen', 'Draw / annotate'], ['btnSpeak', 'volume', 'Read aloud'], ['btnAuto', 'autoscroll', 'Auto-scroll'], ['btnEdit', 'edit', 'Edit PDF'], ['btnSmart', 'smart', 'Smart Organize'], ['btnResize', 'resize', 'Resize image'], ['btnSpell', 'spell', 'Spell check'], ['btnPageNum', 'number', 'Page numbers'], ['btnTranslate', 'globe', 'Translate'], ['btnShare', 'share', 'Share / export'], ['btnForm', 'form', 'Form'], ['btnTools', 'tools', 'Tools'], ['btnRepair', 'repair', 'Repair'], ['btnHelp', 'help', 'Help'], ['btnUpdate', 'refresh', 'Check for update'], ['btnInstall', 'install', 'Install app'], ['btnAcct', 'user', 'Profile'], ['btnTheme', 'moon', 'Dark mode'], ['btnFull', 'full', 'Fullscreen'], ['btnPrint', 'print', 'Print'], ['btnDownload', 'download', 'Download']];
 const curUser = () => { const u = Store.get('user', null); return u && typeof u.name === 'string' && u.name ? u : null; };
 
 function renderAcctBtn() {
@@ -11903,6 +11907,8 @@ const HELP_DOC = [
     bn: ['Delivery Challan', ['Format 1 (মালের তালিকা: Sl. No., Description, QTY), Format 2 (প্যাকিং লিস্ট: Marks, Kinds, Description, Weight, মোট ওজন নিজে যোগ হয়) বা Format 3 (সাধারণ গ্রিদ) বেছে নাও।', 'Customer, ref. no., তারিখ, reference লাইন (＋ দিয়ে row বাড়াও), মালের তালিকা (খালি row ছাপা হয় না) ও সইকারীর নাম লেখো।', '⚙ Settings: কাগজ, margin (ছাপা letterhead-এর জন্য উপরে ১.৭ ইঞ্চি ফাঁকা), ফন্ট, লেখার সাইজ, heading সাইজ, bold, row-র ফাঁক। “Heading style” ডানের উপরের বক্সের স্টাইল বদলায়।', 'Save এই ব্রাউজারে বা ফাইল হিসেবে রাখে। Create PDF করা ফাইল reader-এ খুলে দেখা, সই করা বা শেয়ার করা যায়।']] },
   { ic: '📤', en: ['Share, print and save', ['📤 Share asks what to send: this page, chosen pages or the whole PDF, with or without your marks. The receiver can comment or sign.', '🖨 Print uses the browser print window. To make a PDF, choose “Save as PDF” as the printer.', '⬇ Download saves the PDF with your highlights, notes and form entries inside. Every Save / Download window offers: Download (to the Downloads folder), Save as… (choose the folder, on computers), Send to an app / Save to Files or Drive (on phones), Open in a new tab (if a download does not start) and Share by email / WhatsApp. If one way does not work on your device, try another.']],
     bn: ['শেয়ার, প্রিন্ট ও সেভ', ['📤 Share জিজ্ঞেস করে কী পাঠাবে: এই পেজ, বাছাই করা পেজ বা পুরো PDF, তোমার দাগসহ বা ছাড়া। যে পাবে সে মন্তব্য বা সই করতে পারবে।', '🖨 Print ব্রাউজারের print উইন্ডো ব্যবহার করে। PDF বানাতে printer হিসেবে “Save as PDF” বাছো।', '⬇ Download করলে হাইলাইট, নোট ও ফর্মের লেখাসহ PDF সেভ হয়। প্রতিটা Save / Download উইন্ডোতে আছে: Download (Downloads ফোল্ডারে), Save as… (ফোল্ডার বেছে, কম্পিউটারে), Send to an app / Save to Files or Drive (ফোনে), Open in a new tab (ডাউনলোড শুরু না হলে) ও ইমেইল/WhatsApp শেয়ার। কোনোটা না চললে অন্যটা চেষ্টা করো।']] },
+  { ic: '🩹', en: ['PDF Recovery & Repair', ['For a PDF that does not open, shows blank pages or is damaged: tap 🩹 Repair, choose the file, then “Scan and repair”.', 'The result says Successfully Recovered, Partially Recovered, Preview Only or Recovery Failed, with a report of what was found and tried. Download the repaired copy; your original is never changed.', 'Not every file can be saved: data that is missing from the file cannot be brought back. Lost fonts can make letters wrong, so read through the copy.']],
+    bn: ['PDF উদ্ধার ও মেরামত', ['যে PDF খোলে না, খালি পেজ দেখায় বা নষ্ট: 🩹 Repair চাপো, ফাইল বেছে নাও, তারপর “Scan and repair”।', 'ফলাফলে লেখা থাকে Successfully Recovered, Partially Recovered, Preview Only বা Recovery Failed, সাথে কী সমস্যা পাওয়া গেল ও কী চেষ্টা হলো তার রিপোর্ট। মেরামত করা কপি ডাউনলোড করো; আসল ফাইল বদলায় না।', 'সব ফাইল বাঁচানো যায় না: যে ডেটা ফাইলে নেই তা ফেরত আনা যায় না। ফন্ট হারিয়ে গেলে অক্ষর ভুল আসতে পারে, তাই কপিটা পড়ে মিলিয়ে নাও।']] },
   { ic: '🔒', en: ['Privacy and security', ['Your files are processed on your device. The app never uploads them.', 'The only network use besides the app itself is: the free libraries and language data (downloaded once, then kept), and Translate, which sends only the text you choose to the free MyMemory service, and only when you press Translate.', 'Password protection uses strong AES-256 encryption. A forgotten password cannot be recovered by anyone.', 'The app has no camera feature and never asks for the camera.', 'Strict browser security rules (CSP) block foreign scripts. Notes and form data are stored only on your device.']],
     bn: ['গোপনীয়তা ও নিরাপত্তা', ['তোমার ফাইল ডিভাইসেই প্রক্রিয়া হয়, অ্যাপ কখনো আপলোড করে না।', 'অ্যাপ ছাড়া নেটওয়ার্ক ব্যবহার হয় শুধু: ফ্রি লাইব্রেরি ও ভাষা-ডেটা নামাতে (একবার, তারপর জমানো থাকে), আর Translate-এ, যেখানে তুমি যে লেখা বাছো শুধু সেটাই ফ্রি MyMemory সেবায় যায়, এবং তুমি Translate চাপলেই।', 'পাসওয়ার্ড দিলে শক্তিশালী AES-256 এনক্রিপশন হয়। ভুলে গেলে কেউই ফিরিয়ে দিতে পারে না।', 'অ্যাপে ক্যামেরার কোনো সুবিধা নেই, ক্যামেরার অনুমতিও চায় না।', 'ব্রাউজারের কড়া নিরাপত্তা নিয়ম (CSP) বাইরের স্ক্রিপ্ট আটকায়। নোট ও ফর্মের তথ্য শুধু তোমার ডিভাইসে থাকে।']] },
   { ic: '🧘', en: ['Reading mode, search list, bookmarks, pages', ['Reading mode: 📖 view button → “Start reading mode”. Toolbars disappear; choose Paper, Sepia, Soft green or Night. Esc or ✕ leaves it.', 'Search: after typing a word press ☰ to see every result with a little text around it; tap one to jump there.', 'Bookmarks: ☆ marks a page, ✎ in the Bookmarks tab gives it a name, “Save these bookmarks inside the PDF” writes a real table of contents.', 'Organize pages: drag pages (computer) or use the buttons; ＋ adds a blank page, Reverse / Rotate all / Delete pages 2,4-6 work on the whole list.', 'Merge: type pages like 1-3,5 beside a file to take only those; a bookmark for each file is added.']],
@@ -13059,5 +13065,6 @@ if ('launchQueue' in window) {                  // installed desktop app: double
   });
 }
 </script>
+<script src="repair.js"></script>
 </body>
 </html>
